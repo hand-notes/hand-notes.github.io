@@ -1,5 +1,3 @@
-import { writeFileSync } from 'node:fs'
-
 const SITE_URL = 'https://hand-notes.github.io'
 
 type SitemapNote = {
@@ -90,7 +88,7 @@ async function fetchAll<T>(supabaseUrl: string, apiKey: string, resource: string
   return rows
 }
 
-export async function generateSitemap(outFile: string, env: Record<string, string | undefined>) {
+export async function generateSitemap(env: Record<string, string | undefined>) {
   const supabaseUrl = env.VITE_SUPABASE_URL
   const apiKey = env.VITE_SUPABASE_ANON_KEY || env.VITE_SUPABASE_PUBLISHABLE_KEY
   const entries = [
@@ -166,5 +164,6 @@ export async function generateSitemap(outFile: string, env: Record<string, strin
   }
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>\n`
-  writeFileSync(outFile, xml)
+  console.log(`Sitemap wrote ${entries.length} URLs.`)
+  return xml
 }

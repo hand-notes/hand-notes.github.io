@@ -1,4 +1,4 @@
-import { copyFileSync } from 'node:fs'
+import { copyFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
@@ -18,9 +18,25 @@ function githubPagesSpaFallback(): Plugin {
 function sitemapPlugin(env: Record<string, string>): Plugin {
   return {
     name: 'handnote-sitemap',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        if (req.url?.split('?')[0] !== '/sitemap.xml') {
+          next()
+          return
+        }
+        void generateSitemap({ ...process.env, ...env })
+          .then((xml) => {
+            res.statusCode = 200
+            res.setHeader('Content-Type', 'application/xml; charset=utf-8')
+            res.end(xml)
+          })
+          .catch(() => next())
+      })
+    },
     async closeBundle() {
       const distDir = path.resolve(import.meta.dirname, 'dist')
-      await generateSitemap(path.join(distDir, 'sitemap.xml'), { ...process.env, ...env })
+      const xml = await generateSitemap({ ...process.env, ...env })
+      writeFileSync(path.join(distDir, 'sitemap.xml'), xml)
     },
   }
 }
