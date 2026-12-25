@@ -11,9 +11,14 @@ import { formatDate } from '@/lib/format'
 import { deleteStoredPdf, fetchNotesByUser } from '@/lib/notes'
 import { notePath } from '@/lib/paths'
 import { requireSupabase } from '@/lib/supabase'
+import { usePageMeta } from '@/lib/seo'
 import type { Note } from '@/lib/types'
 
 export function MyContributionsPage() {
+  usePageMeta('My contributions · hand notes', 'Manage the notes you uploaded.', {
+    path: '/me',
+    index: false,
+  })
   return (
     <RequireAuth>
       <MyContributions />

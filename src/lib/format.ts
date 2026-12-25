@@ -4,6 +4,13 @@ export function formatDate(value: string) {
   }).format(new Date(value))
 }
 
+export function formatDateTime(value: string) {
+  return new Intl.DateTimeFormat('en', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  }).format(new Date(value))
+}
+
 export function formatShortDate(value: string) {
   return new Intl.DateTimeFormat('en', {
     day: 'numeric',

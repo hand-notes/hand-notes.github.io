@@ -35,8 +35,8 @@ export function AppShell() {
 
   useEffect(() => {
     if (!configured) return
-    void recordSiteVisit().catch(() => undefined)
-  }, [configured])
+    void recordSiteVisit(location.pathname).catch(() => undefined)
+  }, [configured, location.pathname])
 
   return (
     <div
@@ -182,6 +182,9 @@ export function AppShell() {
             <Link to="/privacy" className="hover:text-foreground">
               Privacy
             </Link>
+            <a href="/sitemap.xml" className="hover:text-foreground">
+              Sitemap
+            </a>
           </div>
         </div>
       </footer>

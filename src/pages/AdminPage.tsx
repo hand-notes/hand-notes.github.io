@@ -5,17 +5,57 @@ import { Badge } from '@/components/ui/badge'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { RequireAuth } from '@/components/RequireAuth'
 import { useAuth } from '@/contexts/AuthProvider'
-import { formatDate } from '@/lib/format'
-import { fetchAdminSiteStats } from '@/lib/engagement'
+import { formatDate, formatDateTime } from '@/lib/format'
+import { fetchAdminSiteStats, fetchAdminVisitDetails } from '@/lib/engagement'
 import { deleteStoredPdf } from '@/lib/notes'
 import { requireSupabase } from '@/lib/supabase'
-import type { AdminReport, AdminSiteStats, ModerationLog } from '@/lib/types'
+import { usePageMeta } from '@/lib/seo'
+import type {
+  AdminReport,
+  AdminSiteStats,
+  AdminVisitCount,
+  AdminVisitDetails,
+  ModerationLog,
+} from '@/lib/types'
 
 export function AdminPage() {
+  usePageMeta('Admin · hand notes', 'Admin moderation and visitor details.', {
+    path: '/admin',
+    index: false,
+  })
   return (
     <RequireAuth>
       <AdminDashboard />
     </RequireAuth>
+  )
+}
+
+function StatCard({ label, value }: { label: string; value: number | string }) {
+  return (
+    <div className="rounded-xl border bg-card p-4">
+      <p className="text-sm text-muted-foreground">{label}</p>
+      <p className="mt-1 text-2xl font-semibold">{value}</p>
+    </div>
+  )
+}
+
+function CountList({ title, rows }: { title: string; rows: AdminVisitCount[] }) {
+  return (
+    <div className="rounded-xl border bg-card p-4">
+      <p className="text-sm font-medium">{title}</p>
+      {rows.length === 0 ? (
+        <p className="mt-3 text-sm text-muted-foreground">No data yet.</p>
+      ) : (
+        <ul className="mt-3 space-y-2 text-sm">
+          {rows.map((row) => (
+            <li key={`${title}-${row.label}`} className="flex items-center justify-between gap-3">
+              <span className="truncate text-muted-foreground">{row.label}</span>
+              <span className="font-medium">{row.count}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   )
 }
 
@@ -24,20 +64,23 @@ function AdminDashboard() {
   const [reports, setReports] = useState<AdminReport[]>([])
   const [logs, setLogs] = useState<ModerationLog[]>([])
   const [stats, setStats] = useState<AdminSiteStats | null>(null)
+  const [details, setDetails] = useState<AdminVisitDetails | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   async function load() {
     const client = requireSupabase()
-    const [reportResult, logResult, statsResult] = await Promise.all([
+    const [reportResult, logResult, statsResult, detailsResult] = await Promise.all([
       client.rpc('admin_list_reports'),
       client.rpc('admin_list_logs'),
       fetchAdminSiteStats().catch(() => null),
+      fetchAdminVisitDetails().catch(() => null),
     ])
     if (reportResult.error) throw reportResult.error
     if (logResult.error) throw logResult.error
     setReports((reportResult.data ?? []) as AdminReport[])
     setLogs((logResult.data ?? []) as ModerationLog[])
     setStats(statsResult)
+    setDetails(detailsResult)
   }
 
   useEffect(() => {
@@ -84,31 +127,78 @@ function AdminDashboard() {
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">Admin moderation</h1>
         <p className="mt-2 text-muted-foreground">
-          Review reports, remove notes and their PDFs, and inspect the audit trail.
+          Review reports, unique visitors, and the audit trail.
         </p>
       </div>
       {error ? <p className="text-sm text-destructive">{error}</p> : null}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border bg-card p-4">
-          <p className="text-sm text-muted-foreground">Site visits</p>
-          <p className="mt-1 text-2xl font-semibold">{stats?.visit_count ?? '—'}</p>
-        </div>
-        <div className="rounded-xl border bg-card p-4">
-          <p className="text-sm text-muted-foreground">PDF reads</p>
-          <p className="mt-1 text-2xl font-semibold">{stats?.read_count ?? '—'}</p>
-        </div>
-        <div className="rounded-xl border bg-card p-4">
-          <p className="text-sm text-muted-foreground">Helpful marks</p>
-          <p className="mt-1 text-2xl font-semibold">{stats?.helpful_count ?? '—'}</p>
-        </div>
-        <div className="rounded-xl border bg-card p-4">
-          <p className="text-sm text-muted-foreground">Comments</p>
-          <p className="mt-1 text-2xl font-semibold">{stats?.comment_count ?? '—'}</p>
-        </div>
+        <StatCard label="Unique visitors" value={stats?.unique_visitor_count ?? '—'} />
+        <StatCard label="Site visits" value={stats?.visit_count ?? '—'} />
+        <StatCard label="Page views" value={stats?.page_view_count ?? '—'} />
+        <StatCard label="Returning visitors" value={stats?.returning_visitor_count ?? '—'} />
+        <StatCard label="Unique today" value={stats?.unique_today ?? '—'} />
+        <StatCard label="Unique last 7 days" value={stats?.unique_7d ?? '—'} />
+        <StatCard label="Unique last 30 days" value={stats?.unique_30d ?? '—'} />
+        <StatCard label="PDF reads" value={stats?.read_count ?? '—'} />
+        <StatCard label="Helpful marks" value={stats?.helpful_count ?? '—'} />
+        <StatCard label="Comments" value={stats?.comment_count ?? '—'} />
       </div>
       <p className="text-xs text-muted-foreground">
-        Visit totals are internal and visible on this admin page only.
+        Visitor totals are internal and visible on this admin page only. Unique visitors use an
+        anonymous browser ID. Details include page, referring site, device type, language, timezone,
+        and whether the visitor was signed in.
       </p>
+      {!details ? (
+        <p className="text-sm text-muted-foreground">
+          Run supabase/add-unique-visitors.sql in Supabase to show visitor details.
+        </p>
+      ) : (
+        <div className="space-y-4">
+          <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+            <CountList title="Top pages, last 30 days" rows={details.top_pages} />
+            <CountList title="Referring sites" rows={details.referrers} />
+            <CountList title="Devices" rows={details.devices} />
+            <CountList title="Languages" rows={details.languages} />
+            <CountList title="Timezones" rows={details.timezones} />
+          </div>
+          <div className="rounded-xl border bg-card p-4">
+            <p className="text-sm font-medium">Recent visits</p>
+            {details.recent_visits.length === 0 ? (
+              <p className="mt-3 text-sm text-muted-foreground">No visits recorded yet.</p>
+            ) : (
+              <div className="mt-3 overflow-x-auto">
+                <table className="w-full min-w-[40rem] text-left text-sm">
+                  <thead className="text-muted-foreground">
+                    <tr>
+                      <th className="pb-2 pr-3 font-medium">When</th>
+                      <th className="pb-2 pr-3 font-medium">Page</th>
+                      <th className="pb-2 pr-3 font-medium">From</th>
+                      <th className="pb-2 pr-3 font-medium">Device</th>
+                      <th className="pb-2 pr-3 font-medium">Language</th>
+                      <th className="pb-2 font-medium">Visitor</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {details.recent_visits.map((visit, index) => (
+                      <tr key={`${visit.created_at}-${index}`} className="border-t">
+                        <td className="py-2 pr-3 whitespace-nowrap">{formatDateTime(visit.created_at)}</td>
+                        <td className="py-2 pr-3">{visit.path ?? '/'}</td>
+                        <td className="py-2 pr-3">{visit.referrer_host || 'direct'}</td>
+                        <td className="py-2 pr-3">{visit.device_class || 'unknown'}</td>
+                        <td className="py-2 pr-3">{visit.language || 'unknown'}</td>
+                        <td className="py-2">
+                          {visit.signed_in ? 'Signed in' : 'Guest'}
+                          {visit.new_session ? ' · new visit' : ''}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
       <Tabs defaultValue="reports">
         <TabsList>
           <TabsTrigger value="reports">Reports</TabsTrigger>

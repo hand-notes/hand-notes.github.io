@@ -75,9 +75,40 @@ export type NoteEngagement = {
 
 export type AdminSiteStats = {
   visit_count: number
+  unique_visitor_count: number
+  page_view_count: number
+  returning_visitor_count: number
+  unique_today: number
+  unique_7d: number
+  unique_30d: number
   read_count: number
   helpful_count: number
   comment_count: number
+}
+
+export type AdminVisitCount = {
+  label: string
+  count: number
+}
+
+export type AdminRecentVisit = {
+  path: string | null
+  referrer_host: string | null
+  device_class: string | null
+  language: string | null
+  timezone: string | null
+  signed_in: boolean
+  new_session: boolean
+  created_at: string
+}
+
+export type AdminVisitDetails = {
+  devices: AdminVisitCount[]
+  languages: AdminVisitCount[]
+  timezones: AdminVisitCount[]
+  referrers: AdminVisitCount[]
+  top_pages: AdminVisitCount[]
+  recent_visits: AdminRecentVisit[]
 }
 
 export type ModerationLog = {

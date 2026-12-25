@@ -1,4 +1,12 @@
+import { usePageMeta } from '@/lib/seo'
+
 export function TermsPage() {
+  usePageMeta(
+    'Terms of Service · hand notes',
+    'Terms for sharing and using handwritten study notes on hand notes.',
+    { path: '/terms' },
+  )
+
   return (
     <article className="prose-sm mx-auto max-w-3xl space-y-4">
       <h1 className="text-3xl font-semibold tracking-tight">Terms of Service</h1>

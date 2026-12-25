@@ -227,6 +227,7 @@ export function LibraryPage() {
       ? `${note.title} (${noteFileName(note)}) · hand notes`
       : 'Handwritten notes library · hand notes',
     note?.description || 'Browse and read free handwritten study notes.',
+    { path: note ? notePath(note) : '/explore' },
   )
 
   const sidebar = (

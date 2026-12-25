@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /login
+Disallow: /upload
+Disallow: /me
+
+Sitemap: https://hand-notes.github.io/sitemap.xml

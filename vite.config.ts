@@ -2,7 +2,8 @@ import { copyFileSync } from 'node:fs'
 import path from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { defineConfig, type Plugin } from 'vite'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
+import { generateSitemap } from './scripts/generate-sitemap.ts'
 
 function githubPagesSpaFallback(): Plugin {
   return {
@@ -14,12 +15,25 @@ function githubPagesSpaFallback(): Plugin {
   }
 }
 
-export default defineConfig({
-  base: '/',
-  plugins: [react(), tailwindcss(), githubPagesSpaFallback()],
-  resolve: {
-    alias: {
-      '@': path.resolve(import.meta.dirname, './src'),
+function sitemapPlugin(env: Record<string, string>): Plugin {
+  return {
+    name: 'handnote-sitemap',
+    async closeBundle() {
+      const distDir = path.resolve(import.meta.dirname, 'dist')
+      await generateSitemap(path.join(distDir, 'sitemap.xml'), { ...process.env, ...env })
     },
-  },
+  }
+}
+
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '')
+  return {
+    base: '/',
+    plugins: [react(), tailwindcss(), githubPagesSpaFallback(), sitemapPlugin(env)],
+    resolve: {
+      alias: {
+        '@': path.resolve(import.meta.dirname, './src'),
+      },
+    },
+  }
 })

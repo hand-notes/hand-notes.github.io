@@ -3,8 +3,13 @@ import { Navigate } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { useAuth } from '@/contexts/AuthProvider'
+import { usePageMeta } from '@/lib/seo'
 
 export function LoginPage() {
+  usePageMeta('Sign in · hand notes', 'Sign in with Google to upload notes and manage contributions.', {
+    path: '/login',
+    index: false,
+  })
   const { user, configured, signInWithGoogle } = useAuth()
   const [error, setError] = useState<string | null>(null)
 

@@ -23,9 +23,14 @@ import { assertPdfFile, tryLosslessPdfRewrite } from '@/lib/pdf'
 import { deleteStoredPdf } from '@/lib/notes'
 import { notePath } from '@/lib/paths'
 import { requireSupabase } from '@/lib/supabase'
+import { usePageMeta } from '@/lib/seo'
 import type { Category, Subject } from '@/lib/types'
 
 export function UploadPage() {
+  usePageMeta('Upload a PDF · hand notes', 'Share a handwritten study note PDF.', {
+    path: '/upload',
+    index: false,
+  })
   return (
     <RequireAuth>
       <UploadForm />

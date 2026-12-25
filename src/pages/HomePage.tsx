@@ -25,6 +25,7 @@ export function HomePage() {
   usePageMeta(
     'hand notes · free handwritten study notes',
     'A free public library of handwritten study notes. Browse, read, and download PDFs.',
+    { path: '/' },
   )
 
   useEffect(() => {

@@ -56,6 +56,7 @@ export function ProfilePage() {
     profile
       ? `${profile.display_name} shared ${notes.length} handwritten notes on hand notes.`
       : 'Contributor profile on hand notes.',
+    { path: profile ? profilePath(profile) : undefined },
   )
 
   if (error) return <p className="text-sm text-destructive">{error}</p>

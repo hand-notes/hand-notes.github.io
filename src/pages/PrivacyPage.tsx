@@ -1,4 +1,12 @@
+import { usePageMeta } from '@/lib/seo'
+
 export function PrivacyPage() {
+  usePageMeta(
+    'Privacy Policy · hand notes',
+    'How hand notes stores account details, notes, and anonymous visit analytics.',
+    { path: '/privacy' },
+  )
+
   return (
     <article className="mx-auto max-w-3xl space-y-4">
       <h1 className="text-3xl font-semibold tracking-tight">Privacy Policy</h1>
@@ -13,10 +21,18 @@ export function PrivacyPage() {
         subjects, reports, comments, helpful marks, read counts, and moderation logs are stored so
         the library and takedown process can work. Site visit totals are kept for the site owner.
       </p>
+      <h2 className="text-xl font-semibold">Visit analytics</h2>
+      <p>
+        To understand how the library is used, the site stores an anonymous visitor ID in your
+        browser, then saves a hashed copy with coarse visit details: page path, referring site,
+        device type, language, timezone, whether you were signed in, and visit times. These details
+        are shown only on the admin page. Visit event details are kept for 90 days.
+      </p>
       <h2 className="text-xl font-semibold">What we do not do</h2>
       <p>
-        We do not sell personal data. Guests can browse and download without an account. Signed-in
-        actions such as upload, reporting, helpful marks, and comments are tied to your account.
+        We do not sell personal data. We do not store IP addresses or precise location for visit
+        analytics. Guests can browse and download without an account. Signed-in actions such as
+        upload, reporting, helpful marks, and comments are tied to your account.
       </p>
       <h2 className="text-xl font-semibold">Contact</h2>
       <p>
