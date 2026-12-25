@@ -1,0 +1,311 @@
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { Button } from '@/components/ui/button'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Textarea } from '@/components/ui/textarea'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import { RequireAuth } from '@/components/RequireAuth'
+import { useAuth } from '@/contexts/AuthProvider'
+import {
+  LARGE_PDF_HINT_BYTES,
+  MAX_PDF_BYTES,
+  PDF_COMPRESS_URL,
+  STORAGE_BUCKET,
+} from '@/lib/constants'
+import { formatFileSize } from '@/lib/format'
+import { assertPdfFile, tryLosslessPdfRewrite } from '@/lib/pdf'
+import { deleteStoredPdf } from '@/lib/notes'
+import { notePath } from '@/lib/paths'
+import { requireSupabase } from '@/lib/supabase'
+import type { Category, Subject } from '@/lib/types'
+
+export function UploadPage() {
+  return (
+    <RequireAuth>
+      <UploadForm />
+    </RequireAuth>
+  )
+}
+
+function UploadForm() {
+  const { user } = useAuth()
+  const navigate = useNavigate()
+  const [categories, setCategories] = useState<Category[]>([])
+  const [subjects, setSubjects] = useState<Subject[]>([])
+  const [title, setTitle] = useState('')
+  const [description, setDescription] = useState('')
+  const [categoryId, setCategoryId] = useState('')
+  const [subjectId, setSubjectId] = useState('')
+  const [newTopic, setNewTopic] = useState('')
+  const [file, setFile] = useState<File | null>(null)
+  const [fileHint, setFileHint] = useState<string | null>(null)
+  const [rewriting, setRewriting] = useState(false)
+  const [confirmed, setConfirmed] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [saving, setSaving] = useState(false)
+  const tooLarge = Boolean(file && file.size > MAX_PDF_BYTES)
+  const showCompressHint = Boolean(file && file.size > LARGE_PDF_HINT_BYTES)
+
+  const filteredSubjects = useMemo(
+    () => subjects.filter((subject) => subject.category_id === categoryId),
+    [subjects, categoryId],
+  )
+
+  useEffect(() => {
+    const client = requireSupabase()
+    Promise.all([
+      client.from('categories').select('*').order('sort_order'),
+      client.from('subjects').select('*').order('name'),
+    ]).then(([categoryResult, subjectResult]) => {
+      setCategories((categoryResult.data ?? []) as Category[])
+      setSubjects((subjectResult.data ?? []) as Subject[])
+    })
+  }, [])
+
+  async function handleSubmit(event: FormEvent) {
+    event.preventDefault()
+    if (!user || !file) return
+    setSaving(true)
+    setError(null)
+
+    let storagePath = ''
+    try {
+      if (!confirmed) throw new Error('Confirm that you own this note or have permission to share it.')
+      if (!title.trim()) throw new Error('Title is required.')
+      if (!categoryId) throw new Error('Choose a category.')
+      if (!subjectId && !newTopic.trim()) throw new Error('Choose a topic or type a new one.')
+      if (file.size > MAX_PDF_BYTES) {
+        throw new Error('Please resize the PDF to 15 MB or smaller, then upload again.')
+      }
+      await assertPdfFile(file)
+
+      const client = requireSupabase()
+      let resolvedSubjectId = subjectId
+      if (newTopic.trim()) {
+        const { data: createdSubjectId, error: subjectError } = await client.rpc('ensure_subject', {
+          p_category_id: categoryId,
+          p_name: newTopic.trim(),
+        })
+        if (subjectError || !createdSubjectId) {
+          throw subjectError ?? new Error('Could not create that topic. Run supabase/add-custom-subjects.sql first.')
+        }
+        resolvedSubjectId = createdSubjectId as string
+      }
+
+      storagePath = `${user.id}/${crypto.randomUUID()}.pdf`
+      const { error: uploadError } = await client.storage.from(STORAGE_BUCKET).upload(storagePath, file, {
+        contentType: 'application/pdf',
+        upsert: false,
+      })
+      if (uploadError) throw uploadError
+
+      const noteRow = {
+        user_id: user.id,
+        title: title.trim(),
+        description: description.trim(),
+        category_id: categoryId,
+        subject_id: resolvedSubjectId,
+        storage_path: storagePath,
+        file_size: file.size,
+        status: 'published' as const,
+      }
+      let insertResult = await client
+        .from('notes')
+        .insert({
+          ...noteRow,
+          file_name: file.name.trim().slice(0, 120) || `${title.trim() || 'handnote'}.pdf`,
+        })
+        .select('id')
+        .single()
+
+      if (insertResult.error?.message?.includes('file_name')) {
+        insertResult = await client.from('notes').insert(noteRow).select('id').single()
+      }
+
+      if (insertResult.error || !insertResult.data) {
+        await deleteStoredPdf(storagePath)
+        throw insertResult.error ?? new Error('Could not save the note.')
+      }
+
+      const data = insertResult.data
+
+      navigate(notePath({ id: data.id, title, file_name: file?.name ?? null }))
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Upload failed.')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  return (
+    <form onSubmit={(event) => void handleSubmit(event)} className="mx-auto max-w-2xl space-y-5">
+      <div>
+        <h1 className="text-3xl font-semibold tracking-tight">Upload notes</h1>
+        <p className="mt-2 text-muted-foreground">
+          PDF only, up to 15 MB. If a scan is larger, resize it first. Notes publish immediately.
+        </p>
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="title">Title</Label>
+        <Input id="title" value={title} onChange={(event) => setTitle(event.target.value)} required />
+      </div>
+      <div className="space-y-2">
+        <Label htmlFor="description">Description</Label>
+        <Textarea
+          id="description"
+          value={description}
+          onChange={(event) => setDescription(event.target.value)}
+        />
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="space-y-2">
+          <Label>Category</Label>
+          <Select
+            value={categoryId}
+            onValueChange={(value) => {
+              setCategoryId(value)
+              setSubjectId('')
+              setNewTopic('')
+            }}
+          >
+            <SelectTrigger className="w-full">
+              <SelectValue placeholder="Choose a category" />
+            </SelectTrigger>
+            <SelectContent>
+              {categories.map((category) => (
+                <SelectItem key={category.id} value={category.id}>
+                  {category.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="space-y-2">
+          <Label>Topic</Label>
+          <Select
+            value={subjectId}
+            onValueChange={(value) => {
+              setSubjectId(value)
+              setNewTopic('')
+            }}
+            disabled={!categoryId}
+          >
+            <SelectTrigger className="w-full">
+              <SelectValue placeholder="Choose an existing topic" />
+            </SelectTrigger>
+            <SelectContent>
+              {filteredSubjects.map((subject) => (
+                <SelectItem key={subject.id} value={subject.id}>
+                  {subject.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+      <div className="space-y-2">
+        <Label htmlFor="new-topic">Or type a new topic / subtopic</Label>
+        <Input
+          id="new-topic"
+          value={newTopic}
+          onChange={(event) => {
+            setNewTopic(event.target.value)
+            if (event.target.value.trim()) setSubjectId('')
+          }}
+          placeholder="Example: Data Structures"
+          disabled={!categoryId}
+        />
+        <p className="text-xs text-muted-foreground">
+          If the topic already exists in this category, it will be reused.
+        </p>
+      </div>
+      <div className="space-y-2">
+        <Label htmlFor="file">PDF file</Label>
+        <Input
+          id="file"
+          type="file"
+          accept="application/pdf,.pdf"
+          onChange={(event) => {
+            const next = event.target.files?.[0] ?? null
+            setFile(next)
+            setFileHint(null)
+            setError(null)
+          }}
+        />
+        {file ? (
+          <p className="text-xs text-muted-foreground">Selected file: {formatFileSize(file.size)}</p>
+        ) : null}
+        <p className="text-xs text-muted-foreground">
+          Maximum size {Math.round(MAX_PDF_BYTES / (1024 * 1024))} MB. The file signature is checked,
+          not only the extension.
+        </p>
+        {showCompressHint ? (
+          <div className="space-y-2 rounded-lg border bg-muted/40 p-3 text-sm">
+            <p>
+              {tooLarge
+                ? 'This PDF is over 15 MB. Please resize it, then choose the smaller file.'
+                : 'This PDF is large. A lossless cleanup can sometimes shrink unused PDF data without changing the pages.'}
+            </p>
+            <p className="text-muted-foreground">
+              For a trusted compressor, use{' '}
+              <a
+                href={PDF_COMPRESS_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="text-foreground underline underline-offset-2"
+              >
+                Adobe Acrobat online compress
+              </a>
+              . Keep handwritten pages readable, then upload the result.
+            </p>
+            {file && file.size <= 25 * 1024 * 1024 ? (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={rewriting}
+                onClick={() => {
+                  if (!file) return
+                  setRewriting(true)
+                  void tryLosslessPdfRewrite(file)
+                    .then((result) => {
+                      setFile(result.file)
+                      setFileHint(
+                        result.changed
+                          ? `Lossless cleanup reduced the file to ${formatFileSize(result.file.size)}.`
+                          : 'Lossless cleanup could not shrink this file. Please resize the PDF if it is still too large.',
+                      )
+                    })
+                    .finally(() => setRewriting(false))
+                }}
+              >
+                {rewriting ? 'Trying cleanup…' : 'Try lossless cleanup'}
+              </Button>
+            ) : null}
+            {fileHint ? <p className="text-xs text-muted-foreground">{fileHint}</p> : null}
+          </div>
+        ) : null}
+      </div>
+      <label className="flex items-start gap-3 text-sm">
+        <Checkbox checked={confirmed} onCheckedChange={(value) => setConfirmed(value === true)} />
+        <span>
+          I own this handwritten note or have permission to share it. I understand copyrighted
+          textbook scans and exam papers may be removed.
+        </span>
+      </label>
+      {error ? <p className="text-sm text-destructive">{error}</p> : null}
+      <Button type="submit" disabled={saving || tooLarge}>
+        {saving ? 'Uploading…' : 'Publish note'}
+      </Button>
+    </form>
+  )
+}
