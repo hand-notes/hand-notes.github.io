@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { Menu } from 'lucide-react'
+import { Maximize2, Menu, Minimize2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import {
@@ -27,7 +26,7 @@ import { PdfPreview } from '@/components/notes/PdfPreview'
 import { ShareNoteDialog } from '@/components/notes/ShareNoteDialog'
 import { useAuth } from '@/contexts/AuthProvider'
 import { REPORT_REASONS } from '@/lib/constants'
-import { formatDate, formatFileSize, matchesSearch } from '@/lib/format'
+import { formatFileSize, formatShortDate, matchesSearch } from '@/lib/format'
 import { fetchNoteByKey, fetchPdfBytes, fetchPublishedNotes } from '@/lib/notes'
 import { noteFileName, noteMatchesKey, notePath, profilePath } from '@/lib/paths'
 import { downloadBytes, safePdfName, watermarkPdf } from '@/lib/pdf'
@@ -60,6 +59,7 @@ export function LibraryPage() {
   const [commentsOpen, setCommentsOpen] = useState(false)
   const [readerChromeHidden, setReaderChromeHidden] = useState(false)
   const [descriptionOpen, setDescriptionOpen] = useState(false)
+  const [focusMode, setFocusMode] = useState(false)
   const chromeLockUntil = useRef(0)
 
   const categorySlug = params.get('category') ?? ''
@@ -98,6 +98,7 @@ export function LibraryPage() {
       setLoadingNote(false)
       setError(null)
       setReaderChromeHidden(false)
+      setFocusMode(false)
       return
     }
 
@@ -203,6 +204,24 @@ export function LibraryPage() {
     }
   }, [location.pathname, navigate, note, resourceKey])
 
+  useEffect(() => {
+    document.documentElement.toggleAttribute('data-pdf-focus', Boolean(resourceKey && focusMode))
+    return () => document.documentElement.removeAttribute('data-pdf-focus')
+  }, [focusMode, resourceKey])
+
+  useEffect(() => {
+    if (!focusMode) return
+    function handleKey(event: KeyboardEvent) {
+      if (event.key === 'Escape') setFocusMode(false)
+    }
+    window.addEventListener('keydown', handleKey)
+    return () => window.removeEventListener('keydown', handleKey)
+  }, [focusMode])
+
+  const noteMeta = note
+    ? `by ${note.profiles?.display_name ?? 'Contributor'} · ${formatFileSize(note.file_size)} · ${formatShortDate(note.created_at)}`
+    : ''
+
   usePageMeta(
     note
       ? `${note.title} (${noteFileName(note)}) · hand notes`
@@ -226,9 +245,11 @@ export function LibraryPage() {
 
   return (
     <div className="flex min-h-0 flex-1 overflow-hidden bg-background">
-      <aside className="hidden w-72 shrink-0 border-r bg-muted/40 md:block">{sidebar}</aside>
+      {focusMode ? null : (
+        <aside className="hidden w-72 shrink-0 border-r bg-muted/40 md:block">{sidebar}</aside>
+      )}
 
-      {sidebarOpen ? (
+      {!focusMode && sidebarOpen ? (
         <div className="fixed inset-0 z-50 md:hidden">
           <button
             type="button"
@@ -243,7 +264,7 @@ export function LibraryPage() {
       <section className="flex min-w-0 flex-1 flex-col">
         <div
           className={`flex items-center gap-2 border-b px-3 py-2 md:hidden ${
-            resourceKey && readerChromeHidden ? 'hidden' : ''
+            focusMode || (resourceKey && readerChromeHidden) ? 'hidden' : ''
           }`}
         >
           <Button variant="outline" size="sm" onClick={() => setSidebarOpen(true)}>
@@ -257,36 +278,40 @@ export function LibraryPage() {
           <>
             <div
               className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
-                readerChromeHidden ? 'grid-rows-[0fr] opacity-0' : 'grid-rows-[1fr] opacity-100'
+                focusMode
+                  ? 'hidden'
+                  : readerChromeHidden
+                    ? 'grid-rows-[0fr] opacity-0'
+                    : 'grid-rows-[1fr] opacity-100'
               }`}
             >
             <div className="min-h-0 overflow-hidden">
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b px-4 py-2">
-              <div className="min-w-0 space-y-0.5">
-                <div className="flex flex-wrap gap-2">
-                  {note?.categories?.name ? <Badge variant="secondary">{note.categories.name}</Badge> : null}
-                  {note?.subjects?.name ? <Badge variant="outline">{note.subjects.name}</Badge> : null}
+            <div className="flex items-center justify-between gap-3 border-b px-4 py-2">
+              <div className="min-w-0 flex-1">
+                <div className="flex min-w-0 items-baseline gap-3">
+                  <h1 className="truncate text-lg font-semibold">{note?.title ?? 'Loading note…'}</h1>
+                  {note ? (
+                    <p className="hidden min-w-0 truncate text-xs text-muted-foreground sm:block">
+                      by{' '}
+                      <Link
+                        key={note.id}
+                        to={profilePath({
+                          id: note.user_id,
+                          display_name: note.profiles?.display_name ?? 'Contributor',
+                        })}
+                        className="font-medium text-foreground hover:underline"
+                      >
+                        {note.profiles?.display_name ?? 'Contributor'}
+                      </Link>
+                      {` · ${formatFileSize(note.file_size)} · ${formatShortDate(note.created_at)}`}
+                    </p>
+                  ) : null}
                 </div>
-                <h1 className="truncate text-lg font-semibold">{note?.title ?? 'Loading note…'}</h1>
                 {note ? (
-                  <p className="truncate text-xs text-muted-foreground">
-                    {noteFileName(note)}
-                    {' · by '}
-                    <Link
-                      key={note.id}
-                      to={profilePath({
-                        id: note.user_id,
-                        display_name: note.profiles?.display_name ?? 'Contributor',
-                      })}
-                      className="font-medium text-foreground hover:underline"
-                    >
-                      {note.profiles?.display_name ?? 'Contributor'}
-                    </Link>
-                    {` · ${formatFileSize(note.file_size)} · ${formatDate(note.created_at)}`}
-                  </p>
+                  <p className="truncate text-xs text-muted-foreground sm:hidden">{noteMeta}</p>
                 ) : null}
                 {note?.description ? (
-                  <p className="flex items-baseline gap-1 text-sm text-muted-foreground">
+                  <p className="mt-0.5 flex items-baseline gap-1 text-sm text-muted-foreground">
                     <span className={descriptionOpen ? '' : 'line-clamp-1 min-w-0'}>{note.description}</span>
                     {note.description.length > 72 ? (
                       <button
@@ -300,7 +325,19 @@ export function LibraryPage() {
                   </p>
                 ) : null}
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex shrink-0 flex-wrap justify-end gap-2">
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setCommentsOpen(false)
+                    setSidebarOpen(false)
+                    setFocusMode(true)
+                  }}
+                  disabled={!pdfData}
+                >
+                  <Maximize2 />
+                  Focus
+                </Button>
                 <Button onClick={() => void handleDownload()} disabled={downloading || !pdfData}>
                   {downloading ? 'Preparing…' : 'Download PDF'}
                 </Button>
@@ -359,7 +396,7 @@ export function LibraryPage() {
             ) : null}
             </div>
             </div>
-            {readerChromeHidden ? (
+            {readerChromeHidden && !focusMode ? (
               <div className="flex items-center gap-2 border-b px-3 py-1.5 md:hidden">
                 <Button variant="outline" size="sm" onClick={() => setSidebarOpen(true)}>
                   <Menu className="size-4" />
@@ -368,7 +405,21 @@ export function LibraryPage() {
                 <p className="truncate text-xs text-muted-foreground">{note?.title ?? 'Reading'}</p>
               </div>
             ) : null}
-            <div className={`relative min-h-0 flex-1 ${commentsOpen ? 'lg:pr-80' : ''}`}>
+            <div className={`relative min-h-0 flex-1 ${commentsOpen && !focusMode ? 'lg:pr-80' : ''}`}>
+              {focusMode ? (
+                <div className="pointer-events-none absolute inset-x-0 top-3 z-20 flex justify-center px-3">
+                  <div className="pointer-events-auto flex w-full max-w-2xl items-center gap-3 rounded-full border bg-background/95 px-3 py-1.5 shadow-lg ring-1 ring-black/5 backdrop-blur">
+                    <p className="min-w-0 truncate text-sm font-medium">{note?.title ?? 'Reading'}</p>
+                    {note ? (
+                      <p className="hidden min-w-0 flex-1 truncate text-xs text-muted-foreground sm:block">{noteMeta}</p>
+                    ) : null}
+                    <Button className="shrink-0" variant="outline" size="sm" onClick={() => setFocusMode(false)}>
+                      <Minimize2 />
+                      Exit
+                    </Button>
+                  </div>
+                </div>
+              ) : null}
               <PdfPreview
                 data={pdfData}
                 loading={loadingNote}
@@ -392,10 +443,12 @@ export function LibraryPage() {
             <div className="mx-auto max-w-2xl space-y-4">
               <h1 className="text-3xl font-semibold tracking-tight">Handwritten notes library</h1>
               <p className="text-muted-foreground">
-                Open a category on the left to see its subjects and files. Click a note to read the
-                PDF here.
+                Search notes, topics, or categories, then open a file to read the PDF here.
               </p>
               {error ? <p className="text-sm text-destructive">{error}</p> : null}
+              {query.trim() && visibleNotes.length === 0 ? (
+                <p className="text-sm text-muted-foreground">No notes match that search.</p>
+              ) : null}
               <div className="space-y-2">
                 {visibleNotes.slice(0, 8).map((item) => (
                   <Link

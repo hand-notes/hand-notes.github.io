@@ -37,8 +37,8 @@ export function LibrarySidebar({
         <Input
           value={query}
           onChange={(event) => onQueryChange(event.target.value)}
-          placeholder="Search notes or topics"
-          aria-label="Search notes or topics"
+          placeholder="Search notes, topics, or categories"
+          aria-label="Search notes, topics, or categories"
         />
       </div>
       <nav className="flex-1 overflow-y-auto p-2" aria-label="Note library">

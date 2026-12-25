@@ -5,18 +5,16 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
+import { SearchableSelect } from '@/components/SearchableSelect'
 import { RequireAuth } from '@/components/RequireAuth'
 import { useAuth } from '@/contexts/AuthProvider'
 import {
   LARGE_PDF_HINT_BYTES,
+  MAX_DESCRIPTION_LENGTH,
   MAX_PDF_BYTES,
+  MAX_CATEGORY_LENGTH,
+  MAX_TITLE_LENGTH,
+  MAX_TOPIC_LENGTH,
   PDF_COMPRESS_URL,
   STORAGE_BUCKET,
 } from '@/lib/constants'
@@ -44,6 +42,7 @@ function UploadForm() {
   const [description, setDescription] = useState('')
   const [categoryId, setCategoryId] = useState('')
   const [subjectId, setSubjectId] = useState('')
+  const [newCategory, setNewCategory] = useState('')
   const [newTopic, setNewTopic] = useState('')
   const [file, setFile] = useState<File | null>(null)
   const [fileHint, setFileHint] = useState<string | null>(null)
@@ -80,18 +79,41 @@ function UploadForm() {
     try {
       if (!confirmed) throw new Error('Confirm that you own this note or have permission to share it.')
       if (!title.trim()) throw new Error('Title is required.')
-      if (!categoryId) throw new Error('Choose a category.')
-      if (!subjectId && !newTopic.trim()) throw new Error('Choose a topic or type a new one.')
+      if (title.trim().length > MAX_TITLE_LENGTH) {
+        throw new Error(`Title must be ${MAX_TITLE_LENGTH} characters or fewer.`)
+      }
+      if (description.trim().length > MAX_DESCRIPTION_LENGTH) {
+        throw new Error(`Description must be ${MAX_DESCRIPTION_LENGTH} characters or fewer.`)
+      }
+      if (newCategory.trim().length > MAX_CATEGORY_LENGTH) {
+        throw new Error(`Category must be ${MAX_CATEGORY_LENGTH} characters or fewer.`)
+      }
+      if (newTopic.trim().length > MAX_TOPIC_LENGTH) {
+        throw new Error(`Topic must be ${MAX_TOPIC_LENGTH} characters or fewer.`)
+      }
+      if (!categoryId && !newCategory.trim()) throw new Error('Choose a category, or add a new one from the category list.')
+      if (!subjectId && !newTopic.trim()) throw new Error('Choose a topic, or add a new one from the topic list.')
       if (file.size > MAX_PDF_BYTES) {
         throw new Error('Please resize the PDF to 15 MB or smaller, then upload again.')
       }
       await assertPdfFile(file)
 
       const client = requireSupabase()
+      let resolvedCategoryId = categoryId
+      if (newCategory.trim()) {
+        const { data: createdCategoryId, error: categoryError } = await client.rpc('ensure_category', {
+          p_name: newCategory.trim(),
+        })
+        if (categoryError || !createdCategoryId) {
+          throw categoryError ?? new Error('Could not create that category. Run supabase/add-custom-categories.sql first.')
+        }
+        resolvedCategoryId = createdCategoryId as string
+      }
+
       let resolvedSubjectId = subjectId
       if (newTopic.trim()) {
         const { data: createdSubjectId, error: subjectError } = await client.rpc('ensure_subject', {
-          p_category_id: categoryId,
+          p_category_id: resolvedCategoryId,
           p_name: newTopic.trim(),
         })
         if (subjectError || !createdSubjectId) {
@@ -111,7 +133,7 @@ function UploadForm() {
         user_id: user.id,
         title: title.trim(),
         description: description.trim(),
-        category_id: categoryId,
+        category_id: resolvedCategoryId,
         subject_id: resolvedSubjectId,
         storage_path: storagePath,
         file_size: file.size,
@@ -156,77 +178,65 @@ function UploadForm() {
 
       <div className="space-y-2">
         <Label htmlFor="title">Title</Label>
-        <Input id="title" value={title} onChange={(event) => setTitle(event.target.value)} required />
+        <Input
+          id="title"
+          value={title}
+          maxLength={MAX_TITLE_LENGTH}
+          onChange={(event) => setTitle(event.target.value)}
+          required
+        />
       </div>
       <div className="space-y-2">
         <Label htmlFor="description">Description</Label>
         <Textarea
           id="description"
           value={description}
+          maxLength={MAX_DESCRIPTION_LENGTH}
           onChange={(event) => setDescription(event.target.value)}
         />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="space-y-2">
-          <Label>Category</Label>
-          <Select
-            value={categoryId}
-            onValueChange={(value) => {
-              setCategoryId(value)
-              setSubjectId('')
-              setNewTopic('')
-            }}
-          >
-            <SelectTrigger className="w-full">
-              <SelectValue placeholder="Choose a category" />
-            </SelectTrigger>
-            <SelectContent>
-              {categories.map((category) => (
-                <SelectItem key={category.id} value={category.id}>
-                  {category.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-        <div className="space-y-2">
-          <Label>Topic</Label>
-          <Select
-            value={subjectId}
-            onValueChange={(value) => {
-              setSubjectId(value)
-              setNewTopic('')
-            }}
-            disabled={!categoryId}
-          >
-            <SelectTrigger className="w-full">
-              <SelectValue placeholder="Choose an existing topic" />
-            </SelectTrigger>
-            <SelectContent>
-              {filteredSubjects.map((subject) => (
-                <SelectItem key={subject.id} value={subject.id}>
-                  {subject.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-      </div>
-      <div className="space-y-2">
-        <Label htmlFor="new-topic">Or type a new topic / subtopic</Label>
-        <Input
-          id="new-topic"
-          value={newTopic}
-          onChange={(event) => {
-            setNewTopic(event.target.value)
-            if (event.target.value.trim()) setSubjectId('')
+        <SearchableSelect
+          label="Category"
+          value={categoryId}
+          onValueChange={(value) => {
+            setCategoryId(value)
+            if (!value.startsWith('custom:')) setNewCategory('')
+            setSubjectId('')
+            setNewTopic('')
           }}
-          placeholder="Example: Data Structures"
-          disabled={!categoryId}
+          options={[
+            ...categories.map((category) => ({ value: category.id, label: category.name })),
+            ...(newCategory ? [{ value: `custom:${newCategory}`, label: newCategory }] : []),
+          ]}
+          placeholder="Choose a category"
+          searchPlaceholder="Search categories, such as CSE or Bangla"
+          onCreate={(name) => {
+            setNewCategory(name)
+            setCategoryId(`custom:${name}`)
+            setSubjectId('')
+            setNewTopic('')
+          }}
         />
-        <p className="text-xs text-muted-foreground">
-          If the topic already exists in this category, it will be reused.
-        </p>
+        <SearchableSelect
+          label="Topic"
+          value={subjectId}
+          onValueChange={(value) => {
+            setSubjectId(value)
+            if (!value.startsWith('custom:')) setNewTopic('')
+          }}
+          options={[
+            ...filteredSubjects.map((subject) => ({ value: subject.id, label: subject.name })),
+            ...(newTopic ? [{ value: `custom:${newTopic}`, label: newTopic }] : []),
+          ]}
+          placeholder="Choose a topic"
+          searchPlaceholder="Search topics"
+          disabled={!categoryId}
+          onCreate={(name) => {
+            setNewTopic(name)
+            setSubjectId(`custom:${name}`)
+          }}
+        />
       </div>
       <div className="space-y-2">
         <Label htmlFor="file">PDF file</Label>

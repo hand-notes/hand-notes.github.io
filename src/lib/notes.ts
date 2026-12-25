@@ -1,4 +1,5 @@
 import { SIGNED_URL_TTL_SECONDS, STORAGE_BUCKET } from '@/lib/constants'
+import { sanitizeSearch } from '@/lib/format'
 import { compactId, parseResourceKey, slugify } from '@/lib/paths'
 import { requireSupabase } from '@/lib/supabase'
 import type { Note } from '@/lib/types'
@@ -32,8 +33,9 @@ export async function fetchPublishedNotes(options: {
   if (options.subjectId) {
     request = request.eq('subject_id', options.subjectId)
   }
-  if (options.query) {
-    request = request.or(`title.ilike.%${options.query}%,description.ilike.%${options.query}%`)
+  const query = options.query ? sanitizeSearch(options.query) : ''
+  if (query) {
+    request = request.or(`title.ilike.%${query}%,description.ilike.%${query}%`)
   }
 
   const { data, error, count } = await request

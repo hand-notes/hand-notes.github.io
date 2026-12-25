@@ -4,6 +4,13 @@ export function formatDate(value: string) {
   }).format(new Date(value))
 }
 
+export function formatShortDate(value: string) {
+  return new Intl.DateTimeFormat('en', {
+    day: 'numeric',
+    month: 'short',
+  }).format(new Date(value))
+}
+
 export function formatFileSize(bytes: number) {
   if (bytes < 1024 * 1024) {
     return `${Math.max(1, Math.round(bytes / 1024))} KB`

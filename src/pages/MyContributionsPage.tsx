@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { RequireAuth } from '@/components/RequireAuth'
 import { useAuth } from '@/contexts/AuthProvider'
+import { MAX_DESCRIPTION_LENGTH, MAX_TITLE_LENGTH } from '@/lib/constants'
 import { formatDate } from '@/lib/format'
 import { deleteStoredPdf, fetchNotesByUser } from '@/lib/notes'
 import { notePath } from '@/lib/paths'
@@ -44,7 +45,10 @@ function MyContributions() {
     try {
       const { error: updateError } = await requireSupabase()
         .from('notes')
-        .update({ title: title.trim(), description: description.trim() })
+        .update({
+          title: title.trim().slice(0, MAX_TITLE_LENGTH),
+          description: description.trim().slice(0, MAX_DESCRIPTION_LENGTH),
+        })
         .eq('id', note.id)
       if (updateError) throw updateError
       setEditingId(null)
@@ -96,6 +100,7 @@ function MyContributions() {
                   <Input
                     id={`title-${note.id}`}
                     value={title}
+                    maxLength={MAX_TITLE_LENGTH}
                     onChange={(event) => setTitle(event.target.value)}
                   />
                 </div>
@@ -104,6 +109,7 @@ function MyContributions() {
                   <Textarea
                     id={`description-${note.id}`}
                     value={description}
+                    maxLength={MAX_DESCRIPTION_LENGTH}
                     onChange={(event) => setDescription(event.target.value)}
                   />
                 </div>

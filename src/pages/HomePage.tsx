@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { SearchableSelect } from '@/components/SearchableSelect'
 import { HowItWorksFlow } from '@/components/home/HowItWorksFlow'
 import { NoteCard } from '@/components/notes/NoteCard'
 import { useAuth } from '@/contexts/AuthProvider'
@@ -12,8 +14,11 @@ import type { Category, Note } from '@/lib/types'
 
 export function HomePage() {
   const { configured } = useAuth()
+  const navigate = useNavigate()
   const [notes, setNotes] = useState<Note[]>([])
   const [categories, setCategories] = useState<Category[]>([])
+  const [categoryId, setCategoryId] = useState('')
+  const [noteQuery, setNoteQuery] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(configured)
 
@@ -68,6 +73,22 @@ export function HomePage() {
             Browse, preview, and download study notes. Sign in with Google to share your own PDFs
             with a title, subject, and category.
           </p>
+          <form
+            className="flex max-w-xl flex-col gap-2 sm:flex-row"
+            onSubmit={(event) => {
+              event.preventDefault()
+              const next = noteQuery.trim()
+              navigate(next ? `/explore?q=${encodeURIComponent(next)}` : '/explore')
+            }}
+          >
+            <Input
+              value={noteQuery}
+              onChange={(event) => setNoteQuery(event.target.value)}
+              placeholder="Search notes, topics, or categories"
+              aria-label="Search notes, topics, or categories"
+            />
+            <Button type="submit">Search</Button>
+          </form>
           <div className="flex flex-wrap gap-3">
             <Button asChild>
               <Link to="/explore">Open library</Link>
@@ -88,23 +109,48 @@ export function HomePage() {
       </section>
 
       <section className="space-y-4">
-        <div className="flex items-end justify-between gap-3">
-          <h2 className="text-2xl font-semibold">Popular categories</h2>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 className="text-2xl font-semibold">All categories</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Bangla, English, CSE, EEE, Economics, and every other subject area.
+            </p>
+          </div>
           <Link to="/explore" className="text-sm text-muted-foreground hover:text-foreground">
-            See all
+            See all notes
           </Link>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {categories.map((category) => (
-            <Link key={category.id} to={`/explore?category=${category.slug}`}>
-              <Card className="hover:bg-muted/40">
-                <CardHeader>
-                  <CardTitle>{category.name}</CardTitle>
-                </CardHeader>
-              </Card>
-            </Link>
-          ))}
+        <div className="max-w-md">
+          <SearchableSelect
+            label="Find a category"
+            value={categoryId}
+            onValueChange={(value) => {
+              setCategoryId(value)
+              const category = categories.find((item) => item.id === value)
+              if (category) navigate(`/explore?category=${category.slug}`)
+            }}
+            options={categories.map((category) => ({ value: category.id, label: category.name }))}
+            placeholder="Choose a category"
+            searchPlaceholder="Search categories, such as CSE or Bangla"
+          />
         </div>
+        {loading && categories.length === 0 ? (
+          <p className="text-sm text-muted-foreground">Loading categories…</p>
+        ) : categories.length === 0 ? (
+          <p className="text-sm text-muted-foreground">No categories yet.</p>
+        ) : (
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {categories.map((category) => (
+              <Link key={category.id} to={`/explore?category=${category.slug}`}>
+                <Card className="hover:bg-muted/40">
+                  <CardHeader>
+                    <CardTitle>{category.name}</CardTitle>
+                  </CardHeader>
+                </Card>
+              </Link>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="space-y-4">

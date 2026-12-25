@@ -129,6 +129,10 @@
     }
 }
 
+html[data-pdf-focus] header {
+  display: none;
+}
+
 @keyframes flow-upload-in {
   0% {
     transform: translateY(-6px);
