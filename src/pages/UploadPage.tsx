@@ -1,12 +1,18 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { SearchableSelect } from '@/components/SearchableSelect'
-import { RequireAuth } from '@/components/RequireAuth'
 import { useAuth } from '@/contexts/AuthProvider'
 import {
   LARGE_PDF_HINT_BYTES,
@@ -27,18 +33,67 @@ import { usePageMeta } from '@/lib/seo'
 import type { Category, Subject } from '@/lib/types'
 
 export function UploadPage() {
+  const { user, loading } = useAuth()
   usePageMeta('Upload a PDF · hand notes', 'Share a handwritten study note PDF.', {
     path: '/upload',
     index: false,
   })
+
+  if (loading) {
+    return <p className="text-sm text-muted-foreground">Checking your session…</p>
+  }
+
+  if (!user) return <UploadGuestPreview />
+  return <UploadForm />
+}
+
+function UploadGuestPreview() {
+  const { configured, signInWithGoogle } = useAuth()
+  const [error, setError] = useState<string | null>(null)
+
   return (
-    <RequireAuth>
-      <UploadForm />
-    </RequireAuth>
+    <div className="relative mx-auto max-w-2xl">
+      <div className="pointer-events-none select-none opacity-55 blur-[1px]" aria-hidden>
+        <UploadForm preview />
+      </div>
+      <div className="absolute inset-0 z-10 bg-background/45" />
+      <div className="absolute inset-x-0 top-8 z-20 flex justify-center px-4 sm:top-14">
+        <Card className="w-full max-w-md bg-card shadow-2xl ring-2 ring-primary">
+          <CardHeader>
+            <CardTitle className="text-xl">Sign in to upload</CardTitle>
+            <CardDescription>
+              Use Google to share a handwritten PDF. The upload form stays visible behind this
+              prompt.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <Button
+              size="lg"
+              className="w-full"
+              disabled={!configured}
+              onClick={() => {
+                setError(null)
+                void signInWithGoogle().catch((err: unknown) => {
+                  setError(err instanceof Error ? err.message : 'Could not start Google sign-in.')
+                })
+              }}
+            >
+              Continue with Google
+            </Button>
+            {!configured ? (
+              <p className="text-sm text-muted-foreground">
+                Add your Supabase URL and anon key before signing in.
+              </p>
+            ) : null}
+            {error ? <p className="text-sm text-destructive">{error}</p> : null}
+          </CardContent>
+        </Card>
+      </div>
+    </div>
   )
 }
 
-function UploadForm() {
+function UploadForm({ preview = false }: { preview?: boolean }) {
   const { user } = useAuth()
   const navigate = useNavigate()
   const [categories, setCategories] = useState<Category[]>([])
@@ -76,7 +131,7 @@ function UploadForm() {
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault()
-    if (!user || !file) return
+    if (preview || !user || !file) return
     setSaving(true)
     setError(null)
 
@@ -189,6 +244,7 @@ function UploadForm() {
           maxLength={MAX_TITLE_LENGTH}
           onChange={(event) => setTitle(event.target.value)}
           required
+          disabled={preview}
         />
       </div>
       <div className="space-y-2">
@@ -198,6 +254,7 @@ function UploadForm() {
           value={description}
           maxLength={MAX_DESCRIPTION_LENGTH}
           onChange={(event) => setDescription(event.target.value)}
+          disabled={preview}
         />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -216,6 +273,7 @@ function UploadForm() {
           ]}
           placeholder="Choose a category"
           searchPlaceholder="Search categories, such as CSE or Bangla"
+          disabled={preview}
           onCreate={(name) => {
             setNewCategory(name)
             setCategoryId(`custom:${name}`)
@@ -236,7 +294,7 @@ function UploadForm() {
           ]}
           placeholder="Choose a topic"
           searchPlaceholder="Search topics"
-          disabled={!categoryId}
+          disabled={preview || !categoryId}
           onCreate={(name) => {
             setNewTopic(name)
             setSubjectId(`custom:${name}`)
@@ -249,6 +307,7 @@ function UploadForm() {
           id="file"
           type="file"
           accept="application/pdf,.pdf"
+          disabled={preview}
           onChange={(event) => {
             const next = event.target.files?.[0] ?? null
             setFile(next)
@@ -311,14 +370,18 @@ function UploadForm() {
         ) : null}
       </div>
       <label className="flex items-start gap-3 text-sm">
-        <Checkbox checked={confirmed} onCheckedChange={(value) => setConfirmed(value === true)} />
+        <Checkbox
+          checked={confirmed}
+          disabled={preview}
+          onCheckedChange={(value) => setConfirmed(value === true)}
+        />
         <span>
           I own this handwritten note or have permission to share it. I understand copyrighted
           textbook scans and exam papers may be removed.
         </span>
       </label>
       {error ? <p className="text-sm text-destructive">{error}</p> : null}
-      <Button type="submit" disabled={saving || tooLarge}>
+      <Button type="submit" disabled={preview || saving || tooLarge}>
         {saving ? 'Uploading…' : 'Publish note'}
       </Button>
     </form>

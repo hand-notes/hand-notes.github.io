@@ -17,15 +17,16 @@ export function LoginPage() {
 
   return (
     <div className="mx-auto max-w-md">
-      <Card>
+      <Card className="bg-card shadow-2xl ring-2 ring-primary">
         <CardHeader>
-          <CardTitle>Sign in to handnote</CardTitle>
+          <CardTitle className="text-xl">Sign in to handnote</CardTitle>
           <CardDescription>
             Use Google to upload notes, manage your contributions, and report content.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
           <Button
+            size="lg"
             className="w-full"
             disabled={!configured}
             onClick={() => {
