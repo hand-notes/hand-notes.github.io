@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from 'react'
 import type { Session, User } from '@supabase/supabase-js'
+import { googleClientId, loadGoogleIdentityScript, requestGoogleIdToken } from '@/lib/googleIdentity'
 import {
   googleAuthCallbackUrl,
   navigateGoogleSignInPopup,
@@ -68,6 +69,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     let active = true
+    if (googleClientId()) {
+      void loadGoogleIdentityScript().catch(() => undefined)
+    }
 
     supabase.auth.getSession().then(({ data }) => {
       if (!active) return
@@ -95,6 +99,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       throw new Error('Supabase is not configured.')
     }
     const client = supabase
+
+    if (googleClientId()) {
+      const { token, nonce } = await requestGoogleIdToken()
+      const { error } = await client.auth.signInWithIdToken({
+        provider: 'google',
+        token,
+        nonce,
+      })
+      if (error) throw error
+      return
+    }
+
     const fallbackRedirect = `${window.location.origin}${window.location.pathname}${window.location.search}`
     const popup = openGoogleSignInPopup()
     const { data, error } = await client.auth.signInWithOAuth({
