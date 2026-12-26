@@ -26,6 +26,14 @@ type AuthContextValue = {
 
 const AuthContext = createContext<AuthContextValue | null>(null)
 
+function clearAuthRedirectHash() {
+  const hash = window.location.hash
+  if (!hash.includes('access_token') && !hash.includes('error_description') && !hash.includes('refresh_token')) {
+    return
+  }
+  window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`)
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true)
   const [session, setSession] = useState<Session | null>(null)
@@ -62,6 +70,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     supabase.auth.getSession().then(({ data }) => {
       if (!active) return
       setSession(data.session)
+      clearAuthRedirectHash()
       void loadProfile(data.session?.user.id).finally(() => {
         if (active) setLoading(false)
       })
@@ -69,6 +78,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const { data: listener } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       setSession(nextSession)
+      clearAuthRedirectHash()
       void loadProfile(nextSession?.user.id)
     })
 
@@ -100,7 +110,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     }
 
-    const redirectTo = `${window.location.origin}${window.location.pathname}`
+    const redirectTo = `${window.location.origin}${window.location.pathname}${window.location.search}`
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: { redirectTo },
