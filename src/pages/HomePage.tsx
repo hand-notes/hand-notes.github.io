@@ -21,6 +21,8 @@ export function HomePage() {
   const [noteQuery, setNoteQuery] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(configured)
+  const [categoriesExpanded, setCategoriesExpanded] = useState(false)
+  const [categoryPreviewCount, setCategoryPreviewCount] = useState(16)
 
   usePageMeta(
     'hand notes · free handwritten study notes',
@@ -61,6 +63,28 @@ export function HomePage() {
       active = false
     }
   }, [configured])
+
+  useEffect(() => {
+    const large = window.matchMedia('(min-width: 1024px)')
+    const small = window.matchMedia('(min-width: 640px)')
+    const updatePreviewCount = () => {
+      if (large.matches) setCategoryPreviewCount(16)
+      else if (small.matches) setCategoryPreviewCount(8)
+      else setCategoryPreviewCount(4)
+    }
+    updatePreviewCount()
+    large.addEventListener('change', updatePreviewCount)
+    small.addEventListener('change', updatePreviewCount)
+    return () => {
+      large.removeEventListener('change', updatePreviewCount)
+      small.removeEventListener('change', updatePreviewCount)
+    }
+  }, [])
+
+  const visibleCategories = categoriesExpanded
+    ? categories
+    : categories.slice(0, categoryPreviewCount)
+  const canExpandCategories = categories.length > categoryPreviewCount
 
   return (
     <div className="space-y-10">
@@ -140,17 +164,30 @@ export function HomePage() {
         ) : categories.length === 0 ? (
           <p className="text-sm text-muted-foreground">No categories yet.</p>
         ) : (
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {categories.map((category) => (
-              <Link key={category.id} to={`/explore?category=${category.slug}`}>
-                <Card className="hover:bg-muted/40">
-                  <CardHeader>
-                    <CardTitle>{category.name}</CardTitle>
-                  </CardHeader>
-                </Card>
-              </Link>
-            ))}
-          </div>
+          <>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {visibleCategories.map((category) => (
+                <Link key={category.id} to={`/explore?category=${category.slug}`}>
+                  <Card className="hover:bg-muted/40">
+                    <CardHeader>
+                      <CardTitle>{category.name}</CardTitle>
+                    </CardHeader>
+                  </Card>
+                </Link>
+              ))}
+            </div>
+            {canExpandCategories ? (
+              <div className="flex justify-center">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setCategoriesExpanded((current) => !current)}
+                >
+                  {categoriesExpanded ? 'Show less' : 'Expand all'}
+                </Button>
+              </div>
+            ) : null}
+          </>
         )}
       </section>
 

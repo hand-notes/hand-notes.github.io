@@ -151,8 +151,8 @@ function UploadForm({ preview = false }: { preview?: boolean }) {
       if (newTopic.trim().length > MAX_TOPIC_LENGTH) {
         throw new Error(`Topic must be ${MAX_TOPIC_LENGTH} characters or fewer.`)
       }
-      if (!categoryId && !newCategory.trim()) throw new Error('Choose a category, or add a new one from the category list.')
-      if (!subjectId && !newTopic.trim()) throw new Error('Choose a topic, or add a new one from the topic list.')
+      if (!categoryId && !newCategory.trim()) throw new Error('সঠিক ক্যাটাগরি বেছে নিন, অথবা তালিকা থেকে নতুন ক্যাটাগরি যোগ করুন।')
+      if (!subjectId && !newTopic.trim()) throw new Error('সঠিক সাব-ক্যাটাগরি বেছে নিন, অথবা তালিকা থেকে নতুন সাব-ক্যাটাগরি যোগ করুন।')
       if (file.size > MAX_PDF_BYTES) {
         throw new Error('Please resize the PDF to 15 MB or smaller, then upload again.')
       }
@@ -257,6 +257,14 @@ function UploadForm({ preview = false }: { preview?: boolean }) {
           disabled={preview}
         />
       </div>
+      <div className="rounded-xl border border-primary/25 bg-primary/5 p-4 text-sm leading-6">
+        <p className="font-medium text-foreground">ক্যাটাগরি ও সাব-ক্যাটাগরি</p>
+        <p className="mt-1 text-muted-foreground">
+          নোট আপলোডের সময় সঠিক ক্যাটাগরি এবং সাব-ক্যাটাগরি বেছে নিন। তালিকায় না থাকলে নতুন নাম
+          শুদ্ধ বাংলায় লিখে যোগ করুন। যেমন: বাংলা → সন্ধি, বাংলা → কারক। ইংরেজি বিষয়ের নাম ইংরেজিতে
+          লিখুন, যেমন Tense বা Verb।
+        </p>
+      </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <SearchableSelect
           label="Category"
@@ -272,7 +280,7 @@ function UploadForm({ preview = false }: { preview?: boolean }) {
             ...(newCategory ? [{ value: `custom:${newCategory}`, label: newCategory }] : []),
           ]}
           placeholder="Choose a category"
-          searchPlaceholder="Search categories, such as CSE or Bangla"
+          searchPlaceholder="Search categories, such as Bangla or English"
           disabled={preview}
           onCreate={(name) => {
             setNewCategory(name)
@@ -282,7 +290,7 @@ function UploadForm({ preview = false }: { preview?: boolean }) {
           }}
         />
         <SearchableSelect
-          label="Topic"
+          label="Sub-category"
           value={subjectId}
           onValueChange={(value) => {
             setSubjectId(value)
@@ -292,8 +300,8 @@ function UploadForm({ preview = false }: { preview?: boolean }) {
             ...filteredSubjects.map((subject) => ({ value: subject.id, label: subject.name })),
             ...(newTopic ? [{ value: `custom:${newTopic}`, label: newTopic }] : []),
           ]}
-          placeholder="Choose a topic"
-          searchPlaceholder="Search topics"
+          placeholder="Choose a sub-category"
+          searchPlaceholder="Search sub-categories, such as সন্ধি or Tense"
           disabled={preview || !categoryId}
           onCreate={(name) => {
             setNewTopic(name)
