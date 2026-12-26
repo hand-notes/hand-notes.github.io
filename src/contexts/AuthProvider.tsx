@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from 'react'
 import type { Session, User } from '@supabase/supabase-js'
+import { googleClientId, loadGoogleIdentityScript, requestGoogleIdToken } from '@/lib/googleIdentity'
 import { isSupabaseConfigured, supabase } from '@/lib/supabase'
 import type { Profile } from '@/lib/types'
 
@@ -54,6 +55,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     let active = true
+    if (googleClientId()) {
+      void loadGoogleIdentityScript().catch(() => undefined)
+    }
 
     supabase.auth.getSession().then(({ data }) => {
       if (!active) return
@@ -78,6 +82,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!supabase) {
       throw new Error('Supabase is not configured.')
     }
+
+    if (googleClientId()) {
+      try {
+        const { token, nonce } = await requestGoogleIdToken()
+        const { error } = await supabase.auth.signInWithIdToken({
+          provider: 'google',
+          token,
+          nonce,
+        })
+        if (error) throw error
+        return
+      } catch (err) {
+        if (!(err instanceof Error) || err.message !== 'GOOGLE_PROMPT_UNAVAILABLE') {
+          throw err
+        }
+      }
+    }
+
     const redirectTo = `${window.location.origin}${window.location.pathname}`
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
