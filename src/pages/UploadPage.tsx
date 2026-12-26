@@ -205,6 +205,8 @@ function UploadForm({ preview = false }: { preview?: boolean }) {
         status: 'published' as const,
       }
       const credited = isAdmin ? creditedName.trim() : ''
+      const noteSelect = 'id, title, file_name, categories(slug), subjects(slug)'
+      const noteSelectWithoutFileName = 'id, title, categories(slug), subjects(slug)'
       let insertResult = await client
         .from('notes')
         .insert({
@@ -217,7 +219,7 @@ function UploadForm({ preview = false }: { preview?: boolean }) {
               }
             : {}),
         })
-        .select('id')
+        .select(noteSelect)
         .single()
 
       if (insertResult.error?.message?.includes('file_name')) {
@@ -232,7 +234,7 @@ function UploadForm({ preview = false }: { preview?: boolean }) {
                 }
               : {}),
           })
-          .select('id')
+          .select(noteSelectWithoutFileName)
           .single()
       }
 
@@ -252,7 +254,15 @@ function UploadForm({ preview = false }: { preview?: boolean }) {
 
       const data = insertResult.data
 
-      navigate(notePath({ id: data.id, title, file_name: file?.name ?? null }))
+      navigate(
+        notePath({
+          id: data.id,
+          title: data.title ?? title,
+          file_name: data.file_name ?? file?.name ?? null,
+          categories: data.categories,
+          subjects: data.subjects,
+        }),
+      )
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Upload failed.')
     } finally {

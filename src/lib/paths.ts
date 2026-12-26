@@ -48,9 +48,30 @@ export function parseResourceKey(key: string) {
   }
 }
 
-function noteSlug(note: { title: string; file_name?: string | null }) {
-  const fromTitle = slugify(note.title)
-  return fromTitle === 'item' ? slugify(noteFileName(note)) : fromTitle
+type RelatedSlug = { slug?: string | null } | { slug?: string | null }[] | null
+
+type NotePathInput = {
+  id: string
+  title: string
+  file_name?: string | null
+  categories?: RelatedSlug
+  subjects?: RelatedSlug
+}
+
+function usableSlug(value: string | null | undefined) {
+  const slug = value?.trim() ? slugify(value) : ''
+  return slug && slug !== 'item' ? slug : ''
+}
+
+function relatedSlug(value: RelatedSlug | undefined) {
+  const row = Array.isArray(value) ? value[0] : value
+  return usableSlug(row?.slug)
+}
+
+function noteSlug(note: NotePathInput) {
+  const titleSlug = usableSlug(note.title) || usableSlug(noteFileName(note))
+  const parts = [relatedSlug(note.categories), relatedSlug(note.subjects), titleSlug].filter(Boolean)
+  return parts.join('-') || 'note'
 }
 
 export function noteMatchesKey(noteId: string, key: string) {
@@ -60,7 +81,7 @@ export function noteMatchesKey(noteId: string, key: string) {
   return compactId(noteId).startsWith(parsed.shortId)
 }
 
-export function notePath(note: { id: string; title: string; file_name?: string | null }) {
+export function notePath(note: NotePathInput) {
   return `/notes/${noteSlug(note)}-${shortPublicId(note.id)}`
 }
 

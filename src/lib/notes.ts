@@ -1,6 +1,6 @@
 import { SIGNED_URL_TTL_SECONDS, STORAGE_BUCKET } from '@/lib/constants'
 import { sanitizeSearch } from '@/lib/format'
-import { compactId, parseResourceKey, slugify } from '@/lib/paths'
+import { compactId, notePath, parseResourceKey } from '@/lib/paths'
 import { requireSupabase } from '@/lib/supabase'
 import type { Note } from '@/lib/types'
 
@@ -73,15 +73,18 @@ export async function fetchNoteByKey(key: string) {
   if (!parsed.shortId) return null
 
   const client = requireSupabase()
-  const { data, error } = await client.from('notes').select('id, title').eq('status', 'published')
+  const { data, error } = await client
+    .from('notes')
+    .select('id, title, categories(slug), subjects(slug)')
+    .eq('status', 'published')
   if (error) throw error
 
-  const matches = ((data ?? []) as Pick<Note, 'id' | 'title'>[]).filter((note) =>
+  const matches = ((data ?? []) as unknown as Note[]).filter((note) =>
     compactId(note.id).startsWith(parsed.shortId ?? ''),
   )
   if (matches.length === 1) return fetchNoteById(matches[0].id)
   if (matches.length > 1 && parsed.slug) {
-    const titled = matches.filter((note) => slugify(note.title) === parsed.slug)
+    const titled = matches.filter((note) => notePath(note).endsWith(`/${parsed.slug}-${parsed.shortId}`))
     if (titled.length === 1) return fetchNoteById(titled[0].id)
   }
   return null

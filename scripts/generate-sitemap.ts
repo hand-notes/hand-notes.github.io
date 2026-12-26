@@ -8,6 +8,8 @@ type SitemapNote = {
   created_at?: string | null
   user_id?: string | null
   hide_uploader?: boolean | null
+  categories?: { slug?: string | null } | { slug?: string | null }[] | null
+  subjects?: { slug?: string | null } | { slug?: string | null }[] | null
 }
 
 type SitemapProfile = {
@@ -33,10 +35,31 @@ function shortPublicId(id: string) {
   return id.replace(/-/g, '').toLowerCase().slice(0, 8)
 }
 
+function relatedSlug(
+  value: { slug?: string | null } | { slug?: string | null }[] | null | undefined,
+) {
+  const row = Array.isArray(value) ? value[0] : value
+  const slug = row?.slug?.trim() ? slugify(row.slug) : ''
+  return slug && slug !== 'item' ? slug : ''
+}
+
+function usableSlug(value: string | null | undefined) {
+  const slug = value?.trim() ? slugify(value) : ''
+  return slug && slug !== 'item' ? slug : ''
+}
+
+function noteFileName(note: SitemapNote) {
+  const raw = note.file_name?.trim()
+  if (raw) return raw.toLowerCase().endsWith('.pdf') ? raw : `${raw}.pdf`
+  return `${note.title.trim() || 'handnote'}.pdf`
+}
+
 function notePath(note: SitemapNote) {
-  const fromTitle = slugify(note.title)
-  const slug = fromTitle === 'item' ? slugify(note.file_name?.trim() || 'handnote') : fromTitle
-  return `/notes/${slug}-${shortPublicId(note.id)}`
+  const titleSlug = usableSlug(note.title) || usableSlug(noteFileName(note))
+  const slug = [relatedSlug(note.categories), relatedSlug(note.subjects), titleSlug]
+    .filter(Boolean)
+    .join('-')
+  return `/notes/${slug || 'note'}-${shortPublicId(note.id)}`
 }
 
 function profilePath(profile: SitemapProfile) {
@@ -118,28 +141,29 @@ export async function generateSitemap(env: Record<string, string | undefined>) {
         )
       }
 
-      let notes: SitemapNote[]
-      try {
-        notes = await fetchAll<SitemapNote>(
-          supabaseUrl,
-          apiKey,
-          'notes?status=eq.published&select=id,title,file_name,updated_at,created_at,user_id,hide_uploader&order=created_at.desc',
-        )
-      } catch {
+      const noteSelects = [
+        'id,title,file_name,updated_at,created_at,user_id,hide_uploader,categories(slug),subjects(slug)',
+        'id,title,updated_at,created_at,user_id,hide_uploader,categories(slug),subjects(slug)',
+        'id,title,file_name,updated_at,created_at,user_id,categories(slug),subjects(slug)',
+        'id,title,updated_at,created_at,user_id,categories(slug),subjects(slug)',
+        'id,title,file_name,updated_at,created_at,user_id',
+        'id,title,updated_at,created_at,user_id',
+      ]
+      let notes: SitemapNote[] | null = null
+      let lastError: unknown
+      for (const select of noteSelects) {
         try {
           notes = await fetchAll<SitemapNote>(
             supabaseUrl,
             apiKey,
-            'notes?status=eq.published&select=id,title,file_name,updated_at,created_at,user_id&order=created_at.desc',
+            `notes?status=eq.published&select=${select}&order=created_at.desc`,
           )
-        } catch {
-          notes = await fetchAll<SitemapNote>(
-            supabaseUrl,
-            apiKey,
-            'notes?status=eq.published&select=id,title,updated_at,created_at,user_id&order=created_at.desc',
-          )
+          break
+        } catch (error) {
+          lastError = error
         }
       }
+      if (!notes) throw lastError ?? new Error('Could not load notes for the sitemap')
 
       const profileIds = new Set<string>()
       for (const note of notes) {
