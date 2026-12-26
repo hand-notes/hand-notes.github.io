@@ -8,7 +8,12 @@ import {
   type ReactNode,
 } from 'react'
 import type { Session, User } from '@supabase/supabase-js'
-import { googleClientId, loadGoogleIdentityScript, requestGoogleIdToken } from '@/lib/googleIdentity'
+import {
+  googleAuthCallbackUrl,
+  navigateGoogleSignInPopup,
+  openGoogleSignInPopup,
+  waitForGooglePopupSession,
+} from '@/lib/googlePopup'
 import { isSupabaseConfigured, supabase } from '@/lib/supabase'
 import type { Profile } from '@/lib/types'
 
@@ -63,9 +68,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     let active = true
-    if (googleClientId()) {
-      void loadGoogleIdentityScript().catch(() => undefined)
-    }
 
     supabase.auth.getSession().then(({ data }) => {
       if (!active) return
@@ -92,30 +94,56 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!supabase) {
       throw new Error('Supabase is not configured.')
     }
-
-    if (googleClientId()) {
-      try {
-        const { token, nonce } = await requestGoogleIdToken()
-        const { error } = await supabase.auth.signInWithIdToken({
-          provider: 'google',
-          token,
-          nonce,
-        })
-        if (error) throw error
-        return
-      } catch (err) {
-        if (!(err instanceof Error) || err.message !== 'GOOGLE_PROMPT_UNAVAILABLE') {
-          throw err
-        }
-      }
+    const client = supabase
+    const fallbackRedirect = `${window.location.origin}${window.location.pathname}${window.location.search}`
+    const popup = openGoogleSignInPopup()
+    const { data, error } = await client.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: googleAuthCallbackUrl(),
+        skipBrowserRedirect: true,
+        queryParams: { prompt: 'select_account' },
+      },
+    })
+    if (error) {
+      popup?.close()
+      throw error
+    }
+    if (!data.url) {
+      popup?.close()
+      throw new Error('Could not start Google sign-in.')
     }
 
-    const redirectTo = `${window.location.origin}${window.location.pathname}${window.location.search}`
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: { redirectTo },
+    if (!popup) {
+      const { error: redirectError } = await client.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: fallbackRedirect,
+          queryParams: { prompt: 'select_account' },
+        },
+      })
+      if (redirectError) throw redirectError
+      return
+    }
+
+    try {
+      navigateGoogleSignInPopup(popup, data.url)
+    } catch {
+      popup.close()
+      const { error: redirectError } = await client.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: fallbackRedirect,
+          queryParams: { prompt: 'select_account' },
+        },
+      })
+      if (redirectError) throw redirectError
+      return
+    }
+    await waitForGooglePopupSession(popup, async () => {
+      const { data: sessionData } = await client.auth.getSession()
+      return Boolean(sessionData.session)
     })
-    if (error) throw error
   }, [])
 
   const signOut = useCallback(async () => {

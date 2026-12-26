@@ -6,7 +6,7 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { RequireAuth } from '@/components/RequireAuth'
 import { useAuth } from '@/contexts/AuthProvider'
-import { MAX_DESCRIPTION_LENGTH, MAX_TITLE_LENGTH } from '@/lib/constants'
+import { MAX_CREDITED_NAME_LENGTH, MAX_DESCRIPTION_LENGTH, MAX_TITLE_LENGTH } from '@/lib/constants'
 import { formatDate } from '@/lib/format'
 import { deleteStoredPdf, fetchNotesByUser } from '@/lib/notes'
 import { notePath } from '@/lib/paths'
@@ -27,11 +27,12 @@ export function MyContributionsPage() {
 }
 
 function MyContributions() {
-  const { user } = useAuth()
+  const { user, isAdmin } = useAuth()
   const [notes, setNotes] = useState<Note[]>([])
   const [editingId, setEditingId] = useState<string | null>(null)
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
+  const [creditedName, setCreditedName] = useState('')
   const [error, setError] = useState<string | null>(null)
 
   async function load() {
@@ -53,6 +54,9 @@ function MyContributions() {
         .update({
           title: title.trim().slice(0, MAX_TITLE_LENGTH),
           description: description.trim().slice(0, MAX_DESCRIPTION_LENGTH),
+          ...(isAdmin && note.hide_uploader
+            ? { credited_name: creditedName.trim().slice(0, MAX_CREDITED_NAME_LENGTH) || null }
+            : {}),
         })
         .eq('id', note.id)
       if (updateError) throw updateError
@@ -118,6 +122,18 @@ function MyContributions() {
                     onChange={(event) => setDescription(event.target.value)}
                   />
                 </div>
+                {isAdmin && note.hide_uploader ? (
+                  <div className="space-y-2">
+                    <Label htmlFor={`credited-${note.id}`}>Original writer</Label>
+                    <Input
+                      id={`credited-${note.id}`}
+                      value={creditedName}
+                      maxLength={MAX_CREDITED_NAME_LENGTH}
+                      onChange={(event) => setCreditedName(event.target.value)}
+                      placeholder="Name of the person who wrote these notes"
+                    />
+                  </div>
+                ) : null}
                 <p className="text-xs text-muted-foreground">
                   Title and description can be changed. Replacing the PDF is not available here.
                 </p>
@@ -136,6 +152,7 @@ function MyContributions() {
                   </Link>
                   <p className="mt-1 text-sm text-muted-foreground">
                     {note.status} · {formatDate(note.created_at)}
+                    {note.credited_name ? ` · credited to ${note.credited_name}` : ''}
                   </p>
                 </div>
                 <div className="flex gap-2">
@@ -145,6 +162,7 @@ function MyContributions() {
                       setEditingId(note.id)
                       setTitle(note.title)
                       setDescription(note.description)
+                      setCreditedName(note.credited_name ?? '')
                     }}
                     disabled={note.status !== 'published'}
                   >

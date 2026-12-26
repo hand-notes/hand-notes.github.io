@@ -7,6 +7,7 @@ type SitemapNote = {
   updated_at?: string | null
   created_at?: string | null
   user_id?: string | null
+  hide_uploader?: boolean | null
 }
 
 type SitemapProfile = {
@@ -122,14 +123,22 @@ export async function generateSitemap(env: Record<string, string | undefined>) {
         notes = await fetchAll<SitemapNote>(
           supabaseUrl,
           apiKey,
-          'notes?status=eq.published&select=id,title,file_name,updated_at,created_at,user_id&order=created_at.desc',
+          'notes?status=eq.published&select=id,title,file_name,updated_at,created_at,user_id,hide_uploader&order=created_at.desc',
         )
       } catch {
-        notes = await fetchAll<SitemapNote>(
-          supabaseUrl,
-          apiKey,
-          'notes?status=eq.published&select=id,title,updated_at,created_at,user_id&order=created_at.desc',
-        )
+        try {
+          notes = await fetchAll<SitemapNote>(
+            supabaseUrl,
+            apiKey,
+            'notes?status=eq.published&select=id,title,file_name,updated_at,created_at,user_id&order=created_at.desc',
+          )
+        } catch {
+          notes = await fetchAll<SitemapNote>(
+            supabaseUrl,
+            apiKey,
+            'notes?status=eq.published&select=id,title,updated_at,created_at,user_id&order=created_at.desc',
+          )
+        }
       }
 
       const profileIds = new Set<string>()
@@ -142,7 +151,7 @@ export async function generateSitemap(env: Record<string, string | undefined>) {
             '0.8',
           ),
         )
-        if (note.user_id) profileIds.add(note.user_id)
+        if (note.user_id && !note.hide_uploader) profileIds.add(note.user_id)
       }
 
       if (profileIds.size > 0) {

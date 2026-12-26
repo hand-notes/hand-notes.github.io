@@ -21,14 +21,16 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { LibrarySidebar } from '@/components/library/LibrarySidebar'
+import { ContributorCredit } from '@/components/notes/ContributorCredit'
 import { NoteEngagement } from '@/components/notes/NoteEngagement'
 import { PdfPreview } from '@/components/notes/PdfPreview'
 import { ShareNoteDialog } from '@/components/notes/ShareNoteDialog'
 import { useAuth } from '@/contexts/AuthProvider'
 import { REPORT_REASONS } from '@/lib/constants'
+import { noteCredit } from '@/lib/credit'
 import { formatFileSize, formatShortDate, matchesSearch } from '@/lib/format'
 import { fetchNoteByKey, fetchPdfBytes, fetchPublishedNotes } from '@/lib/notes'
-import { noteFileName, noteMatchesKey, notePath, profilePath } from '@/lib/paths'
+import { noteFileName, noteMatchesKey, notePath } from '@/lib/paths'
 import { downloadBytes, safePdfName, watermarkPdf } from '@/lib/pdf'
 import { usePageMeta } from '@/lib/seo'
 import { requireSupabase } from '@/lib/supabase'
@@ -145,6 +147,7 @@ export function LibraryPage() {
         item.description,
         item.categories?.name,
         item.subjects?.name,
+        noteCredit(item).name,
       ),
     )
   }, [notes, query])
@@ -218,8 +221,9 @@ export function LibraryPage() {
     return () => window.removeEventListener('keydown', handleKey)
   }, [focusMode])
 
+  const creditName = note ? noteCredit(note).name : null
   const noteMeta = note
-    ? `by ${note.profiles?.display_name ?? 'Contributor'} · ${formatFileSize(note.file_size)} · ${formatShortDate(note.created_at)}`
+    ? `${creditName ? `by ${creditName} · ` : ''}${formatFileSize(note.file_size)} · ${formatShortDate(note.created_at)}`
     : ''
 
   usePageMeta(
@@ -293,18 +297,18 @@ export function LibraryPage() {
                   <h1 className="truncate text-lg font-semibold">{note?.title ?? 'Loading note…'}</h1>
                   {note ? (
                     <p className="hidden min-w-0 truncate text-xs text-muted-foreground sm:block">
-                      by{' '}
-                      <Link
-                        key={note.id}
-                        to={profilePath({
-                          id: note.user_id,
-                          display_name: note.profiles?.display_name ?? 'Contributor',
-                        })}
-                        className="font-medium text-foreground hover:underline"
-                      >
-                        {note.profiles?.display_name ?? 'Contributor'}
-                      </Link>
-                      {` · ${formatFileSize(note.file_size)} · ${formatShortDate(note.created_at)}`}
+                      {creditName ? (
+                        <>
+                          by{' '}
+                          <ContributorCredit
+                            key={note.id}
+                            note={note}
+                            className="font-medium text-foreground"
+                          />
+                          {` · `}
+                        </>
+                      ) : null}
+                      {`${formatFileSize(note.file_size)} · ${formatShortDate(note.created_at)}`}
                     </p>
                   ) : null}
                 </div>

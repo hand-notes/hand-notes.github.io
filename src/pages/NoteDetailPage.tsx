@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Label } from '@/components/ui/label'
@@ -20,12 +20,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { ContributorCredit } from '@/components/notes/ContributorCredit'
 import { PdfPreview } from '@/components/notes/PdfPreview'
 import { useAuth } from '@/contexts/AuthProvider'
 import { REPORT_REASONS } from '@/lib/constants'
+import { noteCredit } from '@/lib/credit'
 import { formatDate, formatFileSize } from '@/lib/format'
 import { fetchNoteById, fetchPdfBytes } from '@/lib/notes'
-import { profilePath } from '@/lib/paths'
 import { downloadBytes, safePdfName, watermarkPdf } from '@/lib/pdf'
 import { requireSupabase } from '@/lib/supabase'
 import type { Note } from '@/lib/types'
@@ -125,20 +126,14 @@ export function NoteDetailPage() {
           <p className="text-muted-foreground">{note.description || 'No description provided.'}</p>
         </div>
         <dl className="space-y-2 text-sm">
-          <div>
-            <dt className="text-muted-foreground">Contributor</dt>
-            <dd>
-              <Link
-                to={profilePath({
-                  id: note.user_id,
-                  display_name: note.profiles?.display_name ?? 'Contributor',
-                })}
-                className="hover:underline"
-              >
-                {note.profiles?.display_name ?? 'Contributor'}
-              </Link>
-            </dd>
-          </div>
+          {noteCredit(note).name ? (
+            <div>
+              <dt className="text-muted-foreground">Contributor</dt>
+              <dd>
+                <ContributorCredit note={note} />
+              </dd>
+            </div>
+          ) : null}
           <div>
             <dt className="text-muted-foreground">Uploaded</dt>
             <dd>{formatDate(note.created_at)}</dd>

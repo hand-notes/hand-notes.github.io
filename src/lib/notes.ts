@@ -35,10 +35,27 @@ export async function fetchPublishedNotes(options: {
   }
   const query = options.query ? sanitizeSearch(options.query) : ''
   if (query) {
-    request = request.or(`title.ilike.%${query}%,description.ilike.%${query}%`)
+    request = request.or(
+      `title.ilike.%${query}%,description.ilike.%${query}%,credited_name.ilike.%${query}%`,
+    )
   }
 
-  const { data, error, count } = await request
+  let { data, error, count } = await request
+  if (error?.message?.includes('credited_name') && query) {
+    let fallback = client
+      .from('notes')
+      .select(NOTE_SELECT, { count: 'exact' })
+      .eq('status', 'published')
+      .order('created_at', { ascending: false })
+      .range(from, to)
+    if (options.categoryId) fallback = fallback.eq('category_id', options.categoryId)
+    if (options.subjectId) fallback = fallback.eq('subject_id', options.subjectId)
+    fallback = fallback.or(`title.ilike.%${query}%,description.ilike.%${query}%`)
+    const retry = await fallback
+    data = retry.data
+    error = retry.error
+    count = retry.count
+  }
   if (error) throw error
   return { notes: (data ?? []) as Note[], count: count ?? 0 }
 }
@@ -70,7 +87,11 @@ export async function fetchNoteByKey(key: string) {
   return null
 }
 
-export async function fetchNotesByUser(userId: string, publishedOnly = true) {
+export async function fetchNotesByUser(
+  userId: string,
+  publishedOnly = true,
+  publicOnly = false,
+) {
   const client = requireSupabase()
   let request = client
     .from('notes')
@@ -81,10 +102,17 @@ export async function fetchNotesByUser(userId: string, publishedOnly = true) {
   if (publishedOnly) {
     request = request.eq('status', 'published')
   }
+  if (publicOnly) {
+    request = request.eq('hide_uploader', false)
+  }
 
   const { data, error } = await request
+  if (error?.message?.includes('hide_uploader') && publicOnly) {
+    return fetchNotesByUser(userId, publishedOnly, false)
+  }
   if (error) throw error
-  return (data ?? []) as Note[]
+  const notes = (data ?? []) as Note[]
+  return publicOnly ? notes.filter((note) => !note.hide_uploader) : notes
 }
 
 export async function getSignedNoteUrl(storagePath: string) {

@@ -35,7 +35,7 @@ export function ProfilePage() {
           setNotes([])
           return
         }
-        setNotes(await fetchNotesByUser(nextProfile.id, true))
+        setNotes(await fetchNotesByUser(nextProfile.id, true, true))
       })
       .catch((err: unknown) => {
         setError(err instanceof Error ? err.message : 'Could not load this profile.')

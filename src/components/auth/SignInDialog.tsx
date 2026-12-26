@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -8,6 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { useAuth } from '@/contexts/AuthProvider'
 
 type SignInDialogProps = {
   open: boolean
@@ -16,6 +17,9 @@ type SignInDialogProps = {
 }
 
 export function SignInDialog({ open, onOpenChange, action = 'continue' }: SignInDialogProps) {
+  const { configured, signInWithGoogle } = useAuth()
+  const [error, setError] = useState<string | null>(null)
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
@@ -30,10 +34,21 @@ export function SignInDialog({ open, onOpenChange, action = 'continue' }: SignIn
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Not now
           </Button>
-          <Button asChild>
-            <Link to="/login">Continue with Google</Link>
+          <Button
+            disabled={!configured}
+            onClick={() => {
+              setError(null)
+              void signInWithGoogle()
+                .then(() => onOpenChange(false))
+                .catch((err: unknown) => {
+                  setError(err instanceof Error ? err.message : 'Could not start Google sign-in.')
+                })
+            }}
+          >
+            Continue with Google
           </Button>
         </DialogFooter>
+        {error ? <p className="text-sm text-destructive">{error}</p> : null}
       </DialogContent>
     </Dialog>
   )

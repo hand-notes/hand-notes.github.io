@@ -19,7 +19,9 @@ export function PrivacyPage() {
       <p>
         Uploaded PDF files are kept in private storage. Note titles, descriptions, categories,
         subjects, reports, comments, helpful marks, read counts, and moderation logs are stored so
-        the library and takedown process can work. Site visit totals are kept for the site owner.
+        the library and takedown process can work. If an administrator uploads collected notes, they
+        may add the original writer’s name so that person can be credited even without an account.
+        Site visit totals are kept for the site owner.
       </p>
       <h2 className="text-xl font-semibold">Visit analytics</h2>
       <p>

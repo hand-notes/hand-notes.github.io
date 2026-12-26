@@ -19,6 +19,7 @@ import {
   MAX_DESCRIPTION_LENGTH,
   MAX_PDF_BYTES,
   MAX_CATEGORY_LENGTH,
+  MAX_CREDITED_NAME_LENGTH,
   MAX_TITLE_LENGTH,
   MAX_TOPIC_LENGTH,
   PDF_COMPRESS_URL,
@@ -94,7 +95,7 @@ function UploadGuestPreview() {
 }
 
 function UploadForm({ preview = false }: { preview?: boolean }) {
-  const { user } = useAuth()
+  const { user, isAdmin } = useAuth()
   const navigate = useNavigate()
   const [categories, setCategories] = useState<Category[]>([])
   const [subjects, setSubjects] = useState<Subject[]>([])
@@ -104,6 +105,7 @@ function UploadForm({ preview = false }: { preview?: boolean }) {
   const [subjectId, setSubjectId] = useState('')
   const [newCategory, setNewCategory] = useState('')
   const [newTopic, setNewTopic] = useState('')
+  const [creditedName, setCreditedName] = useState('')
   const [file, setFile] = useState<File | null>(null)
   const [fileHint, setFileHint] = useState<string | null>(null)
   const [rewriting, setRewriting] = useState(false)
@@ -150,6 +152,9 @@ function UploadForm({ preview = false }: { preview?: boolean }) {
       }
       if (newTopic.trim().length > MAX_TOPIC_LENGTH) {
         throw new Error(`Topic must be ${MAX_TOPIC_LENGTH} characters or fewer.`)
+      }
+      if (isAdmin && creditedName.trim().length > MAX_CREDITED_NAME_LENGTH) {
+        throw new Error(`Original writer name must be ${MAX_CREDITED_NAME_LENGTH} characters or fewer.`)
       }
       if (!categoryId && !newCategory.trim()) throw new Error('সঠিক ক্যাটাগরি বেছে নিন, অথবা তালিকা থেকে নতুন ক্যাটাগরি যোগ করুন।')
       if (!subjectId && !newTopic.trim()) throw new Error('সঠিক সাব-ক্যাটাগরি বেছে নিন, অথবা তালিকা থেকে নতুন সাব-ক্যাটাগরি যোগ করুন।')
@@ -199,17 +204,45 @@ function UploadForm({ preview = false }: { preview?: boolean }) {
         file_size: file.size,
         status: 'published' as const,
       }
+      const credited = isAdmin ? creditedName.trim() : ''
       let insertResult = await client
         .from('notes')
         .insert({
           ...noteRow,
           file_name: file.name.trim().slice(0, 120) || `${title.trim() || 'handnote'}.pdf`,
+          ...(isAdmin
+            ? {
+                hide_uploader: true,
+                credited_name: credited || null,
+              }
+            : {}),
         })
         .select('id')
         .single()
 
       if (insertResult.error?.message?.includes('file_name')) {
-        insertResult = await client.from('notes').insert(noteRow).select('id').single()
+        insertResult = await client
+          .from('notes')
+          .insert({
+            ...noteRow,
+            ...(isAdmin
+              ? {
+                  hide_uploader: true,
+                  credited_name: credited || null,
+                }
+              : {}),
+          })
+          .select('id')
+          .single()
+      }
+
+      if (
+        isAdmin &&
+        (insertResult.error?.message?.includes('credited_name') ||
+          insertResult.error?.message?.includes('hide_uploader'))
+      ) {
+        await deleteStoredPdf(storagePath)
+        throw new Error('Run supabase/add-credited-contributor.sql in the Supabase SQL editor first.')
       }
 
       if (insertResult.error || !insertResult.data) {
@@ -247,6 +280,23 @@ function UploadForm({ preview = false }: { preview?: boolean }) {
           disabled={preview}
         />
       </div>
+      {isAdmin && !preview ? (
+        <div className="space-y-2 rounded-xl border bg-muted/30 p-4">
+          <Label htmlFor="credited-name">Original writer</Label>
+          <Input
+            id="credited-name"
+            value={creditedName}
+            maxLength={MAX_CREDITED_NAME_LENGTH}
+            onChange={(event) => setCreditedName(event.target.value)}
+            placeholder="Name of the person who wrote these notes"
+          />
+          <p className="text-xs text-muted-foreground">
+            Optional. Use this when you collected notes from someone who is not on hand notes. Your
+            admin name stays hidden. If you leave this blank, the note is published without a
+            contributor name.
+          </p>
+        </div>
+      ) : null}
       <div className="space-y-2">
         <Label htmlFor="description">Description</Label>
         <Textarea

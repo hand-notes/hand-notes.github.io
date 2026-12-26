@@ -10,6 +10,7 @@ export const MAX_TITLE_LENGTH = 120
 export const MAX_DESCRIPTION_LENGTH = 2000
 export const MAX_TOPIC_LENGTH = 60
 export const MAX_CATEGORY_LENGTH = 60
+export const MAX_CREDITED_NAME_LENGTH = 80
 export const SIGNED_URL_TTL_SECONDS = 120
 export const PAGE_SIZE = 12
 export const WATERMARK_TEXT = `${SITE_NAME} · ${SITE_URL}`

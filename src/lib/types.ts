@@ -32,6 +32,8 @@ export type Note = {
   subject_id: string
   storage_path: string
   file_name?: string | null
+  credited_name?: string | null
+  hide_uploader?: boolean
   file_size: number
   read_count?: number
   helpful_count?: number
