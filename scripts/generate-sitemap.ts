@@ -1,4 +1,21 @@
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+
 const SITE_URL = 'https://hand-notes.github.io'
+
+type BcsSitemap = {
+  subjects: Array<{
+    slug: string
+    topics: Array<{
+      slug: string
+      subtopics: Array<{ slug: string }>
+    }>
+  }>
+}
+
+const bcsRoadmap = JSON.parse(
+  readFileSync(path.resolve(import.meta.dirname, '../src/data/bcs-roadmap.json'), 'utf8'),
+) as BcsSitemap
 
 type SitemapNote = {
   id: string
@@ -118,9 +135,25 @@ export async function generateSitemap(env: Record<string, string | undefined>) {
   const entries = [
     urlEntry(`${SITE_URL}/`, null, 'daily', '1.0'),
     urlEntry(`${SITE_URL}/explore`, null, 'daily', '0.9'),
+    urlEntry(`${SITE_URL}/bcs`, null, 'weekly', '0.8'),
     urlEntry(`${SITE_URL}/terms`, null, 'monthly', '0.3'),
     urlEntry(`${SITE_URL}/privacy`, null, 'monthly', '0.3'),
   ]
+
+  for (const subject of bcsRoadmap.subjects) {
+    for (const topic of subject.topics) {
+      for (const subtopic of topic.subtopics) {
+        entries.push(
+          urlEntry(
+            `${SITE_URL}/bcs/${subject.slug}/${topic.slug}/${subtopic.slug}`,
+            null,
+            'monthly',
+            '0.5',
+          ),
+        )
+      }
+    }
+  }
 
   if (supabaseUrl && apiKey && !supabaseUrl.includes('YOUR_PROJECT_REF')) {
     try {

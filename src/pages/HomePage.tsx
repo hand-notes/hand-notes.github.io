@@ -119,6 +119,9 @@ export function HomePage() {
               <Link to="/explore">Open library</Link>
             </Button>
             <Button asChild variant="outline">
+              <Link to="/bcs">BCS roadmap</Link>
+            </Button>
+            <Button asChild variant="outline">
               <Link to="/upload">Upload a PDF</Link>
             </Button>
           </div>

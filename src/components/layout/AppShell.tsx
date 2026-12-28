@@ -1,5 +1,5 @@
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { Compass, Home, Menu, Upload } from 'lucide-react'
+import { Compass, Home, Map, Menu, Upload } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
@@ -18,6 +18,7 @@ import { cn } from '@/lib/utils'
 const navItems = [
   { to: '/', label: 'Home', icon: Home },
   { to: '/explore', label: 'Explore', icon: Compass },
+  { to: '/bcs', label: 'BCS', icon: Map },
   { to: '/upload', label: 'Upload', icon: Upload },
 ]
 
@@ -32,6 +33,7 @@ export function AppShell() {
   const location = useLocation()
   const [open, setOpen] = useState(false)
   const isLibrary = location.pathname === '/explore' || location.pathname.startsWith('/notes/')
+  const isBcs = location.pathname === '/bcs' || location.pathname.startsWith('/bcs/')
 
   useEffect(() => {
     if (!configured) return
@@ -166,7 +168,9 @@ export function AppShell() {
         className={
           isLibrary
             ? 'flex min-h-0 w-full flex-1 flex-col overflow-hidden'
-            : 'mx-auto w-full max-w-6xl flex-1 px-4 py-8'
+            : isBcs
+              ? 'mx-auto w-full max-w-7xl flex-1 px-4 py-8'
+              : 'mx-auto w-full max-w-6xl flex-1 px-4 py-8'
         }
       >
         <Outlet />
@@ -176,6 +180,9 @@ export function AppShell() {
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>handnote is a free library of handwritten study notes.</p>
           <div className="flex gap-4">
+            <Link to="/bcs" className="hover:text-foreground">
+              BCS
+            </Link>
             <Link to="/terms" className="hover:text-foreground">
               Terms
             </Link>

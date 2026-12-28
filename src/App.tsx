@@ -3,6 +3,8 @@ import { AppShell } from '@/components/layout/AppShell'
 import { AuthProvider } from '@/contexts/AuthProvider'
 import { AdminPage } from '@/pages/AdminPage'
 import { AuthCallbackPage } from '@/pages/AuthCallbackPage'
+import { BcsPage } from '@/pages/BcsPage'
+import { BcsTopicPage } from '@/pages/BcsTopicPage'
 import { HomePage } from '@/pages/HomePage'
 import { LibraryPage } from '@/pages/LibraryPage'
 import { LoginPage } from '@/pages/LoginPage'
@@ -21,6 +23,8 @@ export default function App() {
           <Route element={<AppShell />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/explore" element={<LibraryPage />} />
+            <Route path="/bcs" element={<BcsPage />} />
+            <Route path="/bcs/:subjectSlug/:topicSlug/:subtopicSlug" element={<BcsTopicPage />} />
             <Route path="/notes/:noteKey" element={<LibraryPage />} />
             <Route path="/notes/:id/:slug" element={<LibraryPage />} />
             <Route path="/upload" element={<UploadPage />} />

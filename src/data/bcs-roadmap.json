@@ -1,0 +1,4488 @@
+{
+  "id": "bcs-preliminary",
+  "titleBn": "বিসিএস প্রিলিমিনারি রোডম্যাপ",
+  "titleEn": "BCS Preliminary Roadmap",
+  "summaryBn": "৫০তম বিসিএস থেকে কার্যকর ২০০ নম্বরের প্রিলিমিনারি সিলেবাস এবং ৩৫-৫০তম বিসিএস প্রিলির প্রশ্ন বিশ্লেষণ অনুসারে সাজানো ধাপে ধাপে পড়ার পথ।",
+  "summaryEn": "A step-by-step BCS preliminary path based on the 200-mark syllabus from the 50th BCS and the 35th-50th BCS question analysis.",
+  "exam": {
+    "nameBn": "বিসিএস প্রিলিমিনারি",
+    "nameEn": "BCS Preliminary",
+    "marks": 200,
+    "durationMinutes": 120,
+    "negativeMark": 0.5,
+    "questionType": "MCQ",
+    "syllabusFrom": "50th BCS",
+    "authority": "Bangladesh Public Service Commission"
+  },
+  "sources": [
+    {
+      "id": "bpsc-syllabus",
+      "title": "BPSC BCS preliminary syllabus and mark distribution",
+      "url": "https://bpsc.gov.bd"
+    },
+    {
+      "id": "facebook-analysis",
+      "title": "৩৫-৫০ তম বিসিএস প্রিলির প্রশ্ন বিশ্লেষণ ৫২ তম বিসিএসের জন্য",
+      "group": "BCS Preliminary Question Bank",
+      "author": "Puspita Das",
+      "url": "https://www.facebook.com/groups/796055825472970/permalink/1727628042315739",
+      "imageCount": 24
+    }
+  ],
+  "facebookAnalysisFile": "bcs-facebook-analysis.json",
+  "subjects": [
+    {
+      "id": "bangla",
+      "slug": "bangla",
+      "order": 1,
+      "nameBn": "বাংলা ভাষা ও সাহিত্য",
+      "nameEn": "Bangla Language and Literature",
+      "marks": 30,
+      "language": "bn",
+      "topics": [
+        {
+          "id": "bangla-language",
+          "slug": "bangla-language",
+          "nameBn": "বাংলা ভাষা",
+          "nameEn": "Bangla Language",
+          "marks": 15,
+          "subtopics": [
+            {
+              "id": "bangla-language-fb-1",
+              "slug": "language-grammar-and-phonetics",
+              "nameBn": "ভাষা, ব্যাকরণ, ধ্বনি",
+              "nameEn": "Language, grammar and phonetics",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-language-fb-2",
+              "slug": "letters",
+              "nameBn": "বর্ণ",
+              "nameEn": "Letters",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-language-fb-3",
+              "slug": "words-and-morphology",
+              "nameBn": "শব্দ, শব্দতত্ত্ব",
+              "nameEn": "Words and morphology",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-language-fb-4",
+              "slug": "sandhi",
+              "nameBn": "সন্ধি",
+              "nameEn": "Sandhi",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-language-fb-5",
+              "slug": "suffix-and-root",
+              "nameBn": "প্রত্যয়, ধাতু",
+              "nameEn": "Suffix and root",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-language-fb-6",
+              "slug": "parts-of-speech",
+              "nameBn": "পদ",
+              "nameEn": "Parts of speech",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-language-fb-7",
+              "slug": "compound-words",
+              "nameBn": "সমাস",
+              "nameEn": "Compound words",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-language-fb-8",
+              "slug": "sentence",
+              "nameBn": "বাক্য",
+              "nameEn": "Sentence",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-language-fb-9",
+              "slug": "spelling-and-sentence-correction",
+              "nameBn": "বানান ও বাক্যশুদ্ধি",
+              "nameEn": "Spelling and sentence correction",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-language-fb-10",
+              "slug": "usage-and-misuse",
+              "nameBn": "প্রয়োগ-অপপ্রয়োগ",
+              "nameEn": "Usage and misuse",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-language-fb-11",
+              "slug": "terminology",
+              "nameBn": "পরিভাষা",
+              "nameEn": "Terminology",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-language-fb-12",
+              "slug": "synonyms",
+              "nameBn": "সমার্থক শব্দ",
+              "nameEn": "Synonyms",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-language-fb-13",
+              "slug": "antonyms",
+              "nameBn": "বিপরীতার্থক শব্দ",
+              "nameEn": "Antonyms",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-language-fb-14",
+              "slug": "case-and-inflection",
+              "nameBn": "কারক ও বিভক্তি",
+              "nameEn": "Case and inflection",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-language-fb-15",
+              "slug": "idioms",
+              "nameBn": "বাগধারা",
+              "nameEn": "Idioms",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-language-fb-16",
+              "slug": "one-word-substitution",
+              "nameBn": "এক কথায় প্রকাশ",
+              "nameEn": "One-word substitution",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-language-fb-17",
+              "slug": "prefix",
+              "nameBn": "উপসর্গ",
+              "nameEn": "Prefix",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-language-fb-18",
+              "slug": "other-topics",
+              "nameBn": "অন্যান্য",
+              "nameEn": "Other topics",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-language-other-1",
+              "slug": "bangla-language-other-1",
+              "nameBn": "বাংলা ভাষার উদ্ভব ও ক্রমবিকাশ",
+              "nameEn": "Origin and development of Bangla",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৯তম",
+                "৪৭তম",
+                "৪৩তম",
+                "৪২তম",
+                "৪১তম",
+                "৪৬তম"
+              ]
+            },
+            {
+              "id": "bangla-language-other-2",
+              "slug": "bangla-language-other-2",
+              "nameBn": "অভিধান",
+              "nameEn": "Dictionary",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৭তম",
+                "৪৬তম",
+                "৪১তম"
+              ]
+            },
+            {
+              "id": "bangla-language-other-3",
+              "slug": "bangla-language-other-3",
+              "nameBn": "ছন্দ",
+              "nameEn": "Metre",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৮তম"
+              ]
+            },
+            {
+              "id": "bangla-language-other-4",
+              "slug": "bangla-language-other-4",
+              "nameBn": "অলংকার",
+              "nameEn": "Figures of speech",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৪তম"
+              ]
+            },
+            {
+              "id": "bangla-language-other-5",
+              "slug": "bangla-language-other-5",
+              "nameBn": "ধ্বনির পরিবর্তন",
+              "nameEn": "Sound change",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৫০তম",
+                "৪২তম",
+                "৪৪তম",
+                "৪৩তম",
+                "৪৬তম",
+                "৪২তম"
+              ]
+            },
+            {
+              "id": "bangla-language-other-6",
+              "slug": "bangla-language-other-6",
+              "nameBn": "দ্বিরুক্ত শব্দ",
+              "nameEn": "Reduplicated words",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৮তম",
+                "৪৬তম",
+                "৪২তম"
+              ]
+            },
+            {
+              "id": "bangla-language-other-7",
+              "slug": "bangla-language-other-7",
+              "nameBn": "বিসিএস",
+              "nameEn": "BCS",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪২তম"
+              ]
+            },
+            {
+              "id": "bangla-language-other-8",
+              "slug": "bangla-language-other-8",
+              "nameBn": "বচন",
+              "nameEn": "Number",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৯তম",
+                "৪৮তম",
+                "৪৬তম",
+                "৪২তম"
+              ]
+            },
+            {
+              "id": "bangla-language-other-9",
+              "slug": "bangla-language-other-9",
+              "nameBn": "ণত্ব-ষত্ব বিধান",
+              "nameEn": "Na-twa and Sha-twa rules",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৩৬তম"
+              ]
+            },
+            {
+              "id": "bangla-language-other-10",
+              "slug": "bangla-language-other-10",
+              "nameBn": "ক্রিয়ার কাল",
+              "nameEn": "Verb tense",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৩৯তম"
+              ]
+            },
+            {
+              "id": "bangla-language-other-11",
+              "slug": "bangla-language-other-11",
+              "nameBn": "উক্তি",
+              "nameEn": "Speech",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৬তম"
+              ]
+            },
+            {
+              "id": "bangla-language-other-12",
+              "slug": "bangla-language-other-12",
+              "nameBn": "নাচ",
+              "nameEn": "Dance",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৯তম"
+              ]
+            },
+            {
+              "id": "bangla-language-syl-1",
+              "slug": "language-and-bangla-language-style",
+              "nameBn": "ভাষা ও বাংলা ভাষার রীতি",
+              "nameEn": "Language and Bangla language style",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "bangla-language-syl-2",
+              "slug": "phonetics-and-letters",
+              "nameBn": "ধ্বনি ও বর্ণ-প্রকরণ",
+              "nameEn": "Phonetics and letters",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "bangla-language-syl-3",
+              "slug": "pronunciation-rules",
+              "nameBn": "ধ্বনির উচ্চারণ বিধি",
+              "nameEn": "Pronunciation rules",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "bangla-language-syl-4",
+              "slug": "gender",
+              "nameBn": "লিঙ্গ",
+              "nameEn": "Gender",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "bangla-language-syl-5",
+              "slug": "numerals",
+              "nameBn": "সংখ্যাবাচক শব্দ",
+              "nameEn": "Numerals",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "bangla-language-syl-6",
+              "slug": "enclitics",
+              "nameBn": "পদাশ্রিত নির্দেশক",
+              "nameEn": "Enclitics",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "bangla-language-syl-7",
+              "slug": "postpositions",
+              "nameBn": "অনুসর্গ",
+              "nameEn": "Postpositions",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "bangla-language-syl-8",
+              "slug": "definition-and-qualities-of-a-sentence",
+              "nameBn": "বাক্যের সংজ্ঞা ও গুণ",
+              "nameEn": "Definition and qualities of a sentence",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "bangla-language-syl-9",
+              "slug": "types-of-sentences",
+              "nameBn": "বাক্যের প্রকারভেদ",
+              "nameEn": "Types of sentences",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "bangla-language-syl-10",
+              "slug": "narration-change",
+              "nameBn": "বাক্য ও উক্তির পরিবর্তন",
+              "nameEn": "Narration change",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "bangla-language-syl-11",
+              "slug": "voice-change",
+              "nameBn": "বাচ্য ও বাচ্য পরিবর্তন",
+              "nameEn": "Voice change",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "bangla-language-syl-12",
+              "slug": "punctuation",
+              "nameBn": "যতিচিহ্ন",
+              "nameEn": "Punctuation",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "bangla-language-syl-13",
+              "slug": "word-pairs-and-near-homophones",
+              "nameBn": "শব্দজোড় ও প্রায় সমোচ্চারিত শব্দ",
+              "nameEn": "Word pairs and near-homophones",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "bangla-language-syl-14",
+              "slug": "proverbs",
+              "nameBn": "প্রবাদ-প্রবচন",
+              "nameEn": "Proverbs",
+              "resources": [],
+              "source": "syllabus"
+            }
+          ]
+        },
+        {
+          "id": "bangla-literature",
+          "slug": "bangla-literature",
+          "nameBn": "বাংলা সাহিত্য",
+          "nameEn": "Bangla Literature",
+          "marks": 8,
+          "subtopics": [
+            {
+              "id": "bangla-literature-fb-1",
+              "slug": "ancient-period-charyapada",
+              "nameBn": "প্রাচীন যুগ (চর্যাপদ)",
+              "nameEn": "Ancient period (Charyapada)",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-literature-fb-2",
+              "slug": "medieval-period",
+              "nameBn": "মধ্যযুগ",
+              "nameEn": "Medieval period",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-literature-fb-3",
+              "slug": "srikrishna-kirtan",
+              "nameBn": "শ্রীকৃষ্ণকীর্তন কাব্য",
+              "nameEn": "Srikrishna Kirtan",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-literature-fb-4",
+              "slug": "vaishnava-literature",
+              "nameBn": "বৈষ্ণব সাহিত্য",
+              "nameEn": "Vaishnava literature",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-literature-fb-5",
+              "slug": "biographical-literature",
+              "nameBn": "জীবনী সাহিত্য",
+              "nameEn": "Biographical literature",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-literature-fb-6",
+              "slug": "mangal-kavya",
+              "nameBn": "মঙ্গল কাব্য",
+              "nameEn": "Mangal Kavya",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-literature-fb-7",
+              "slug": "romantic-narrative-poems",
+              "nameBn": "রোমান্টিক প্রণয়োপাখ্যান",
+              "nameEn": "Romantic narrative poems",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-literature-fb-8",
+              "slug": "arakan-literature",
+              "nameBn": "আরাকান",
+              "nameEn": "Arakan literature",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-literature-fb-9",
+              "slug": "bangla-literature-in-royal-courts",
+              "nameBn": "রাজসভার বাংলা সাহিত্য",
+              "nameEn": "Bangla literature in royal courts",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-literature-fb-10",
+              "slug": "puthi-and-folk-literature",
+              "nameBn": "পুথি ও লোকসাহিত্য",
+              "nameEn": "Puthi and folk literature",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-literature-fb-11",
+              "slug": "other-topics",
+              "nameBn": "অন্যান্য",
+              "nameEn": "Other topics",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bangla-literature-other-1",
+              "slug": "bangla-literature-other-1",
+              "nameBn": "অনুবাদ সাহিত্য",
+              "nameEn": "Translated literature",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৩৫তম"
+              ]
+            },
+            {
+              "id": "bangla-literature-other-2",
+              "slug": "bangla-literature-other-2",
+              "nameBn": "কবিগান",
+              "nameEn": "Kobi gaan",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৩৬তম"
+              ]
+            },
+            {
+              "id": "bangla-literature-other-3",
+              "slug": "bangla-literature-other-3",
+              "nameBn": "পাঁচালি গান",
+              "nameEn": "Panchali songs",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৬তম"
+              ]
+            },
+            {
+              "id": "bangla-literature-other-4",
+              "slug": "bangla-literature-other-4",
+              "nameBn": "চারনকবি মুকুন্দদাস",
+              "nameEn": "Charan kabi Mukunda Das",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪১তম"
+              ]
+            },
+            {
+              "id": "bangla-literature-other-5",
+              "slug": "bangla-literature-other-5",
+              "nameBn": "অঙ্গনামা/যুদ্ধকাব্য",
+              "nameEn": "War poetry",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৫তম"
+              ]
+            },
+            {
+              "id": "bangla-literature-syl-1",
+              "slug": "poets-of-charyapada",
+              "nameBn": "চর্যাপদের কবিগণ",
+              "nameEn": "Poets of Charyapada",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "bangla-literature-syl-2",
+              "slug": "vaishnava-padavali",
+              "nameBn": "বৈষ্ণব পদাবলি",
+              "nameEn": "Vaishnava padavali",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "bangla-literature-syl-3",
+              "slug": "gitika",
+              "nameBn": "গীতিকা",
+              "nameEn": "Gitika",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "bangla-literature-syl-4",
+              "slug": "important-medieval-poets-and-writers",
+              "nameBn": "মধ্যযুগের গুরুত্বপূর্ণ কবি ও লেখক",
+              "nameEn": "Important medieval poets and writers",
+              "resources": [],
+              "source": "syllabus"
+            }
+          ]
+        },
+        {
+          "id": "adhunik-jug",
+          "slug": "adhunik-jug",
+          "nameBn": "আধুনিক যুগ",
+          "nameEn": "Modern period",
+          "marks": 7,
+          "subtopics": [
+            {
+              "id": "adhunik-jug-fb-1",
+              "slug": "fort-william-college",
+              "nameBn": "ফোর্ট উইলিয়াম কলেজ",
+              "nameEn": "Fort William College",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৭তম",
+                "৪৬তম",
+                "৩৮তম",
+                "৩৬তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-2",
+              "slug": "ishwar-chandra",
+              "nameBn": "ঈশ্বরচন্দ্র",
+              "nameEn": "Ishwar Chandra",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪০তম",
+                "৩৬তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-3",
+              "slug": "muslim-sahitya-samaj",
+              "nameBn": "মুসলিম সাহিত্য সমাজ",
+              "nameEn": "Muslim Sahitya Samaj",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৩তম",
+                "৪৪তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-4",
+              "slug": "rabindranath-tagore",
+              "nameBn": "রবীন্দ্রনাথ ঠাকুর",
+              "nameEn": "Rabindranath Tagore",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৭তম",
+                "৪৬তম",
+                "৪৫তম",
+                "৪৪তম",
+                "৪৩তম",
+                "৪১তম",
+                "৪০তম",
+                "৩৯তম",
+                "৩৮তম",
+                "৩৭তম",
+                "৩৬তম",
+                "৩৫তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-5",
+              "slug": "pyarichand-mitra",
+              "nameBn": "প্যারীচাঁদ মিত্র",
+              "nameEn": "Pyarichand Mitra",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৭তম",
+                "৪৫তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-6",
+              "slug": "ishwar-chandra-vidyasagar",
+              "nameBn": "ঈশ্বরচন্দ্র বিদ্যাসাগর",
+              "nameEn": "Ishwar Chandra Vidyasagar",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৬তম",
+                "৪৫তম",
+                "৪৩তম",
+                "৩৬তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-7",
+              "slug": "michael-madhusudan-dutt",
+              "nameBn": "মাইকেল মধুসূদন দত্ত",
+              "nameEn": "Michael Madhusudan Dutt",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৬তম",
+                "৪৫তম",
+                "৪০তম",
+                "৩৮তম",
+                "৩৬তম",
+                "৩৫তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-8",
+              "slug": "bankim-chandra-chattopadhyay",
+              "nameBn": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়",
+              "nameEn": "Bankim Chandra Chattopadhyay",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৭তম",
+                "৪৬তম",
+                "৪৪তম",
+                "৪৩তম",
+                "৪০তম",
+                "৩৭তম",
+                "৩৫তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-9",
+              "slug": "dinabandhu-mitra",
+              "nameBn": "দীনবন্ধু মিত্র",
+              "nameEn": "Dinabandhu Mitra",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪০তম",
+                "৩৮তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-10",
+              "slug": "syed-shamsul-haq",
+              "nameBn": "সৈয়দ শামসুল হক",
+              "nameEn": "Syed Shamsul Haq",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪১তম",
+                "৪৭তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-11",
+              "slug": "akhtaruzzaman-elias",
+              "nameBn": "আখতারুজ্জামান ইলিয়াস",
+              "nameEn": "Akhtaruzzaman Elias",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৫তম",
+                "৪৬তম",
+                "৩৫তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-12",
+              "slug": "abul-fazal",
+              "nameBn": "আবুল ফজল",
+              "nameEn": "Abul Fazal",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৬তম",
+                "৪৫তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-13",
+              "slug": "kazi-nazrul-islam",
+              "nameBn": "কাজী নজরুল ইসলাম",
+              "nameEn": "Kazi Nazrul Islam",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৫০তম",
+                "৪৬তম",
+                "৪৫তম",
+                "৪৩তম",
+                "৪২তম",
+                "৪০তম",
+                "৪৪তম",
+                "৪৭তম",
+                "৩৭তম",
+                "৩৮তম",
+                "৩৬তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-14",
+              "slug": "farrukh-ahmad",
+              "nameBn": "ফররুখ আহমদ",
+              "nameEn": "Farrukh Ahmad",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪১তম",
+                "৪৮তম",
+                "৩৭তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-15",
+              "slug": "ahmed-sharif",
+              "nameBn": "আহমদ শরীফ",
+              "nameEn": "Ahmed Sharif",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৪তম",
+                "৩৬তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-16",
+              "slug": "syed-waliullah",
+              "nameBn": "সৈয়দ ওয়ালীউল্লাহ",
+              "nameEn": "Syed Waliullah",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৭তম",
+                "৪৪তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-17",
+              "slug": "munier-chowdhury",
+              "nameBn": "মুনীর চৌধুরী",
+              "nameEn": "Munier Chowdhury",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৩৮তম",
+                "৩৬তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-18",
+              "slug": "shamsur-rahman",
+              "nameBn": "শামসুর রাহমান",
+              "nameEn": "Shamsur Rahman",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৬তম",
+                "৪৫তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-19",
+              "slug": "mir-mosharraf-hossain",
+              "nameBn": "মীর মশাররফ হোসেন",
+              "nameEn": "Mir Mosharraf Hossain",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৭তম",
+                "৪৫তম",
+                "৪৪তম",
+                "৩৯তম",
+                "৩৭তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-20",
+              "slug": "pramatha-chaudhuri",
+              "nameBn": "প্রমথ চৌধুরী",
+              "nameEn": "Pramatha Chaudhuri",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৫তম",
+                "৪৩তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-21",
+              "slug": "roquia-sakhawat-hossain",
+              "nameBn": "রোকেয়া সাখাওয়াত হোসেন",
+              "nameEn": "Roquia Sakhawat Hossain",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৩৯তম",
+                "৩৮তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-22",
+              "slug": "ismail-hossain-siraji",
+              "nameBn": "ইসমাইল হোসেন সিরাজী",
+              "nameEn": "Ismail Hossain Siraji",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৮তম",
+                "৪৭তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-23",
+              "slug": "haraprasad-shastri",
+              "nameBn": "হরপ্রসাদ শাস্ত্রী",
+              "nameEn": "Haraprasad Shastri",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৬তম",
+                "৪৩তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-24",
+              "slug": "dr-muhammad-shahidullah",
+              "nameBn": "ড. মুহম্মদ শহীদুল্লাহ",
+              "nameEn": "Dr Muhammad Shahidullah",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৩৭তম",
+                "২৪তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-25",
+              "slug": "swarnakumari-devi",
+              "nameBn": "স্বর্ণকুমারী দেবী",
+              "nameEn": "Swarnakumari Devi",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৬তম",
+                "৪৩তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-26",
+              "slug": "abul-mansur-ahmad",
+              "nameBn": "আবুল মনসুর আহমদ",
+              "nameEn": "Abul Mansur Ahmad",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৯তম",
+                "৪৩তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-27",
+              "slug": "jibanananda-das",
+              "nameBn": "জীবনানন্দ দাশ",
+              "nameEn": "Jibanananda Das",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৭তম",
+                "৪৩তম",
+                "৪২তম",
+                "৩৯তম",
+                "৩৬তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-28",
+              "slug": "jasimuddin",
+              "nameBn": "জসীমউদ্দীন",
+              "nameEn": "Jasimuddin",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৫০তম",
+                "৪৭তম",
+                "৪০তম",
+                "৩৮তম",
+                "৩৬তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-29",
+              "slug": "shawkat-osman",
+              "nameBn": "শওকত ওসমান",
+              "nameEn": "Shawkat Osman",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৩তম",
+                "৩৬তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-30",
+              "slug": "bibhutibhushan-bandyopadhyay",
+              "nameBn": "বিভূতিভূষণ বন্দ্যোপাধ্যায়",
+              "nameEn": "Bibhutibhushan Bandyopadhyay",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৭তম",
+                "৪৬তম",
+                "৪৪তম",
+                "৪১তম",
+                "৪০তম",
+                "৩৯তম",
+                "৩৮তম",
+                "৩৭তম",
+                "৩৬তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-31",
+              "slug": "tarashankar-bandyopadhyay",
+              "nameBn": "তারাশঙ্কর বন্দ্যোপাধ্যায়",
+              "nameEn": "Tarashankar Bandyopadhyay",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৫০তম",
+                "৪৯তম",
+                "৪৮তম",
+                "৪৬তম",
+                "৪৪তম",
+                "৪০তম",
+                "৩৭তম",
+                "৩৬তম",
+                "৩৫তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-32",
+              "slug": "abul-mansur-ahmad-2",
+              "nameBn": "আবুল মনসুর আহমদ",
+              "nameEn": "Abul Mansur Ahmad",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৬তম",
+                "৪৫তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-33",
+              "slug": "shawkat-osman-2",
+              "nameBn": "শওকত ওসমান",
+              "nameEn": "Shawkat Osman",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৬তম",
+                "৩৭তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-34",
+              "slug": "humayun-azad",
+              "nameBn": "হুমায়ুন আজাদ",
+              "nameEn": "Humayun Azad",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪১তম",
+                "৩৭তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-35",
+              "slug": "selina-hossain",
+              "nameBn": "সেলিনা হোসেন",
+              "nameEn": "Selina Hossain",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৬তম",
+                "৪২তম",
+                "৩৭তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-36",
+              "slug": "motahar-hossain-chowdhury",
+              "nameBn": "মোতাহার হোসেন চৌধুরী",
+              "nameEn": "Motahar Hossain Chowdhury",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৫তম",
+                "৩৭তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-37",
+              "slug": "sunil-gangopadhyay",
+              "nameBn": "সুনীল গঙ্গোপাধ্যায়",
+              "nameEn": "Sunil Gangopadhyay",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৩৬তম",
+                "৩৫তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-38",
+              "slug": "journals-and-magazines",
+              "nameBn": "পত্র-পত্রিকা",
+              "nameEn": "Journals and magazines",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৫০তম",
+                "৪৪তম",
+                "৪১তম",
+                "৪০তম",
+                "৩৮তম",
+                "৩৭তম",
+                "৩৬তম",
+                "৩৫তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-39",
+              "slug": "questions-on-language-and-literature",
+              "nameBn": "ভাষা ও সাহিত্য বিষয়ক প্রশ্ন",
+              "nameEn": "Questions on language and literature",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৫তম",
+                "৪৪তম",
+                "৪১তম",
+                "৩৭তম",
+                "৪৯তম",
+                "৪৭তম",
+                "৪২তম",
+                "৪৬তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-40",
+              "slug": "drama-novel-essay-poetry-and-travelogue",
+              "nameBn": "নাটক, উপন্যাস, প্রবন্ধ, কাব্য, ভ্রমণকাহিনী",
+              "nameEn": "Drama, novel, essay, poetry and travelogue",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৫০তম",
+                "৪৭তম",
+                "৪৪তম",
+                "৪৩তম",
+                "৪০তম",
+                "৩৯তম",
+                "৩৮তম",
+                "৩৬তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-41",
+              "slug": "language-movement-and-liberation-war-literature",
+              "nameBn": "ভাষা আন্দোলন, মুক্তিযুদ্ধ বিষয়ক সাহিত্য",
+              "nameEn": "Language Movement and Liberation War literature",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৫০তম",
+                "৪৩তম",
+                "৪২তম",
+                "৪১তম",
+                "৪০তম",
+                "৩৯তম",
+                "৩৮তম",
+                "৩৬তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-42",
+              "slug": "literary-characters",
+              "nameBn": "বিভিন্ন সাহিত্যের চরিত্র",
+              "nameEn": "Literary characters",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৭তম",
+                "৪০তম",
+                "৪৪তম",
+                "৪১তম",
+                "৪০তম",
+                "৩৮তম",
+                "৩৬তম",
+                "৩৫তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-43",
+              "slug": "pen-names-and-titles",
+              "nameBn": "ছদ্মনাম, উপাধি",
+              "nameEn": "Pen names and titles",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৫০তম",
+                "৪৩তম",
+                "৪১তম",
+                "৩৮তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-fb-44",
+              "slug": "quotations-lines-and-verses",
+              "nameBn": "উক্তি, চরণ, লাইন",
+              "nameEn": "Quotations, lines and verses",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৭তম",
+                "৪২তম",
+                "৪৪তম",
+                "৪৬তম",
+                "৪০তম",
+                "৩৭তম",
+                "৩৬তম",
+                "৩৫তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-other-1",
+              "slug": "adhunik-jug-other-1",
+              "nameBn": "যুগসন্ধিক্ষণ",
+              "nameEn": "Transitional period",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৫তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-other-2",
+              "slug": "adhunik-jug-other-2",
+              "nameBn": "যুগবিভাগ",
+              "nameEn": "Period division",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৩৫তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-other-3",
+              "slug": "adhunik-jug-other-3",
+              "nameBn": "রাজা রামমোহন রায়",
+              "nameEn": "Raja Rammohan Roy",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৩৯তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-other-4",
+              "slug": "adhunik-jug-other-4",
+              "nameBn": "কায়কোবাদ",
+              "nameEn": "Kaykobad",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৩৭তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-other-5",
+              "slug": "adhunik-jug-other-5",
+              "nameBn": "নজরুল রহমান সাহিত্যরত্ন",
+              "nameEn": "Nazrul Rahman Sahityaratna",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৪তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-other-6",
+              "slug": "adhunik-jug-other-6",
+              "nameBn": "বিষ্ণু দে",
+              "nameEn": "Bishnu Dey",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৬তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-other-7",
+              "slug": "adhunik-jug-other-7",
+              "nameBn": "মুহম্মদ আব্দুল হাই",
+              "nameEn": "Muhammad Abdul Hai",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৩৭তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-other-8",
+              "slug": "adhunik-jug-other-8",
+              "nameBn": "আলাউদ্দিন আল আজাদ",
+              "nameEn": "Alauddin Al Azad",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৩তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-other-9",
+              "slug": "adhunik-jug-other-9",
+              "nameBn": "আবু জাফর ওবায়দুল্লাহ",
+              "nameEn": "Abu Jafar Obaidullah",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৩৯তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-other-10",
+              "slug": "adhunik-jug-other-10",
+              "nameBn": "হাসান আজিজুল হক",
+              "nameEn": "Hasan Azizul Huq",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪০তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-other-11",
+              "slug": "adhunik-jug-other-11",
+              "nameBn": "নির্মলেন্দু গুণ",
+              "nameEn": "Nirmalendu Goon",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৩৫তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-other-12",
+              "slug": "adhunik-jug-other-12",
+              "nameBn": "সৈয়দ মুস্তফা সিরাজ",
+              "nameEn": "Syed Mustafa Siraj",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৩৭তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-other-13",
+              "slug": "adhunik-jug-other-13",
+              "nameBn": "তারেক মাসুদ",
+              "nameEn": "Tareque Masud",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৩৫তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-other-14",
+              "slug": "adhunik-jug-other-14",
+              "nameBn": "শেষ ফজলল করিম",
+              "nameEn": "Sheikh Fazlul Karim",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৩৫তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-other-15",
+              "slug": "adhunik-jug-other-15",
+              "nameBn": "এম ওয়াজেদ আলী",
+              "nameEn": "M Wazed Ali",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৪তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-other-16",
+              "slug": "adhunik-jug-other-16",
+              "nameBn": "কামিনী রায়",
+              "nameEn": "Kamini Roy",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৪তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-other-17",
+              "slug": "adhunik-jug-other-17",
+              "nameBn": "বিনয় ঘোষ",
+              "nameEn": "Binoy Ghosh",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৫তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-other-18",
+              "slug": "adhunik-jug-other-18",
+              "nameBn": "শঙ্খ ঘোষ",
+              "nameEn": "Shankha Ghosh",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৪৩তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-other-19",
+              "slug": "adhunik-jug-other-19",
+              "nameBn": "বাউল গান",
+              "nameEn": "Baul songs",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "৫০তম"
+              ]
+            },
+            {
+              "id": "adhunik-jug-syl-1",
+              "slug": "kallol-era-and-the-pancha-pandava-poets",
+              "nameBn": "কল্লোল যুগ ও পঞ্চপাণ্ডব কবি",
+              "nameEn": "Kallol era and the Pancha Pandava poets",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "adhunik-jug-syl-2",
+              "slug": "development-of-prose-story-novel-and-drama",
+              "nameBn": "গদ্যসাহিত্যের বিকাশ: গল্প, উপন্যাস ও নাটক",
+              "nameEn": "Development of prose: story, novel and drama",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "adhunik-jug-syl-3",
+              "slug": "sarat-chandra-chattopadhyay",
+              "nameBn": "শরৎচন্দ্র চট্টোপাধ্যায়",
+              "nameEn": "Sarat Chandra Chattopadhyay",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "adhunik-jug-syl-4",
+              "slug": "manik-bandyopadhyay",
+              "nameBn": "মানিক বন্দ্যোপাধ্যায়",
+              "nameEn": "Manik Bandyopadhyay",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "adhunik-jug-syl-5",
+              "slug": "zahir-raihan",
+              "nameBn": "জহির রায়হান",
+              "nameEn": "Zahir Raihan",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "adhunik-jug-syl-6",
+              "slug": "humayun-ahmed",
+              "nameBn": "হুমায়ূন আহমেদ",
+              "nameEn": "Humayun Ahmed",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "adhunik-jug-syl-7",
+              "slug": "women-writers-of-bangla-literature",
+              "nameBn": "বাংলা সাহিত্যের নারী লেখক",
+              "nameEn": "Women writers of Bangla literature",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "adhunik-jug-syl-8",
+              "slug": "writers-of-west-bengal",
+              "nameBn": "পশ্চিমবঙ্গের লেখক",
+              "nameEn": "Writers of West Bengal",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "adhunik-jug-syl-9",
+              "slug": "postmodern-and-contemporary-writers",
+              "nameBn": "উত্তর-আধুনিক ও সমকালীন লেখক",
+              "nameEn": "Postmodern and contemporary writers",
+              "resources": [],
+              "source": "syllabus"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "english",
+      "slug": "english",
+      "order": 2,
+      "nameBn": "ইংরেজি ভাষা ও সাহিত্য",
+      "nameEn": "English Language and Literature",
+      "marks": 30,
+      "language": "en",
+      "topics": [
+        {
+          "id": "english-language",
+          "slug": "english-language",
+          "nameBn": "English Language",
+          "nameEn": "English Language",
+          "marks": 15,
+          "subtopics": [
+            {
+              "id": "english-language-fb-1",
+              "slug": "the-noun",
+              "nameBn": "The Noun",
+              "nameEn": "The Noun",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "english-language-fb-2",
+              "slug": "the-pronoun",
+              "nameBn": "The Pronoun",
+              "nameEn": "The Pronoun",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "english-language-fb-3",
+              "slug": "the-adjective",
+              "nameBn": "The Adjective",
+              "nameEn": "The Adjective",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "english-language-fb-4",
+              "slug": "the-verb",
+              "nameBn": "The Verb",
+              "nameEn": "The Verb",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "english-language-fb-5",
+              "slug": "the-adverb",
+              "nameBn": "The Adverb",
+              "nameEn": "The Adverb",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "english-language-fb-6",
+              "slug": "the-preposition",
+              "nameBn": "The Preposition",
+              "nameEn": "The Preposition",
+              "resources": [
+                {
+                  "title": "English grammar hand note: Preposition",
+                  "url": "/notes/english-tense-preposition-0b0c5774"
+                }
+              ],
+              "source": "facebook"
+            },
+            {
+              "id": "english-language-fb-7",
+              "slug": "gerund",
+              "nameBn": "Gerund",
+              "nameEn": "Gerund",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "english-language-fb-8",
+              "slug": "participle",
+              "nameBn": "Participle",
+              "nameEn": "Participle",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "english-language-fb-9",
+              "slug": "the-determiner",
+              "nameBn": "The Determiner",
+              "nameEn": "The Determiner",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "english-language-fb-10",
+              "slug": "the-number",
+              "nameBn": "The Number",
+              "nameEn": "The Number",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "english-language-fb-11",
+              "slug": "spelling",
+              "nameBn": "Spelling",
+              "nameEn": "Spelling",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "english-language-fb-12",
+              "slug": "idioms-phrases",
+              "nameBn": "Idioms & phrases",
+              "nameEn": "Idioms & phrases",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "english-language-fb-13",
+              "slug": "correction",
+              "nameBn": "Correction",
+              "nameEn": "Correction",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "english-language-fb-14",
+              "slug": "vocabularieswords",
+              "nameBn": "Vocabularies/Words",
+              "nameEn": "Vocabularies/Words",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "english-language-fb-15",
+              "slug": "conjunction",
+              "nameBn": "Conjunction",
+              "nameEn": "Conjunction",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "english-language-fb-16",
+              "slug": "clause",
+              "nameBn": "Clause",
+              "nameEn": "Clause",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "english-language-fb-17",
+              "slug": "the-gender",
+              "nameBn": "The Gender",
+              "nameEn": "The Gender",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "english-language-fb-18",
+              "slug": "tense",
+              "nameBn": "Tense",
+              "nameEn": "Tense",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "english-language-fb-19",
+              "slug": "sentences-transformations",
+              "nameBn": "Sentences & Transformations",
+              "nameEn": "Sentences & Transformations",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "english-language-fb-20",
+              "slug": "voice",
+              "nameBn": "Voice",
+              "nameEn": "Voice",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "english-language-syl-1",
+              "slug": "interjection",
+              "nameBn": "Interjection",
+              "nameEn": "Interjection",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-language-syl-2",
+              "slug": "same-word-as-different-parts-of-speech",
+              "nameBn": "Same Word as Different Parts of Speech",
+              "nameEn": "Same Word as Different Parts of Speech",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-language-syl-3",
+              "slug": "interchange-of-parts-of-speech",
+              "nameBn": "Interchange of Parts of Speech",
+              "nameEn": "Interchange of Parts of Speech",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-language-syl-4",
+              "slug": "proverbs",
+              "nameBn": "Proverbs",
+              "nameEn": "Proverbs",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-language-syl-5",
+              "slug": "synonym-and-antonym",
+              "nameBn": "Synonym and Antonym",
+              "nameEn": "Synonym and Antonym",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-language-syl-6",
+              "slug": "prefix-and-suffix",
+              "nameBn": "Prefix and Suffix",
+              "nameEn": "Prefix and Suffix",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-language-syl-7",
+              "slug": "one-word-substitution",
+              "nameBn": "One Word Substitution",
+              "nameEn": "One Word Substitution",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-language-syl-8",
+              "slug": "narration",
+              "nameBn": "Narration",
+              "nameEn": "Narration",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-language-syl-9",
+              "slug": "degree",
+              "nameBn": "Degree",
+              "nameEn": "Degree",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-language-syl-10",
+              "slug": "subject-verb-agreement",
+              "nameBn": "Subject-Verb Agreement",
+              "nameEn": "Subject-Verb Agreement",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-language-syl-11",
+              "slug": "fill-in-the-blanks",
+              "nameBn": "Fill in the Blanks",
+              "nameEn": "Fill in the Blanks",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-language-syl-12",
+              "slug": "letters-and-application",
+              "nameBn": "Letters and Application",
+              "nameEn": "Letters and Application",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-language-syl-13",
+              "slug": "paragraphs-and-other-compositions",
+              "nameBn": "Paragraphs and Other Compositions",
+              "nameEn": "Paragraphs and Other Compositions",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-language-syl-14",
+              "slug": "translation",
+              "nameBn": "Translation",
+              "nameEn": "Translation",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-language-syl-15",
+              "slug": "tag-questions",
+              "nameBn": "Tag Questions",
+              "nameEn": "Tag Questions",
+              "resources": [],
+              "source": "syllabus"
+            }
+          ]
+        },
+        {
+          "id": "english-literature",
+          "slug": "english-literature",
+          "nameBn": "English Literature",
+          "nameEn": "English Literature",
+          "marks": 15,
+          "subtopics": [
+            {
+              "id": "english-literature-fb-1",
+              "slug": "william-shakespeare",
+              "nameBn": "William Shakespeare",
+              "nameEn": "William Shakespeare",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "47th",
+                "46th (2)",
+                "45th",
+                "44th",
+                "43rd",
+                "41st",
+                "40th",
+                "39th",
+                "37th",
+                "36th",
+                "29th",
+                "28th",
+                "16th",
+                "50th (2)"
+              ]
+            },
+            {
+              "id": "english-literature-fb-2",
+              "slug": "george-bernard-shaw",
+              "nameBn": "George Bernard Shaw",
+              "nameEn": "George Bernard Shaw",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "44th",
+                "38th",
+                "36th",
+                "35th",
+                "12th",
+                "41st"
+              ]
+            },
+            {
+              "id": "english-literature-fb-3",
+              "slug": "ts-eliot",
+              "nameBn": "T.S Eliot",
+              "nameEn": "T.S Eliot",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "47th",
+                "44th",
+                "37th",
+                "35th",
+                "17th",
+                "13th",
+                "41st"
+              ]
+            },
+            {
+              "id": "english-literature-fb-4",
+              "slug": "ernest-hemingway",
+              "nameBn": "Ernest Hemingway",
+              "nameEn": "Ernest Hemingway",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "46th",
+                "37th",
+                "12th",
+                "11th",
+                "10th",
+                "41st"
+              ]
+            },
+            {
+              "id": "english-literature-fb-5",
+              "slug": "william-wordsworth",
+              "nameBn": "William Wordsworth",
+              "nameEn": "William Wordsworth",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "45th",
+                "43rd",
+                "36th",
+                "35th",
+                "50th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-6",
+              "slug": "wb-yeats",
+              "nameBn": "W.B Yeats",
+              "nameEn": "W.B Yeats",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "44th",
+                "43rd",
+                "40th",
+                "36th",
+                "25th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-7",
+              "slug": "st-coleridge",
+              "nameBn": "S.T Coleridge",
+              "nameEn": "S.T Coleridge",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "38th",
+                "37th",
+                "36th",
+                "13th",
+                "50th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-8",
+              "slug": "robert-browning",
+              "nameBn": "Robert Browning",
+              "nameEn": "Robert Browning",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "37th",
+                "17th",
+                "11th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-9",
+              "slug": "charles-dickens",
+              "nameBn": "Charles Dickens",
+              "nameEn": "Charles Dickens",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "48th",
+                "46th",
+                "41st",
+                "39th",
+                "36th",
+                "29th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-10",
+              "slug": "thomas-gray",
+              "nameBn": "Thomas Gray",
+              "nameEn": "Thomas Gray",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "36th",
+                "25th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-11",
+              "slug": "ben-jonson",
+              "nameBn": "Ben Jonson",
+              "nameEn": "Ben Jonson",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "37th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-12",
+              "slug": "jonathan-swift",
+              "nameBn": "Jonathan Swift",
+              "nameEn": "Jonathan Swift",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "46th",
+                "38th",
+                "12th",
+                "50th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-13",
+              "slug": "pb-shelley",
+              "nameBn": "P.B Shelley",
+              "nameEn": "P.B Shelley",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "47th",
+                "45th",
+                "43rd",
+                "37th",
+                "28th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-14",
+              "slug": "thomas-kyd",
+              "nameBn": "Thomas Kyd",
+              "nameEn": "Thomas Kyd",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "37th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-15",
+              "slug": "em-forster",
+              "nameBn": "E.M. Forster",
+              "nameEn": "E.M. Forster",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "36th",
+                "41st",
+                "42nd",
+                "50th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-16",
+              "slug": "thomas-hardy",
+              "nameBn": "Thomas Hardy",
+              "nameEn": "Thomas Hardy",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "36th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-17",
+              "slug": "toni-morrison",
+              "nameBn": "Toni Morrison",
+              "nameEn": "Toni Morrison",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "35th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-18",
+              "slug": "christopher-marlowe",
+              "nameBn": "Christopher Marlowe",
+              "nameEn": "Christopher Marlowe",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "48th",
+                "35th",
+                "41st"
+              ]
+            },
+            {
+              "id": "english-literature-fb-19",
+              "slug": "alexander-pope",
+              "nameBn": "Alexander Pope",
+              "nameEn": "Alexander Pope",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "44th",
+                "40th",
+                "16th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-20",
+              "slug": "john-keats",
+              "nameBn": "John Keats",
+              "nameEn": "John Keats",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "48th",
+                "43rd",
+                "40th",
+                "15th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-21",
+              "slug": "william-blake",
+              "nameBn": "William Blake",
+              "nameEn": "William Blake",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "43rd",
+                "15th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-22",
+              "slug": "d-h-lawrence",
+              "nameBn": "D. H. Lawrence",
+              "nameEn": "D. H. Lawrence",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "43rd",
+                "13th",
+                "41st"
+              ]
+            },
+            {
+              "id": "english-literature-fb-23",
+              "slug": "o-henry",
+              "nameBn": "O' Henry",
+              "nameEn": "O' Henry",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "43rd",
+                "13th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-24",
+              "slug": "george-orwell",
+              "nameBn": "George Orwell",
+              "nameEn": "George Orwell",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "47th",
+                "45th",
+                "10th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-25",
+              "slug": "emily-bronte",
+              "nameBn": "Emily Bronte",
+              "nameEn": "Emily Bronte",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "49th",
+                "40th",
+                "50th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-26",
+              "slug": "john-milton",
+              "nameBn": "John Milton",
+              "nameEn": "John Milton",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "48th",
+                "47th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-27",
+              "slug": "john-donne",
+              "nameBn": "John Donne",
+              "nameEn": "John Donne",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "47th",
+                "40th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-28",
+              "slug": "lord-byron",
+              "nameBn": "Lord Byron",
+              "nameEn": "Lord Byron",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "47th",
+                "40th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-29",
+              "slug": "mathew-arnold",
+              "nameBn": "Mathew Arnold",
+              "nameEn": "Mathew Arnold",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "47th",
+                "50th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-30",
+              "slug": "james-joyce",
+              "nameBn": "James Joyce",
+              "nameEn": "James Joyce",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "40th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-31",
+              "slug": "alfred-tennyson",
+              "nameBn": "Alfred Tennyson",
+              "nameEn": "Alfred Tennyson",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "47th",
+                "45th",
+                "41st",
+                "40th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-32",
+              "slug": "wm-thackeray",
+              "nameBn": "WM Thackeray",
+              "nameEn": "WM Thackeray",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "41st"
+              ]
+            },
+            {
+              "id": "english-literature-fb-33",
+              "slug": "harold-pinter",
+              "nameBn": "Harold Pinter",
+              "nameEn": "Harold Pinter",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "41st"
+              ]
+            },
+            {
+              "id": "english-literature-fb-34",
+              "slug": "francis-bacon",
+              "nameBn": "Francis Bacon",
+              "nameEn": "Francis Bacon",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "44th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-35",
+              "slug": "john-dryden",
+              "nameBn": "John Dryden",
+              "nameEn": "John Dryden",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "44th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-36",
+              "slug": "w-somerset-maugham",
+              "nameBn": "W. Somerset Maugham",
+              "nameEn": "W. Somerset Maugham",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "44th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-37",
+              "slug": "henry-fielding",
+              "nameBn": "Henry Fielding",
+              "nameEn": "Henry Fielding",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "44th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-38",
+              "slug": "edward-fitz-gerald",
+              "nameBn": "Edward Fitz Gerald",
+              "nameEn": "Edward Fitz Gerald",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "40th",
+                "50th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-39",
+              "slug": "charlotte-bronte",
+              "nameBn": "Charlotte Bronte",
+              "nameEn": "Charlotte Bronte",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "43rd"
+              ]
+            },
+            {
+              "id": "english-literature-fb-40",
+              "slug": "w-congreve",
+              "nameBn": "W. Congreve",
+              "nameEn": "W. Congreve",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "43rd"
+              ]
+            },
+            {
+              "id": "english-literature-fb-41",
+              "slug": "samuel-johnson",
+              "nameBn": "Samuel Johnson",
+              "nameEn": "Samuel Johnson",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "46th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-42",
+              "slug": "arundhati-roy",
+              "nameBn": "Arundhati Roy",
+              "nameEn": "Arundhati Roy",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "46th",
+                "43rd"
+              ]
+            },
+            {
+              "id": "english-literature-fb-43",
+              "slug": "herman-melville",
+              "nameBn": "Herman Melville",
+              "nameEn": "Herman Melville",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "43rd"
+              ]
+            },
+            {
+              "id": "english-literature-fb-44",
+              "slug": "boris-pasternak",
+              "nameBn": "Boris Pasternak",
+              "nameEn": "Boris Pasternak",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "42nd"
+              ]
+            },
+            {
+              "id": "english-literature-fb-45",
+              "slug": "novel-laureate",
+              "nameBn": "Novel Laureate",
+              "nameEn": "Novel Laureate",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "35th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-46",
+              "slug": "literary-terms",
+              "nameBn": "Literary Terms",
+              "nameEn": "Literary Terms",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "46th",
+                "45th",
+                "37th",
+                "38th",
+                "36th",
+                "35th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-47",
+              "slug": "quotation",
+              "nameBn": "Quotation",
+              "nameEn": "Quotation",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "49th",
+                "47th",
+                "44th",
+                "43rd",
+                "38th",
+                "36th",
+                "35th",
+                "40th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-48",
+              "slug": "periods-of-english-literature",
+              "nameBn": "Periods of English Literature",
+              "nameEn": "Periods of English Literature",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "46th (2)",
+                "50th"
+              ]
+            },
+            {
+              "id": "english-literature-fb-49",
+              "slug": "miscellaneous",
+              "nameBn": "Miscellaneous",
+              "nameEn": "Miscellaneous",
+              "resources": [],
+              "source": "facebook",
+              "appearedIn": [
+                "49th",
+                "50th"
+              ]
+            },
+            {
+              "id": "english-literature-syl-1",
+              "slug": "beowulf",
+              "nameBn": "Beowulf",
+              "nameEn": "Beowulf",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-literature-syl-2",
+              "slug": "geoffrey-chaucer",
+              "nameBn": "Geoffrey Chaucer",
+              "nameEn": "Geoffrey Chaucer",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-literature-syl-3",
+              "slug": "jane-austen",
+              "nameBn": "Jane Austen",
+              "nameEn": "Jane Austen",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-literature-syl-4",
+              "slug": "oscar-wilde",
+              "nameBn": "Oscar Wilde",
+              "nameEn": "Oscar Wilde",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-literature-syl-5",
+              "slug": "george-eliot",
+              "nameBn": "George Eliot",
+              "nameEn": "George Eliot",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-literature-syl-6",
+              "slug": "rudyard-kipling",
+              "nameBn": "Rudyard Kipling",
+              "nameEn": "Rudyard Kipling",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-literature-syl-7",
+              "slug": "bertrand-russell",
+              "nameBn": "Bertrand Russell",
+              "nameEn": "Bertrand Russell",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-literature-syl-8",
+              "slug": "virginia-woolf",
+              "nameBn": "Virginia Woolf",
+              "nameEn": "Virginia Woolf",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-literature-syl-9",
+              "slug": "samuel-beckett",
+              "nameBn": "Samuel Beckett",
+              "nameEn": "Samuel Beckett",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-literature-syl-10",
+              "slug": "french-literature",
+              "nameBn": "French Literature",
+              "nameEn": "French Literature",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-literature-syl-11",
+              "slug": "american-literature",
+              "nameBn": "American Literature",
+              "nameEn": "American Literature",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-literature-syl-12",
+              "slug": "russian-literature",
+              "nameBn": "Russian Literature",
+              "nameEn": "Russian Literature",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-literature-syl-13",
+              "slug": "south-asian-literature",
+              "nameBn": "South Asian Literature",
+              "nameEn": "South Asian Literature",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-literature-syl-14",
+              "slug": "poetry",
+              "nameBn": "Poetry",
+              "nameEn": "Poetry",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-literature-syl-15",
+              "slug": "drama",
+              "nameBn": "Drama",
+              "nameEn": "Drama",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-literature-syl-16",
+              "slug": "novels-and-stories",
+              "nameBn": "Novels and Stories",
+              "nameEn": "Novels and Stories",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-literature-syl-17",
+              "slug": "characters",
+              "nameBn": "Characters",
+              "nameEn": "Characters",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "english-literature-syl-18",
+              "slug": "titles-and-pen-names",
+              "nameBn": "Titles and Pen Names",
+              "nameEn": "Titles and Pen Names",
+              "resources": [],
+              "source": "syllabus"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bangladesh-affairs",
+      "slug": "bangladesh-affairs",
+      "order": 3,
+      "nameBn": "বাংলাদেশ বিষয়াবলি",
+      "nameEn": "Bangladesh Affairs",
+      "marks": 25,
+      "language": "bn",
+      "topics": [
+        {
+          "id": "bd-history",
+          "slug": "history-and-national-issues",
+          "nameBn": "ইতিহাস ও জাতীয় বিষয়",
+          "nameEn": "History and national issues",
+          "subtopics": [
+            {
+              "id": "bd-history-fb-1",
+              "slug": "history-culture-and-civilization-from-ancient-times",
+              "nameBn": "প্রাচীনকাল হতে সমসাময়িক ইতিহাস-কৃষ্টি-সংস্কৃতি",
+              "nameEn": "History, culture and civilization from ancient times",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bd-history-fb-2",
+              "slug": "language-movement",
+              "nameBn": "ভাষা আন্দোলন",
+              "nameEn": "Language Movement",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bd-history-fb-3",
+              "slug": "1954-election",
+              "nameBn": "১৯৫৪ সালের নির্বাচন",
+              "nameEn": "1954 election",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bd-history-fb-4",
+              "slug": "six-point-movement-1966",
+              "nameBn": "ছয়-দফা আন্দোলন ১৯৬৬",
+              "nameEn": "Six-Point Movement 1966",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bd-history-fb-5",
+              "slug": "mass-uprising-1968-69",
+              "nameBn": "গণঅভ্যুত্থান ১৯৬৮-৬৯",
+              "nameEn": "Mass uprising 1968-69",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bd-history-fb-6",
+              "slug": "1970-election",
+              "nameBn": "১৯৭০ সালের নির্বাচন",
+              "nameEn": "1970 election",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bd-history-fb-7",
+              "slug": "non-cooperation-movement-1971",
+              "nameBn": "অসহযোগ আন্দোলন ১৯৭১",
+              "nameEn": "Non-cooperation movement 1971",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bd-history-fb-8",
+              "slug": "liberation-war-and-national-history",
+              "nameBn": "বাংলাদেশের মুক্তিযুদ্ধ ও জাতীয় ইতিহাস",
+              "nameEn": "Liberation War and national history",
+              "resources": [],
+              "source": "facebook"
+            }
+          ]
+        },
+        {
+          "id": "bd-agri",
+          "slug": "agriculture",
+          "nameBn": "কৃষিজ সম্পদ",
+          "nameEn": "Agricultural resources",
+          "subtopics": [
+            {
+              "id": "bd-agri-fb-9",
+              "slug": "agricultural-resources-of-bangladesh",
+              "nameBn": "বাংলাদেশের কৃষিজ সম্পদ",
+              "nameEn": "Agricultural resources of Bangladesh",
+              "resources": [],
+              "source": "facebook"
+            }
+          ]
+        },
+        {
+          "id": "bd-demo",
+          "slug": "demography",
+          "nameBn": "জনমিতি",
+          "nameEn": "Demography",
+          "subtopics": [
+            {
+              "id": "bd-demo-fb-10",
+              "slug": "population-and-census",
+              "nameBn": "বাংলাদেশের জনসংখ্যা, আদমশুমারি",
+              "nameEn": "Population and census",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bd-demo-fb-11",
+              "slug": "nations-communities-and-ethnic-groups",
+              "nameBn": "জাতি, গোষ্ঠী ও উপজাতি সংক্রান্ত বিষয়াদি",
+              "nameEn": "Nations, communities and ethnic groups",
+              "resources": [],
+              "source": "facebook"
+            }
+          ]
+        },
+        {
+          "id": "bd-economy",
+          "slug": "economy",
+          "nameBn": "অর্থনীতি",
+          "nameEn": "Economy",
+          "subtopics": [
+            {
+              "id": "bd-economy-fb-12",
+              "slug": "development-planning-and-five-year-plans",
+              "nameBn": "উন্নয়ন পরিকল্পনা, প্রেক্ষিত ও পঞ্চবার্ষিকী",
+              "nameEn": "Development planning and five-year plans",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bd-economy-fb-13",
+              "slug": "national-income-and-expenditure",
+              "nameBn": "জাতীয় আয়-ব্যয়",
+              "nameEn": "National income and expenditure",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bd-economy-fb-14",
+              "slug": "fiscal-policy-and-adp",
+              "nameBn": "রাজস্ব নীতি ও বার্ষিক উন্নয়ন কর্মসূচি",
+              "nameEn": "Fiscal policy and ADP",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bd-economy-fb-15",
+              "slug": "poverty-alleviation",
+              "nameBn": "দারিদ্র্য বিমোচন",
+              "nameEn": "Poverty alleviation",
+              "resources": [],
+              "source": "facebook"
+            }
+          ]
+        },
+        {
+          "id": "bd-industry",
+          "slug": "industry-and-trade",
+          "nameBn": "শিল্প ও বাণিজ্য",
+          "nameEn": "Industry and trade",
+          "subtopics": [
+            {
+              "id": "bd-industry-fb-16",
+              "slug": "industry-and-trade-of-bangladesh",
+              "nameBn": "বাংলাদেশের শিল্প ও বাণিজ্য",
+              "nameEn": "Industry and trade of Bangladesh",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bd-industry-fb-17",
+              "slug": "industrial-production",
+              "nameBn": "শিল্প উৎপাদন",
+              "nameEn": "Industrial production",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bd-industry-fb-18",
+              "slug": "import-and-export",
+              "nameBn": "পণ্য আমদানি ও রপ্তানিকরণ",
+              "nameEn": "Import and export",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bd-industry-fb-19",
+              "slug": "garments-industry-and-management",
+              "nameBn": "গার্মেন্টস শিল্প ও এর সার্বিক ব্যবস্থাপনা",
+              "nameEn": "Garments industry and management",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bd-industry-fb-20",
+              "slug": "banking-and-insurance",
+              "nameBn": "ব্যাংক-বীমা ব্যবস্থাপনা",
+              "nameEn": "Banking and insurance",
+              "resources": [],
+              "source": "facebook"
+            }
+          ]
+        },
+        {
+          "id": "bd-constitution",
+          "slug": "constitution",
+          "nameBn": "সংবিধান",
+          "nameEn": "Constitution",
+          "subtopics": [
+            {
+              "id": "bd-constitution-fb-21",
+              "slug": "constitution-of-bangladesh",
+              "nameBn": "বাংলাদেশের সংবিধান",
+              "nameEn": "Constitution of Bangladesh",
+              "resources": [],
+              "source": "facebook"
+            }
+          ]
+        },
+        {
+          "id": "bd-politics",
+          "slug": "politics",
+          "nameBn": "রাজনীতি",
+          "nameEn": "Politics",
+          "subtopics": [
+            {
+              "id": "bd-politics-fb-22",
+              "slug": "political-parties",
+              "nameBn": "রাজনৈতিক দলসমূহ",
+              "nameEn": "Political parties",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bd-politics-fb-23",
+              "slug": "ruling-and-opposition-parties",
+              "nameBn": "ক্ষমতাসীন ও বিরোধী দল",
+              "nameEn": "Ruling and opposition parties",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bd-politics-fb-24",
+              "slug": "civil-society-and-pressure-groups",
+              "nameBn": "সুশীল সমাজ ও চাপসৃষ্টিকারী গোষ্ঠীসমূহ",
+              "nameEn": "Civil society and pressure groups",
+              "resources": [],
+              "source": "facebook"
+            }
+          ]
+        },
+        {
+          "id": "bd-government",
+          "slug": "government",
+          "nameBn": "সরকার ও প্রশাসন",
+          "nameEn": "Government and administration",
+          "subtopics": [
+            {
+              "id": "bd-government-fb-25",
+              "slug": "government-system-of-bangladesh",
+              "nameBn": "বাংলাদেশের সরকার ব্যবস্থা",
+              "nameEn": "Government system of Bangladesh",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bd-government-fb-26",
+              "slug": "law-and-order-and-the-judiciary",
+              "nameBn": "আইন-শৃঙ্খলা ও বিচার বিভাগসমূহ",
+              "nameEn": "Law and order and the judiciary",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bd-government-fb-27",
+              "slug": "law-making-and-policy",
+              "nameBn": "আইন প্রণয়ন নীতি নির্ধারণ",
+              "nameEn": "Law making and policy",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bd-government-fb-28",
+              "slug": "national-and-local-administration",
+              "nameBn": "জাতীয় ও স্থানীয় প্রশাসনিক ব্যবস্থাপনা",
+              "nameEn": "National and local administration",
+              "resources": [],
+              "source": "facebook"
+            }
+          ]
+        },
+        {
+          "id": "bd-achievements",
+          "slug": "achievements",
+          "nameBn": "জাতীয় অর্জন ও বিবিধ",
+          "nameEn": "National achievements and miscellaneous",
+          "subtopics": [
+            {
+              "id": "bd-achievements-fb-29",
+              "slug": "national-achievements-and-symbols",
+              "nameBn": "বাংলাদেশের জাতীয় অর্জন ও নিদর্শন",
+              "nameEn": "National achievements and symbols",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "bd-achievements-fb-30",
+              "slug": "miscellaneous",
+              "nameBn": "বিবিধ",
+              "nameEn": "Miscellaneous",
+              "resources": [],
+              "source": "facebook"
+            }
+          ]
+        },
+        {
+          "id": "bangladesh-affairs-syllabus-extra",
+          "slug": "syllabus-extra",
+          "nameBn": "সিলেবাসের অতিরিক্ত টপিক",
+          "nameEn": "Additional syllabus topics",
+          "subtopics": [
+            {
+              "id": "bangladesh-affairs-extra-1",
+              "slug": "education-system",
+              "nameBn": "শিক্ষা ও শিক্ষাব্যবস্থা",
+              "nameEn": "Education system",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "bangladesh-affairs-extra-2",
+              "slug": "language-movement-and-liberation-war-songs-and-films",
+              "nameBn": "ভাষা আন্দোলন ও মুক্তিযুদ্ধের গান ও চলচ্চিত্র",
+              "nameEn": "Language Movement and Liberation War songs and films",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "bangladesh-affairs-extra-3",
+              "slug": "economic-survey",
+              "nameBn": "অর্থনৈতিক সমীক্ষা",
+              "nameEn": "Economic survey",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "bangladesh-affairs-extra-4",
+              "slug": "budget",
+              "nameBn": "বাজেট",
+              "nameEn": "Budget",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "bangladesh-affairs-extra-5",
+              "slug": "national-awards-medals-and-sports",
+              "nameBn": "জাতীয় পুরস্কার, পদক ও খেলাধুলা",
+              "nameEn": "National awards, medals and sports",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "bangladesh-affairs-extra-6",
+              "slug": "current-affairs-of-bangladesh",
+              "nameBn": "বাংলাদেশের সাম্প্রতিক বিষয়াবলি",
+              "nameEn": "Current affairs of Bangladesh",
+              "resources": [],
+              "source": "syllabus"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "international-affairs",
+      "slug": "international-affairs",
+      "order": 4,
+      "nameBn": "আন্তর্জাতিক বিষয়াবলি",
+      "nameEn": "International Affairs",
+      "marks": 25,
+      "language": "bn",
+      "topics": [
+        {
+          "id": "intl-history",
+          "slug": "world-history-and-geopolitics",
+          "nameBn": "বিশ্ব ইতিহাস ও ভূরাজনীতি",
+          "nameEn": "World history and geopolitics",
+          "subtopics": [
+            {
+              "id": "intl-history-fb-1",
+              "slug": "world-history",
+              "nameBn": "বৈশ্বিক ইতিহাস",
+              "nameEn": "World history",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "intl-history-fb-2",
+              "slug": "regional-and-international-systems",
+              "nameBn": "আঞ্চলিক ও আন্তর্জাতিক ব্যবস্থা",
+              "nameEn": "Regional and international systems",
+              "resources": [],
+              "source": "facebook"
+            }
+          ]
+        },
+        {
+          "id": "intl-security",
+          "slug": "security-and-power",
+          "nameBn": "নিরাপত্তা ও ক্ষমতা সম্পর্ক",
+          "nameEn": "Security and power relations",
+          "subtopics": [
+            {
+              "id": "intl-security-fb-3",
+              "slug": "international-security-and-interstate-power",
+              "nameBn": "আন্তর্জাতিক নিরাপত্তা ও আন্তঃরাষ্ট্রীয় ক্ষমতা",
+              "nameEn": "International security and interstate power",
+              "resources": [],
+              "source": "facebook"
+            }
+          ]
+        },
+        {
+          "id": "intl-environment",
+          "slug": "environment-and-diplomacy",
+          "nameBn": "পরিবেশগত ইস্যু ও কূটনীতি",
+          "nameEn": "Environmental issues and diplomacy",
+          "subtopics": [
+            {
+              "id": "intl-environment-fb-4",
+              "slug": "international-environmental-issues-and-diplomacy",
+              "nameBn": "আন্তর্জাতিক পরিবেশগত ইস্যু ও কূটনীতি",
+              "nameEn": "International environmental issues and diplomacy",
+              "resources": [],
+              "source": "facebook"
+            }
+          ]
+        },
+        {
+          "id": "intl-orgs",
+          "slug": "organizations",
+          "nameBn": "সংগঠন ও অর্থনৈতিক প্রতিষ্ঠান",
+          "nameEn": "Organizations and economic institutions",
+          "subtopics": [
+            {
+              "id": "intl-orgs-fb-5",
+              "slug": "united-nations-and-its-organs",
+              "nameBn": "জাতিসংঘ ও এর অঙ্গসংগঠনসমূহ",
+              "nameEn": "United Nations and its organs",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "intl-orgs-fb-6",
+              "slug": "international-organizations",
+              "nameBn": "আন্তর্জাতিক সংগঠনসমূহ",
+              "nameEn": "International organizations",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "intl-orgs-fb-7",
+              "slug": "global-economic-institutions",
+              "nameBn": "বৈশ্বিক অর্থনৈতিক প্রতিষ্ঠানাদি",
+              "nameEn": "Global economic institutions",
+              "resources": [],
+              "source": "facebook"
+            }
+          ]
+        },
+        {
+          "id": "intl-current",
+          "slug": "treaties-and-current",
+          "nameBn": "চুক্তি, সূচক ও সাম্প্রতিক",
+          "nameEn": "Treaties, indices and current affairs",
+          "subtopics": [
+            {
+              "id": "intl-current-fb-8",
+              "slug": "treaties-charters-conferences-and-indices",
+              "nameBn": "চুক্তি, সনদ, সম্মেলন ও সূচক",
+              "nameEn": "Treaties, charters, conferences and indices",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "intl-current-fb-9",
+              "slug": "current-and-miscellaneous",
+              "nameBn": "সাম্প্রতিক ও অন্যান্য",
+              "nameEn": "Current and miscellaneous",
+              "resources": [],
+              "source": "facebook"
+            }
+          ]
+        },
+        {
+          "id": "international-affairs-syllabus-extra",
+          "slug": "syllabus-extra",
+          "nameBn": "সিলেবাসের অতিরিক্ত টপিক",
+          "nameEn": "Additional syllabus topics",
+          "subtopics": [
+            {
+              "id": "international-affairs-extra-1",
+              "slug": "continents-countries-capitals-currencies-and-places",
+              "nameBn": "মহাদেশ, দেশ, রাজধানী, মুদ্রা ও স্থান",
+              "nameEn": "Continents, countries, capitals, currencies and places",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "international-affairs-extra-2",
+              "slug": "wars-and-revolutions",
+              "nameBn": "যুদ্ধ ও বিপ্লব",
+              "nameEn": "Wars and revolutions",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "international-affairs-extra-3",
+              "slug": "historical-figures-and-history-of-religion",
+              "nameBn": "ঐতিহাসিক ব্যক্তিত্ব ও ধর্মের ইতিহাস",
+              "nameEn": "Historical figures and history of religion",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "international-affairs-extra-4",
+              "slug": "international-awards-and-sports",
+              "nameBn": "আন্তর্জাতিক পুরস্কার ও খেলাধুলা",
+              "nameEn": "International awards and sports",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "international-affairs-extra-5",
+              "slug": "abbreviations-and-full-forms",
+              "nameBn": "সংক্ষিপ্ত রূপ ও পূর্ণরূপ",
+              "nameEn": "Abbreviations and full forms",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "international-affairs-extra-6",
+              "slug": "world-heritage",
+              "nameBn": "বিশ্ব ঐতিহ্য",
+              "nameEn": "World heritage",
+              "resources": [],
+              "source": "syllabus"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geography",
+      "slug": "geography",
+      "order": 5,
+      "nameBn": "ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
+      "nameEn": "Geography, Environment and Disaster Management",
+      "marks": 10,
+      "language": "bn",
+      "topics": [
+        {
+          "id": "geo-location",
+          "slug": "location-and-geopolitics",
+          "nameBn": "অবস্থান ও ভূরাজনীতি",
+          "nameEn": "Location and geopolitics",
+          "subtopics": [
+            {
+              "id": "geo-location-fb-1",
+              "slug": "geographic-location-and-geopolitics",
+              "nameBn": "বাংলাদেশ ও আন্তর্জাতিক ভৌগোলিক অবস্থান ও ভূ-রাজনীতি",
+              "nameEn": "Geographic location and geopolitics",
+              "resources": [],
+              "source": "facebook"
+            }
+          ]
+        },
+        {
+          "id": "geo-physical",
+          "slug": "physical-environment",
+          "nameBn": "ভূ-প্রকৃতি ও সম্পদ",
+          "nameEn": "Physical environment and resources",
+          "subtopics": [
+            {
+              "id": "geo-physical-fb-2",
+              "slug": "landforms-and-distribution-of-natural-resources",
+              "nameBn": "ভূ-প্রকৃতি ও প্রাকৃতিক সম্পদের বণ্টন",
+              "nameEn": "Landforms and distribution of natural resources",
+              "resources": [],
+              "source": "facebook"
+            }
+          ]
+        },
+        {
+          "id": "geo-environment",
+          "slug": "environment-and-climate",
+          "nameBn": "পরিবেশ ও জলবায়ু",
+          "nameEn": "Environment and climate",
+          "subtopics": [
+            {
+              "id": "geo-environment-fb-3",
+              "slug": "environment-of-bangladesh-and-major-challenges",
+              "nameBn": "বাংলাদেশের পরিবেশ: প্রকৃতি ও প্রধান চ্যালেঞ্জসমূহ",
+              "nameEn": "Environment of Bangladesh and major challenges",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "geo-environment-fb-4",
+              "slug": "climate-and-environmental-change",
+              "nameBn": "বাংলাদেশ ও বৈশ্বিক পরিবেশ পরিবর্তন: আবহাওয়া",
+              "nameEn": "Climate and environmental change",
+              "resources": [],
+              "source": "facebook"
+            }
+          ]
+        },
+        {
+          "id": "geo-disaster",
+          "slug": "disaster-management",
+          "nameBn": "দুর্যোগ ব্যবস্থাপনা",
+          "nameEn": "Disaster management",
+          "subtopics": [
+            {
+              "id": "geo-disaster-fb-5",
+              "slug": "natural-disasters-forecast-preparedness-and-recovery",
+              "nameBn": "প্রাকৃতিক দুর্যোগ ও ব্যবস্থাপনা: দুর্যোগ, পূর্বাভাস, প্রস্তুতি ও ব্যবস্থাপনা চক্র, দুর্যোগ-পরবর্তী পদক্ষেপ ও অন্যান্য",
+              "nameEn": "Natural disasters, forecast, preparedness and recovery",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "geo-disaster-fb-6",
+              "slug": "natural-disaster-management",
+              "nameBn": "প্রাকৃতিক দুর্যোগ ও ব্যবস্থাপনা",
+              "nameEn": "Natural disaster management",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "geo-disaster-fb-7",
+              "slug": "other-topics",
+              "nameBn": "অন্যান্য",
+              "nameEn": "Other topics",
+              "resources": [],
+              "source": "facebook"
+            }
+          ]
+        },
+        {
+          "id": "geography-syllabus-extra",
+          "slug": "syllabus-extra",
+          "nameBn": "সিলেবাসের অতিরিক্ত টপিক",
+          "nameEn": "Additional syllabus topics",
+          "subtopics": [
+            {
+              "id": "geography-extra-1",
+              "slug": "largest-smallest-highest-and-deepest",
+              "nameBn": "বৃহত্তম, ক্ষুদ্রতম, উচ্চতম ও গভীরতম",
+              "nameEn": "Largest, smallest, highest and deepest",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "geography-extra-2",
+              "slug": "rivers-lakes-seas-and-oceans",
+              "nameBn": "নদী, হ্রদ, সাগর ও মহাসাগর",
+              "nameEn": "Rivers, lakes, seas and oceans",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "geography-extra-3",
+              "slug": "straits-boundaries-and-other-geography",
+              "nameBn": "প্রণালী, সীমারেখা ও অন্যান্য",
+              "nameEn": "Straits, boundaries and other geography",
+              "resources": [],
+              "source": "syllabus"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "general-science",
+      "slug": "general-science",
+      "order": 6,
+      "nameBn": "সাধারণ বিজ্ঞান",
+      "nameEn": "General Science",
+      "marks": 15,
+      "language": "bn",
+      "topics": [
+        {
+          "id": "physical-science",
+          "slug": "physical-science",
+          "nameBn": "ভৌতবিজ্ঞান",
+          "nameEn": "Physical science",
+          "marks": 5,
+          "subtopics": [
+            {
+              "id": "physical-science-fb-1",
+              "slug": "physical-measurement",
+              "nameBn": "ভৌত পরিমাপ",
+              "nameEn": "Physical measurement",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "physical-science-fb-2",
+              "slug": "carbolic-carbon-related",
+              "nameBn": "কার্বলিক",
+              "nameEn": "Carbolic / carbon-related",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "physical-science-fb-3",
+              "slug": "acid-alkali-and-salt",
+              "nameBn": "এসিড, ক্ষার ও লবণ",
+              "nameEn": "Acid, alkali and salt",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "physical-science-fb-4",
+              "slug": "physical-quantities-and-measurement",
+              "nameBn": "ভৌত রাশি এবং এর পরিমাপ",
+              "nameEn": "Physical quantities and measurement",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "physical-science-fb-5",
+              "slug": "magnetism-and-electricity",
+              "nameBn": "চৌম্বক, তড়িৎ, চৌম্বক",
+              "nameEn": "Magnetism and electricity",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "physical-science-fb-6",
+              "slug": "light-and-optical-instruments",
+              "nameBn": "আলো-প্রকৃতি ও আলোর যন্ত্রপাতি",
+              "nameEn": "Light and optical instruments",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "physical-science-fb-7",
+              "slug": "sources-and-uses-of-energy",
+              "nameBn": "শক্তির উৎস ও ব্যবহার",
+              "nameEn": "Sources and uses of energy",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "physical-science-fb-8",
+              "slug": "waves-and-sound",
+              "nameBn": "তরঙ্গ এবং শব্দ",
+              "nameEn": "Waves and sound",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "physical-science-fb-9",
+              "slug": "heat-and-thermodynamics",
+              "nameBn": "তাপ ও তাপগতিবিদ্যা",
+              "nameEn": "Heat and thermodynamics",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "physical-science-fb-10",
+              "slug": "waves-and-sound-2",
+              "nameBn": "তরঙ্গ এবং শব্দ",
+              "nameEn": "Waves and sound",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "physical-science-fb-11",
+              "slug": "modern-physics",
+              "nameBn": "আধুনিক পদার্থবিজ্ঞান",
+              "nameEn": "Modern physics",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "physical-science-fb-12",
+              "slug": "static-and-current-electricity",
+              "nameBn": "স্থির এবং গতিশীল তড়িৎ",
+              "nameEn": "Static and current electricity",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "physical-science-fb-13",
+              "slug": "chemical-substances",
+              "nameBn": "রাসায়নিক পদার্থ",
+              "nameEn": "Chemical substances",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "physical-science-fb-14",
+              "slug": "non-metals",
+              "nameBn": "অধাতব পদার্থ",
+              "nameEn": "Non-metals",
+              "resources": [],
+              "source": "facebook"
+            }
+          ]
+        },
+        {
+          "id": "biology",
+          "slug": "biology",
+          "nameBn": "জীববিজ্ঞান",
+          "nameEn": "Biology",
+          "marks": 5,
+          "subtopics": [
+            {
+              "id": "biology-fb-1",
+              "slug": "tissue-and-cell",
+              "nameBn": "টিস্যু, কোষ",
+              "nameEn": "Tissue and cell",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "biology-fb-2",
+              "slug": "biodiversity",
+              "nameBn": "জীববৈচিত্র্য",
+              "nameEn": "Biodiversity",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "biology-fb-3",
+              "slug": "virus-and-bacteria",
+              "nameBn": "ভাইরাস, ব্যাকটেরিয়া",
+              "nameEn": "Virus and bacteria",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "biology-fb-4",
+              "slug": "animal-kingdom",
+              "nameBn": "প্রাণীজগৎ",
+              "nameEn": "Animal kingdom",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "biology-fb-5",
+              "slug": "blood-circulation-and-blood-pressure",
+              "nameBn": "রক্ত ও রক্ত সঞ্চালন, রক্তচাপ",
+              "nameEn": "Blood, circulation and blood pressure",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "biology-fb-6",
+              "slug": "heart-and-heart-disease",
+              "nameBn": "হৃদপিণ্ড এবং হৃদরোগ",
+              "nameEn": "Heart and heart disease",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "biology-fb-7",
+              "slug": "nerves-and-nervous-disease",
+              "nameBn": "স্নায়ু এবং স্নায়ুরোগ",
+              "nameEn": "Nerves and nervous disease",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "biology-fb-8",
+              "slug": "food-nutrition-and-vitamins",
+              "nameBn": "খাদ্য ও পুষ্টি, ভিটামিন",
+              "nameEn": "Food, nutrition and vitamins",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "biology-fb-9",
+              "slug": "plant-kingdom",
+              "nameBn": "উদ্ভিদজগৎ",
+              "nameEn": "Plant kingdom",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "biology-fb-10",
+              "slug": "introduction-to-biology",
+              "nameBn": "জীববিজ্ঞান পরিচিতি",
+              "nameEn": "Introduction to biology",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "biology-fb-11",
+              "slug": "branches-of-biology",
+              "nameBn": "জীববিজ্ঞানের শাখা",
+              "nameEn": "Branches of biology",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "biology-fb-12",
+              "slug": "life-cycle",
+              "nameBn": "জীবনচক্র",
+              "nameEn": "Life cycle",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "biology-fb-13",
+              "slug": "tectonic-plates-cyclone-and-tsunami",
+              "nameBn": "টেকটোনিক প্লেট, সাইক্লোন, সুনামি",
+              "nameEn": "Tectonic plates, cyclone and tsunami",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "biology-fb-14",
+              "slug": "causes-and-prevention-of-disease",
+              "nameBn": "রোগের কারণ ও প্রতিকার",
+              "nameEn": "Causes and prevention of disease",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "biology-fb-15",
+              "slug": "greenhouse-gases",
+              "nameBn": "গ্রিন হাউস গ্যাস",
+              "nameEn": "Greenhouse gases",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "biology-fb-16",
+              "slug": "weather",
+              "nameBn": "আবহাওয়া",
+              "nameEn": "Weather",
+              "resources": [],
+              "source": "facebook"
+            }
+          ]
+        },
+        {
+          "id": "modern-science",
+          "slug": "modern-science",
+          "nameBn": "আধুনিক বিজ্ঞান",
+          "nameEn": "Modern science",
+          "marks": 5,
+          "subtopics": [
+            {
+              "id": "modern-science-fb-1",
+              "slug": "history-of-earths-origin",
+              "nameBn": "পৃথিবী সৃষ্টির ইতিহাস",
+              "nameEn": "History of Earth's origin",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "modern-science-fb-2",
+              "slug": "hydrosphere",
+              "nameBn": "বারিমণ্ডল",
+              "nameEn": "Hydrosphere",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "modern-science-fb-3",
+              "slug": "tectonic-plates-cyclone-and-tsunami",
+              "nameBn": "টেকটোনিক প্লেট, সাইক্লোন, সুনামি",
+              "nameEn": "Tectonic plates, cyclone and tsunami",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "modern-science-fb-4",
+              "slug": "causes-and-prevention-of-disease",
+              "nameBn": "রোগের কারণ ও প্রতিকার",
+              "nameEn": "Causes and prevention of disease",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "modern-science-fb-5",
+              "slug": "maternal-and-child-health",
+              "nameBn": "মা ও শিশু স্বাস্থ্য",
+              "nameEn": "Maternal and child health",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "modern-science-fb-6",
+              "slug": "greenhouse-gases",
+              "nameBn": "গ্রিন হাউস গ্যাস",
+              "nameEn": "Greenhouse gases",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "modern-science-fb-7",
+              "slug": "atmosphere",
+              "nameBn": "বায়ুমণ্ডল",
+              "nameEn": "Atmosphere",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "modern-science-fb-8",
+              "slug": "epica-and-related-science",
+              "nameBn": "এপিকা, লচার",
+              "nameEn": "EPICA and related science",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "modern-science-fb-9",
+              "slug": "miscellaneous",
+              "nameBn": "বিবিধ",
+              "nameEn": "Miscellaneous",
+              "resources": [],
+              "source": "facebook"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ict",
+      "slug": "ict",
+      "order": 7,
+      "nameBn": "কম্পিউটার ও তথ্যপ্রযুক্তি",
+      "nameEn": "Computer and Information Technology",
+      "marks": 15,
+      "language": "bn",
+      "topics": [
+        {
+          "id": "computer",
+          "slug": "computer",
+          "nameBn": "কম্পিউটার",
+          "nameEn": "Computer",
+          "subtopics": [
+            {
+              "id": "computer-fb-1",
+              "slug": "computer-introduction-and-physical-structure",
+              "nameBn": "কম্পিউটার পরিচিতি, ভৌত কাঠামো",
+              "nameEn": "Computer introduction and physical structure",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "computer-fb-2",
+              "slug": "history-of-computers",
+              "nameBn": "কম্পিউটারের ইতিহাস",
+              "nameEn": "History of computers",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "computer-fb-3",
+              "slug": "operating-system",
+              "nameBn": "অপারেটিং সিস্টেম",
+              "nameEn": "Operating system",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "computer-fb-4",
+              "slug": "internal-computer-structure-cpu-alu-hard-disk",
+              "nameBn": "কম্পিউটার অভ্যন্তরীণ গঠন: সিপিইউ, এএলইউ, হার্ড ডিস্ক",
+              "nameEn": "Internal computer structure: CPU, ALU, hard disk",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "computer-fb-5",
+              "slug": "computer-programming",
+              "nameBn": "কম্পিউটার প্রোগ্রামিং",
+              "nameEn": "Computer programming",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "computer-fb-7",
+              "slug": "computer-virus",
+              "nameBn": "কম্পিউটার ভাইরাস",
+              "nameEn": "Computer virus",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "computer-fb-12",
+              "slug": "database-management",
+              "nameBn": "ডাটাবেজ ম্যানেজমেন্ট",
+              "nameEn": "Database management",
+              "resources": [],
+              "source": "facebook"
+            }
+          ]
+        },
+        {
+          "id": "ict-comm",
+          "slug": "information-and-communication",
+          "nameBn": "তথ্য ও যোগাযোগ প্রযুক্তি",
+          "nameEn": "Information and communication technology",
+          "subtopics": [
+            {
+              "id": "ict-comm-fb-6",
+              "slug": "computer-network",
+              "nameBn": "কম্পিউটার নেটওয়ার্ক",
+              "nameEn": "Computer network",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "ict-comm-fb-8",
+              "slug": "internet",
+              "nameBn": "ইন্টারনেট",
+              "nameEn": "Internet",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "ict-comm-fb-9",
+              "slug": "smartphone",
+              "nameBn": "স্মার্টফোন",
+              "nameEn": "Smartphone",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "ict-comm-fb-10",
+              "slug": "internet-security",
+              "nameBn": "ইন্টারনেট নিরাপত্তা",
+              "nameEn": "Internet security",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "ict-comm-fb-11",
+              "slug": "communication-media",
+              "nameBn": "কমিউনিকেশন মাধ্যম",
+              "nameEn": "Communication media",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "ict-comm-fb-13",
+              "slug": "cyber-security",
+              "nameBn": "সাইবার নিরাপত্তা",
+              "nameEn": "Cyber security",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "ict-comm-fb-14",
+              "slug": "cloud",
+              "nameBn": "ক্লাউড",
+              "nameEn": "Cloud",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "ict-comm-fb-15",
+              "slug": "artificial-intelligence",
+              "nameBn": "কৃত্রিম বুদ্ধিমত্তা",
+              "nameEn": "Artificial intelligence",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "ict-comm-fb-16",
+              "slug": "other-topics",
+              "nameBn": "অন্যান্য",
+              "nameEn": "Other topics",
+              "resources": [],
+              "source": "facebook"
+            }
+          ]
+        },
+        {
+          "id": "ict-syllabus-extra",
+          "slug": "syllabus-extra",
+          "nameBn": "সিলেবাসের অতিরিক্ত টপিক",
+          "nameEn": "Additional syllabus topics",
+          "subtopics": [
+            {
+              "id": "ict-extra-1",
+              "slug": "number-systems-and-logic-gates",
+              "nameBn": "সংখ্যা পদ্ধতি ও লজিক গেট",
+              "nameEn": "Number systems and logic gates",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "ict-extra-2",
+              "slug": "shortcut-commands",
+              "nameBn": "শর্টকাট কমান্ড",
+              "nameEn": "Shortcut commands",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "ict-extra-3",
+              "slug": "social-media-and-technology-companies",
+              "nameBn": "সোশ্যাল মিডিয়া ও প্রযুক্তি প্রতিষ্ঠান",
+              "nameEn": "Social media and technology companies",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "ict-extra-4",
+              "slug": "robotics",
+              "nameBn": "রোবটিক্স",
+              "nameEn": "Robotics",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "ict-extra-5",
+              "slug": "machine-learning",
+              "nameBn": "মেশিন লার্নিং",
+              "nameEn": "Machine learning",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "ict-extra-6",
+              "slug": "blockchain-and-cryptocurrency",
+              "nameBn": "ব্লকচেইন ও ক্রিপ্টোকারেন্সি",
+              "nameEn": "Blockchain and cryptocurrency",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "ict-extra-7",
+              "slug": "internet-of-things",
+              "nameBn": "ইন্টারনেট অব থিংস (IoT)",
+              "nameEn": "Internet of Things",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "ict-extra-8",
+              "slug": "e-governance-and-digital-bangladesh",
+              "nameBn": "ই-গভর্ন্যান্স ও ডিজিটাল বাংলাদেশ",
+              "nameEn": "E-governance and Digital Bangladesh",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "ict-extra-9",
+              "slug": "web-design-and-html",
+              "nameBn": "ওয়েব ডিজাইন ও HTML",
+              "nameEn": "Web design and HTML",
+              "resources": [],
+              "source": "syllabus"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math",
+      "slug": "mathematical-reasoning",
+      "order": 8,
+      "nameBn": "গাণিতিক যুক্তি",
+      "nameEn": "Mathematical Reasoning",
+      "marks": 20,
+      "language": "bn",
+      "topics": [
+        {
+          "id": "arithmetic",
+          "slug": "arithmetic",
+          "nameBn": "পাটিগণিত",
+          "nameEn": "Arithmetic",
+          "subtopics": [
+            {
+              "id": "arithmetic-fb-1",
+              "slug": "real-numbers",
+              "nameBn": "বাস্তব সংখ্যা",
+              "nameEn": "Real numbers",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "arithmetic-fb-2",
+              "slug": "lcm-and-gcd",
+              "nameBn": "ল.সা.গু ও গ.সা.গু.",
+              "nameEn": "LCM and GCD",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "arithmetic-fb-3",
+              "slug": "percentage",
+              "nameBn": "শতকরা",
+              "nameEn": "Percentage",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "arithmetic-fb-4",
+              "slug": "simple-and-compound-interest",
+              "nameBn": "সরল ও যৌগিক মুনাফা",
+              "nameEn": "Simple and compound interest",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "arithmetic-fb-5",
+              "slug": "profit-and-loss",
+              "nameBn": "লাভ-ক্ষতি",
+              "nameEn": "Profit and loss",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "arithmetic-fb-6",
+              "slug": "ratio",
+              "nameBn": "অনুপাত",
+              "nameEn": "Ratio",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "arithmetic-fb-23",
+              "slug": "unknown-numbers",
+              "nameBn": "অজানা সংখ্যা",
+              "nameEn": "Unknown numbers",
+              "resources": [],
+              "source": "facebook"
+            }
+          ]
+        },
+        {
+          "id": "algebra",
+          "slug": "algebra",
+          "nameBn": "বীজগণিত",
+          "nameEn": "Algebra",
+          "subtopics": [
+            {
+              "id": "algebra-fb-7",
+              "slug": "algebraic-formulae",
+              "nameBn": "বীজগাণিতিক সূত্রাবলি",
+              "nameEn": "Algebraic formulae",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "algebra-fb-8",
+              "slug": "polynomial-factorization",
+              "nameBn": "বহুপদী উৎপাদক",
+              "nameEn": "Polynomial factorization",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "algebra-fb-9",
+              "slug": "linear-and-quadratic-equations",
+              "nameBn": "সরল ও দ্বিঘাত সমীকরণ",
+              "nameEn": "Linear and quadratic equations",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "algebra-fb-10",
+              "slug": "linear-and-quadratic-inequalities",
+              "nameBn": "সরল ও দ্বিঘাত অসমতা",
+              "nameEn": "Linear and quadratic inequalities",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "algebra-fb-11",
+              "slug": "indices-and-logarithms",
+              "nameBn": "সূচক ও লগারিদম",
+              "nameEn": "Indices and logarithms",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "algebra-fb-12",
+              "slug": "arithmetic-and-geometric-sequences",
+              "nameBn": "সমান্তর ও গুণোত্তর অনুক্রম",
+              "nameEn": "Arithmetic and geometric sequences",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "algebra-fb-17",
+              "slug": "set",
+              "nameBn": "সেট",
+              "nameEn": "Set",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "algebra-fb-18",
+              "slug": "permutation",
+              "nameBn": "বিন্যাস",
+              "nameEn": "Permutation",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "algebra-fb-19",
+              "slug": "combination",
+              "nameBn": "সমাবেশ",
+              "nameEn": "Combination",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "algebra-fb-20",
+              "slug": "statistics",
+              "nameBn": "পরিসংখ্যান",
+              "nameEn": "Statistics",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "algebra-fb-21",
+              "slug": "probability",
+              "nameBn": "সম্ভাবনা",
+              "nameEn": "Probability",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "algebra-fb-22",
+              "slug": "statistics-and-probability",
+              "nameBn": "পরিসংখ্যান ও সম্ভাবনা",
+              "nameEn": "Statistics and probability",
+              "resources": [],
+              "source": "facebook"
+            }
+          ]
+        },
+        {
+          "id": "geometry",
+          "slug": "geometry",
+          "nameBn": "জ্যামিতি",
+          "nameEn": "Geometry",
+          "subtopics": [
+            {
+              "id": "geometry-fb-13",
+              "slug": "lines-angles-and-triangles",
+              "nameBn": "রেখা, কোণ ও ত্রিভুজ",
+              "nameEn": "Lines, angles and triangles",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "geometry-fb-14",
+              "slug": "quadrilaterals",
+              "nameBn": "চতুর্ভুজ",
+              "nameEn": "Quadrilaterals",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "geometry-fb-15",
+              "slug": "circle",
+              "nameBn": "বৃত্ত",
+              "nameEn": "Circle",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "geometry-fb-16",
+              "slug": "mensuration",
+              "nameBn": "পরিমিতি: সরলক্ষেত্র ও ঘনবস্তু",
+              "nameEn": "Mensuration",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "geometry-fb-24",
+              "slug": "trigonometry",
+              "nameBn": "ত্রিকোণমিতি",
+              "nameEn": "Trigonometry",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "geometry-fb-25",
+              "slug": "miscellaneous",
+              "nameBn": "বিবিধ",
+              "nameEn": "Miscellaneous",
+              "resources": [],
+              "source": "facebook"
+            }
+          ]
+        },
+        {
+          "id": "math-syllabus-extra",
+          "slug": "syllabus-extra",
+          "nameBn": "সিলেবাসের অতিরিক্ত টপিক",
+          "nameEn": "Additional syllabus topics",
+          "subtopics": [
+            {
+              "id": "math-extra-1",
+              "slug": "average-and-fractions",
+              "nameBn": "গড়, ভগ্নাংশ",
+              "nameEn": "Average and fractions",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "math-extra-2",
+              "slug": "unitary-method",
+              "nameBn": "ঐকিক নিয়ম",
+              "nameEn": "Unitary method",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "math-extra-3",
+              "slug": "age-and-measurement-problems",
+              "nameBn": "বয়স ও পরিমাপের সমস্যা",
+              "nameEn": "Age and measurement problems",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "math-extra-4",
+              "slug": "time-distance-and-speed",
+              "nameBn": "সময়, দূরত্ব ও গতিবেগ",
+              "nameEn": "Time, distance and speed",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "math-extra-5",
+              "slug": "work-pipes-and-cisterns",
+              "nameBn": "কাজ, নল ও চৌবাচ্চা",
+              "nameEn": "Work, pipes and cisterns",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "math-extra-6",
+              "slug": "proportion-and-partnership",
+              "nameBn": "সমানুপাত ও অংশীদারি",
+              "nameEn": "Proportion and partnership",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "math-extra-7",
+              "slug": "functions-and-venn-diagrams",
+              "nameBn": "ফাংশন ও ভেনচিত্র",
+              "nameEn": "Functions and Venn diagrams",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "math-extra-8",
+              "slug": "pythagoras-theorem-and-polygons",
+              "nameBn": "পিথাগোরাসের উপপাদ্য ও বহুভুজ",
+              "nameEn": "Pythagoras theorem and polygons",
+              "resources": [],
+              "source": "syllabus"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mental-ability",
+      "slug": "mental-ability",
+      "order": 9,
+      "nameBn": "মানসিক দক্ষতা",
+      "nameEn": "Mental Ability",
+      "marks": 15,
+      "language": "bn",
+      "topics": [
+        {
+          "id": "verbal",
+          "slug": "verbal-reasoning",
+          "nameBn": "ভাষাগত যৌক্তিক বিচার",
+          "nameEn": "Verbal reasoning",
+          "subtopics": [
+            {
+              "id": "verbal-fb-1",
+              "slug": "verbal-reasoning",
+              "nameBn": "ভাষাগত যৌক্তিক বিচার",
+              "nameEn": "Verbal reasoning",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "verbal-fb-2",
+              "slug": "coding-decoding",
+              "nameBn": "কোডিং ডিকোডিং",
+              "nameEn": "Coding decoding",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "verbal-fb-3",
+              "slug": "small-and-large-determination",
+              "nameBn": "ছোট বড় নির্ধারণ",
+              "nameEn": "Small and large determination",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "verbal-fb-4",
+              "slug": "blood-relation",
+              "nameBn": "রক্তের সম্পর্ক নির্ধারণ",
+              "nameEn": "Blood relation",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "verbal-fb-5",
+              "slug": "analogy",
+              "nameBn": "সাদৃশ্য (Analogy)",
+              "nameEn": "Analogy",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "verbal-fb-6",
+              "slug": "fill-in-the-blank",
+              "nameBn": "শূন্যস্থান পূরণ করা",
+              "nameEn": "Fill in the blank",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "verbal-fb-7",
+              "slug": "odd-one-out",
+              "nameBn": "অসঙ্গতি বা ভিন্নতা বিচার",
+              "nameEn": "Odd one out",
+              "resources": [],
+              "source": "facebook"
+            },
+            {
+              "id": "verbal-fb-9",
+              "slug": "alphabetical-order",
+              "nameBn": "বর্ণক্রম",
+              "nameEn": "Alphabetical order",
+              "resources": [],
+              "source": "facebook"
+            }
+          ]
+        },
+        {
+          "id": "decision",
+          "slug": "decision-and-problem-solving",
+          "nameBn": "সিদ্ধান্ত ও সমস্যা সমাধান",
+          "nameEn": "Decision making and problem solving",
+          "subtopics": [
+            {
+              "id": "decision-fb-8",
+              "slug": "decision-making",
+              "nameBn": "সিদ্ধান্ত গ্রহণ সামর্থ্য",
+              "nameEn": "Decision making",
+              "resources": [],
+              "source": "facebook"
+            }
+          ]
+        },
+        {
+          "id": "mental-ability-syllabus-extra",
+          "slug": "syllabus-extra",
+          "nameBn": "সিলেবাসের অতিরিক্ত টপিক",
+          "nameEn": "Additional syllabus topics",
+          "subtopics": [
+            {
+              "id": "mental-ability-extra-1",
+              "slug": "problem-solving",
+              "nameBn": "সমস্যা সমাধান (Problem Solving)",
+              "nameEn": "Problem Solving",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "mental-ability-extra-2",
+              "slug": "spelling-and-language",
+              "nameBn": "বানান ও ভাষা (Spelling and Language)",
+              "nameEn": "Spelling and Language",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "mental-ability-extra-3",
+              "slug": "mechanical-reasoning",
+              "nameBn": "যান্ত্রিক দক্ষতা (Mechanical Reasoning)",
+              "nameEn": "Mechanical Reasoning",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "mental-ability-extra-4",
+              "slug": "space-relation",
+              "nameBn": "স্থানিক সম্পর্ক (Space Relation)",
+              "nameEn": "Space Relation",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "mental-ability-extra-5",
+              "slug": "numerical-ability",
+              "nameBn": "সংখ্যাগত ক্ষমতা (Numerical Ability)",
+              "nameEn": "Numerical Ability",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "mental-ability-extra-6",
+              "slug": "abstract-reasoning",
+              "nameBn": "বিমূর্ত যুক্তি (Abstract Reasoning)",
+              "nameEn": "Abstract Reasoning",
+              "resources": [],
+              "source": "syllabus"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ethics",
+      "slug": "ethics-values-good-governance",
+      "order": 10,
+      "nameBn": "নৈতিকতা, মূল্যবোধ ও সুশাসন",
+      "nameEn": "Ethics, Values and Good Governance",
+      "marks": 15,
+      "language": "bn",
+      "sourceNote": "",
+      "topics": [
+        {
+          "id": "ethics-core",
+          "slug": "ethics-values-governance",
+          "nameBn": "নৈতিকতা, মূল্যবোধ ও সুশাসন",
+          "nameEn": "Ethics, values and good governance",
+          "subtopics": [
+            {
+              "id": "ethics-core-1",
+              "slug": "ethics",
+              "nameBn": "নৈতিকতা",
+              "nameEn": "Ethics",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "ethics-core-2",
+              "slug": "values",
+              "nameBn": "মূল্যবোধ",
+              "nameEn": "Values",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "ethics-core-3",
+              "slug": "good-governance",
+              "nameBn": "সুশাসন",
+              "nameEn": "Good governance",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "ethics-core-4",
+              "slug": "relation-between-values-and-good-governance",
+              "nameBn": "মূল্যবোধ ও সুশাসনের পারস্পরিক সম্পর্ক",
+              "nameEn": "Relation between values and good governance",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "ethics-core-5",
+              "slug": "importance-in-personal-and-national-life",
+              "nameBn": "ব্যক্তি ও জাতীয় জীবনে গুরুত্ব",
+              "nameEn": "Importance in personal and national life",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "ethics-core-6",
+              "slug": "impact-on-national-development",
+              "nameBn": "জাতীয় উন্নয়নে প্রভাব",
+              "nameEn": "Impact on national development",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "ethics-core-7",
+              "slug": "how-to-establish-values-and-good-governance",
+              "nameBn": "সমাজে মূল্যবোধ ও সুশাসন প্রতিষ্ঠার কৌশল",
+              "nameEn": "How to establish values and good governance",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "ethics-core-8",
+              "slug": "costs-of-their-absence",
+              "nameBn": "অনুপস্থিতির কুফল",
+              "nameEn": "Costs of their absence",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "ethics-core-9",
+              "slug": "books-and-writers-on-ethics-and-governance",
+              "nameBn": "নৈতিকতা ও সুশাসনের বই ও লেখক",
+              "nameEn": "Books and writers on ethics and governance",
+              "resources": [],
+              "source": "syllabus"
+            },
+            {
+              "id": "ethics-core-10",
+              "slug": "ethics-and-governance-miscellaneous",
+              "nameBn": "নৈতিকতা ও সুশাসন: বিবিধ",
+              "nameEn": "Ethics and governance: miscellaneous",
+              "resources": [],
+              "source": "syllabus"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
