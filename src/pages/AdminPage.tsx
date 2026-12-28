@@ -6,11 +6,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { RequireAuth } from '@/components/RequireAuth'
 import { useAuth } from '@/contexts/AuthProvider'
 import { formatDate, formatDateTime } from '@/lib/format'
-import { fetchAdminSiteStats, fetchAdminVisitDetails } from '@/lib/engagement'
+import { BcsUsage } from '@/components/admin/BcsUsage'
+import { fetchAdminBcsStats, fetchAdminSiteStats, fetchAdminVisitDetails } from '@/lib/engagement'
 import { deleteStoredPdf } from '@/lib/notes'
 import { requireSupabase } from '@/lib/supabase'
 import { usePageMeta } from '@/lib/seo'
 import type {
+  AdminBcsStats,
   AdminReport,
   AdminSiteStats,
   AdminVisitCount,
@@ -65,15 +67,17 @@ function AdminDashboard() {
   const [logs, setLogs] = useState<ModerationLog[]>([])
   const [stats, setStats] = useState<AdminSiteStats | null>(null)
   const [details, setDetails] = useState<AdminVisitDetails | null>(null)
+  const [bcsStats, setBcsStats] = useState<AdminBcsStats | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   async function load() {
     const client = requireSupabase()
-    const [reportResult, logResult, statsResult, detailsResult] = await Promise.all([
+    const [reportResult, logResult, statsResult, detailsResult, bcsResult] = await Promise.all([
       client.rpc('admin_list_reports'),
       client.rpc('admin_list_logs'),
       fetchAdminSiteStats().catch(() => null),
       fetchAdminVisitDetails().catch(() => null),
+      fetchAdminBcsStats().catch(() => null),
     ])
     if (reportResult.error) throw reportResult.error
     if (logResult.error) throw logResult.error
@@ -81,6 +85,7 @@ function AdminDashboard() {
     setLogs((logResult.data ?? []) as ModerationLog[])
     setStats(statsResult)
     setDetails(detailsResult)
+    setBcsStats(bcsResult)
   }
 
   useEffect(() => {
@@ -199,6 +204,7 @@ function AdminDashboard() {
           </div>
         </div>
       )}
+      <BcsUsage stats={bcsStats} />
       <Tabs defaultValue="reports">
         <TabsList>
           <TabsTrigger value="reports">Reports</TabsTrigger>

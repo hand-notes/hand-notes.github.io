@@ -10,7 +10,7 @@ export function PrivacyPage() {
   return (
     <article className="mx-auto max-w-3xl space-y-4">
       <h1 className="text-3xl font-semibold tracking-tight">Privacy Policy</h1>
-      <p className="text-muted-foreground">Last updated: 26 December 2026</p>
+      <p className="text-muted-foreground">Last updated: 29 December 2026</p>
       <p>
         handnote uses Google sign-in through Supabase. When you sign in, we store your account ID,
         display name, and avatar so your notes can be attributed to you.
@@ -29,6 +29,14 @@ export function PrivacyPage() {
         browser, then saves a hashed copy with coarse visit details: page path, referring site,
         device type, language, timezone, whether you were signed in, and visit times. These details
         are shown only on the admin page. Visit event details are kept for 90 days.
+      </p>
+      <h2 className="text-xl font-semibold">BCS roadmap progress</h2>
+      <p>
+        The topics you mark on the BCS roadmap are saved in your browser. To see how many people use
+        the roadmap, the site also saves how many topics you marked done, skipped, or learning, the
+        number done in each subject, whether you were signed in, and when you first and last used it.
+        These counts are linked to the same hashed anonymous visitor ID, not to your name or account,
+        and do not include which topics you marked. They are shown only on the admin page.
       </p>
       <h2 className="text-xl font-semibold">What we do not do</h2>
       <p>

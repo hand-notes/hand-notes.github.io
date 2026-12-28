@@ -149,6 +149,26 @@ export function writeBcsProgress(id: string, value: BcsProgress | null, userId?:
   return next
 }
 
+export function summarizeBcsProgress(progress: Record<string, BcsProgress>) {
+  const summary = { done: 0, skip: 0, learn: 0, subjectDone: {} as Record<string, number> }
+  for (const subject of bcsRoadmap.subjects) {
+    for (const topic of subject.topics) {
+      for (const subtopic of topic.subtopics) {
+        const status = progress[subtopic.id]
+        if (status === 'done') {
+          summary.done += 1
+          summary.subjectDone[subject.id] = (summary.subjectDone[subject.id] ?? 0) + 1
+        } else if (status === 'skip') {
+          summary.skip += 1
+        } else if (status) {
+          summary.learn += 1
+        }
+      }
+    }
+  }
+  return summary
+}
+
 export function bcsProgressStorageKey(userId?: string | null) {
   return progressKey(userId)
 }

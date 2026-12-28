@@ -113,6 +113,35 @@ export type AdminVisitDetails = {
   recent_visits: AdminRecentVisit[]
 }
 
+export type AdminBcsSubjectStat = {
+  id: string
+  users: number
+  done: number
+}
+
+export type AdminBcsRecentUser = {
+  done: number
+  skip: number
+  learn: number
+  signed_in: boolean
+  first_seen_at: string
+  last_seen_at: string
+}
+
+export type AdminBcsStats = {
+  page_visitors_30d: number
+  users: number
+  signed_in_users: number
+  active_today: number
+  active_7d: number
+  active_30d: number
+  done_total: number
+  skip_total: number
+  learn_total: number
+  subjects: AdminBcsSubjectStat[]
+  recent: AdminBcsRecentUser[]
+}
+
 export type ModerationLog = {
   id: string
   actor_id: string

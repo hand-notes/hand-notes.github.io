@@ -1,6 +1,9 @@
 import { requireSupabase } from '@/lib/supabase'
-import type { AdminSiteStats, AdminVisitDetails, NoteEngagement } from '@/lib/types'
+import { summarizeBcsProgress, type BcsProgress } from '@/lib/bcs'
+import type { AdminBcsStats, AdminSiteStats, AdminVisitDetails, NoteEngagement } from '@/lib/types'
 
+const BCS_SENT_KEY = 'handnote-bcs-progress-sent'
+let bcsProgressTimer: number | undefined
 const VISIT_KEY = 'handnote-visit'
 const VISITOR_KEY = 'handnote-visitor'
 const READ_KEY_PREFIX = 'handnote-read:'
@@ -68,6 +71,31 @@ export async function recordSiteVisit(path = window.location.pathname) {
   }
 }
 
+async function recordBcsProgress(progress: Record<string, BcsProgress>) {
+  const { done, skip, learn, subjectDone } = summarizeBcsProgress(progress)
+  const signature = JSON.stringify([done, skip, learn, subjectDone])
+  const lastSent = sessionStorage.getItem(BCS_SENT_KEY)
+  if (signature === lastSent) return
+  // Nothing marked and nothing reported earlier, so there is no usage to count.
+  if (done + skip + learn === 0 && !lastSent) return
+  const { error } = await requireSupabase().rpc('record_bcs_progress', {
+    p_visitor_id: visitorId(),
+    p_done: done,
+    p_skip: skip,
+    p_learn: learn,
+    p_subject_done: subjectDone,
+  })
+  if (!error) sessionStorage.setItem(BCS_SENT_KEY, signature)
+}
+
+/** Reports progress counts once marking settles. Keeps running if the page changes. */
+export function queueBcsProgress(progress: Record<string, BcsProgress>) {
+  window.clearTimeout(bcsProgressTimer)
+  bcsProgressTimer = window.setTimeout(() => {
+    void recordBcsProgress(progress).catch(() => undefined)
+  }, 1000)
+}
+
 export async function recordNoteRead(noteId: string) {
   const key = `${READ_KEY_PREFIX}${noteId}`
   if (pendingReads.has(noteId) || sessionStorage.getItem(key)) return null
@@ -126,6 +154,12 @@ export async function fetchAdminSiteStats() {
     helpful_count: Number(row?.helpful_count ?? 0),
     comment_count: Number(row?.comment_count ?? 0),
   } satisfies AdminSiteStats
+}
+
+export async function fetchAdminBcsStats() {
+  const { data, error } = await requireSupabase().rpc('admin_bcs_stats')
+  if (error) throw error
+  return data as AdminBcsStats
 }
 
 export async function fetchAdminVisitDetails() {
