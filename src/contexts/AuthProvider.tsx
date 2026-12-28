@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from 'react'
 import type { Session, User } from '@supabase/supabase-js'
+import { excludeBrowserFromTracking } from '@/lib/engagement'
 import { googleClientId, loadGoogleIdentityScript, requestGoogleIdToken } from '@/lib/googleIdentity'
 import {
   googleAuthCallbackUrl,
@@ -58,6 +59,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       supabase.rpc('is_admin'),
     ])
 
+    if (adminData) excludeBrowserFromTracking()
     setProfile((profileData as Profile | null) ?? null)
     setIsAdmin(Boolean(adminData))
   }, [])

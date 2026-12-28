@@ -10,6 +10,24 @@ const READ_KEY_PREFIX = 'handnote-read:'
 const pendingReads = new Set<string>()
 let visitPending = false
 let lastRecordedPath = ''
+const NO_TRACK_KEY = 'handnote-no-track'
+
+/** Admin browsers stay out of every count, including after signing out. */
+export function excludeBrowserFromTracking() {
+  try {
+    localStorage.setItem(NO_TRACK_KEY, '1')
+  } catch {
+    // Storage can be blocked; sign-in must still work.
+  }
+}
+
+export function isTrackingExcluded() {
+  try {
+    return localStorage.getItem(NO_TRACK_KEY) === '1'
+  } catch {
+    return false
+  }
+}
 
 function visitorId() {
   const existing = localStorage.getItem(VISITOR_KEY)
@@ -52,6 +70,7 @@ function visitPayload(path: string, newSession: boolean) {
 }
 
 export async function recordSiteVisit(path = window.location.pathname) {
+  if (isTrackingExcluded()) return
   const normalizedPath = path.startsWith('/') ? path : '/'
   const newSession = !sessionStorage.getItem(VISIT_KEY)
   if (visitPending) return
@@ -72,6 +91,7 @@ export async function recordSiteVisit(path = window.location.pathname) {
 }
 
 async function recordBcsProgress(progress: Record<string, BcsProgress>) {
+  if (isTrackingExcluded()) return
   const { done, skip, learn, subjectDone } = summarizeBcsProgress(progress)
   const signature = JSON.stringify([done, skip, learn, subjectDone])
   const lastSent = sessionStorage.getItem(BCS_SENT_KEY)
@@ -97,6 +117,7 @@ export function queueBcsProgress(progress: Record<string, BcsProgress>) {
 }
 
 export async function recordNoteRead(noteId: string) {
+  if (isTrackingExcluded()) return null
   const key = `${READ_KEY_PREFIX}${noteId}`
   if (pendingReads.has(noteId) || sessionStorage.getItem(key)) return null
   pendingReads.add(noteId)

@@ -7,7 +7,12 @@ import { RequireAuth } from '@/components/RequireAuth'
 import { useAuth } from '@/contexts/AuthProvider'
 import { formatDate, formatDateTime } from '@/lib/format'
 import { BcsUsage } from '@/components/admin/BcsUsage'
-import { fetchAdminBcsStats, fetchAdminSiteStats, fetchAdminVisitDetails } from '@/lib/engagement'
+import {
+  fetchAdminBcsStats,
+  fetchAdminSiteStats,
+  fetchAdminVisitDetails,
+  isTrackingExcluded,
+} from '@/lib/engagement'
 import { deleteStoredPdf } from '@/lib/notes'
 import { requireSupabase } from '@/lib/supabase'
 import { usePageMeta } from '@/lib/seo'
@@ -152,6 +157,9 @@ function AdminDashboard() {
         Visitor totals are internal and visible on this admin page only. Unique visitors use an
         anonymous browser ID. Details include page, referring site, device type, language, timezone,
         and whether the visitor was signed in.
+        {isTrackingExcluded()
+          ? ' Your activity in this browser is not counted, even after you sign out.'
+          : ''}
       </p>
       {!details ? (
         <p className="text-sm text-muted-foreground">

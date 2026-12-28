@@ -22,7 +22,7 @@ type NoteEngagementProps = {
 }
 
 export function NoteEngagement({ noteId, commentsOpen, onCommentsOpenChange }: NoteEngagementProps) {
-  const { user } = useAuth()
+  const { user, loading } = useAuth()
   const [engagement, setEngagement] = useState<Engagement | null>(null)
   const [comment, setComment] = useState('')
   const [error, setError] = useState<string | null>(null)
@@ -40,6 +40,8 @@ export function NoteEngagement({ noteId, commentsOpen, onCommentsOpenChange }: N
     setEngagement(null)
     setError(null)
     setComment('')
+    // Wait for the admin check so an admin's read is not counted.
+    if (loading) return
 
     recordNoteRead(noteId)
       .then(() => fetchNoteEngagement(noteId))
@@ -54,7 +56,7 @@ export function NoteEngagement({ noteId, commentsOpen, onCommentsOpenChange }: N
     return () => {
       active = false
     }
-  }, [noteId])
+  }, [loading, noteId])
 
   function requireSignIn(action: string) {
     if (user) return true

@@ -29,16 +29,17 @@ function isNavActive(to: string, pathname: string) {
 }
 
 export function AppShell() {
-  const { user, profile, isAdmin, signOut, configured } = useAuth()
+  const { user, profile, isAdmin, signOut, configured, loading } = useAuth()
   const location = useLocation()
   const [open, setOpen] = useState(false)
   const isLibrary = location.pathname === '/explore' || location.pathname.startsWith('/notes/')
   const isBcs = location.pathname === '/bcs' || location.pathname.startsWith('/bcs/')
 
   useEffect(() => {
-    if (!configured) return
+    // Wait for the admin check so an admin's first page is not counted.
+    if (!configured || loading) return
     void recordSiteVisit(location.pathname).catch(() => undefined)
-  }, [configured, location.pathname])
+  }, [configured, loading, location.pathname])
 
   return (
     <div
