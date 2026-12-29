@@ -1,8 +1,8 @@
 import { SITE_URL } from '@/lib/constants'
 import { isTrackingExcluded } from '@/lib/engagement'
 
-// Shared with https://s-nishad.github.io/. Tags are managed at tagmanager.google.com.
-const GTM_ID = 'GTM-P9V4MFVJ'
+// Tags for this container are managed at tagmanager.google.com.
+const GTM_ID = 'GTM-KQZ4VRT5'
 let loaded = false
 
 /** Loads Google Tag Manager on the live site only, and never for admin browsers. */
