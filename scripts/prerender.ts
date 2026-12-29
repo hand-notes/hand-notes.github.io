@@ -75,8 +75,9 @@ function renderPage(template: string, page: StaticPage) {
   }
   return replaceOnce(
     html,
-    /<div id="root"><\/div>/,
-    `<div id="root"><main class="mx-auto max-w-3xl space-y-4 px-4 py-8">${page.body}</main></div>`,
+    /<div id="root">/,
+    // index.html hides #static-page while the app loads, so visitors don't see it flash.
+    `<div id="root"><main id="static-page" class="mx-auto max-w-3xl space-y-4 px-4 py-8">${page.body}</main>`,
   )
 }
 
