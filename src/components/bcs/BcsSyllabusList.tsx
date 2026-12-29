@@ -1,19 +1,21 @@
 import { Link } from 'react-router-dom'
-import { bcsRoadmap, bcsTopicPath, type BcsSubtopic } from '@/lib/bcs'
+import { bcsTopicPath, type BcsRoadmap, type BcsSubtopic } from '@/lib/bcs'
 
 /** The whole syllabus as plain text, for quick reading and for search engines. */
 export function BcsSyllabusList({
+  roadmap,
   withResources,
 }: {
+  roadmap: BcsRoadmap
   withResources: (subtopic: BcsSubtopic) => BcsSubtopic
 }) {
   return (
     <details className="mx-auto max-w-6xl rounded-2xl border border-black/10 bg-white p-4 sm:p-6">
       <summary className="cursor-pointer font-semibold">
-        Full BCS preliminary syllabus as a list
+        Full {roadmap.examName} syllabus as a list
       </summary>
       <div className="mt-5 gap-8 sm:columns-2 lg:columns-3">
-        {bcsRoadmap.subjects.map((subject) => (
+        {roadmap.subjects.map((subject) => (
           <section key={subject.id} className="mb-8 space-y-3 text-sm">
             <h2 className="text-base font-bold">
               {subject.order}. {subject.nameBn} ({subject.nameEn}), {subject.marks} marks
@@ -31,7 +33,7 @@ export function BcsSyllabusList({
                       <li key={subtopic.id}>
                         {withResources(subtopic).resources.length ? (
                           <Link
-                            to={bcsTopicPath(subject, topic, subtopic)}
+                            to={bcsTopicPath(roadmap, subject, topic, subtopic)}
                             className="text-primary underline underline-offset-4"
                           >
                             {name}

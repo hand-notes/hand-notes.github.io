@@ -117,9 +117,10 @@ function resourceLink(resource: BuildSubtopic['resources'][number]) {
   return link(resource.url, resource.title)
 }
 
-function collectPages({ roadmap, notes, profiles }: SiteData): StaticPage[] {
+function collectPages({ roadmaps, notes, profiles }: SiteData): StaticPage[] {
   const noteLinks = notes.map((note) => link(notePath(note), note.title))
-  const siteLinks = `<p>${link('/explore', 'Notes library')} · ${link('/bcs', 'BCS preliminary roadmap')}</p>`
+  const roadmapLinks = roadmaps.map((roadmap) => link(roadmap.basePath, `${roadmap.examName} roadmap`))
+  const siteLinks = `<p>${[link('/explore', 'Notes library'), ...roadmapLinks].join(' · ')}</p>`
 
   const pages: StaticPage[] = [
     {
@@ -154,54 +155,64 @@ function collectPages({ roadmap, notes, profiles }: SiteData): StaticPage[] {
     },
   ]
 
-  const syllabus: string[] = []
-  for (const subject of roadmap.subjects) {
-    syllabus.push(
-      `<h2>${escapeHtml(`${subject.order}. ${bothNames(subject)}, ${subject.marks} marks`)}</h2>`,
-    )
-    for (const topic of subject.topics) {
-      const items: string[] = []
-      for (const subtopic of topic.subtopics) {
-        const route = `/bcs/${subject.slug}/${topic.slug}/${subtopic.slug}`
-        const name = bothNames(subtopic)
-        const hasResources = subtopic.resources.length > 0
-        items.push(hasResources ? link(route, name) : escapeHtml(name))
-        pages.push({
-          route,
-          meta: bcsTopicMeta({ ...subtopic, subjectEn: subject.nameEn }),
-          // A topic without a resource has nothing to show a searcher yet.
-          index: hasResources,
-          jsonLd: {
-            '@context': 'https://schema.org',
-            ...breadcrumb([
-              ['BCS preliminary roadmap', '/bcs'],
-              [subtopic.nameBn, route],
-            ]),
-          },
-          body: [
-            heading(name),
-            paragraph(`${subject.nameBn} · ${topic.nameBn}`),
-            subtopic.appearedIn?.length
-              ? paragraph(`Seen in BCS: ${subtopic.appearedIn.join(', ')}`)
-              : '',
-            list(subtopic.resources.map(resourceLink)),
-            `<p>${link('/bcs', 'BCS preliminary roadmap')}</p>`,
-          ].join(''),
-        })
+  for (const roadmap of roadmaps) {
+    const home = roadmap.basePath
+    const homeName = `${roadmap.examName} roadmap`
+    const syllabus: string[] = []
+    for (const subject of roadmap.subjects) {
+      syllabus.push(
+        `<h2>${escapeHtml(`${subject.order}. ${bothNames(subject)}, ${subject.marks} marks`)}</h2>`,
+      )
+      for (const topic of subject.topics) {
+        const items: string[] = []
+        for (const subtopic of topic.subtopics) {
+          const route = `${home}/${subject.slug}/${topic.slug}/${subtopic.slug}`
+          const name = bothNames(subtopic)
+          const hasResources = subtopic.resources.length > 0
+          items.push(hasResources ? link(route, name) : escapeHtml(name))
+          pages.push({
+            route,
+            meta: bcsTopicMeta({
+              ...subtopic,
+              subjectEn: subject.nameEn,
+              examName: roadmap.examName,
+            }),
+            // A topic without a resource has nothing to show a searcher yet, and a shared topic
+            // is already listed under 51 BCS.
+            index: hasResources && !subtopic.sharedId,
+            jsonLd: {
+              '@context': 'https://schema.org',
+              ...breadcrumb([
+                [homeName, home],
+                [subtopic.nameBn, route],
+              ]),
+            },
+            body: [
+              heading(name),
+              paragraph(`${subject.nameBn} · ${topic.nameBn}`),
+              subtopic.appearedIn?.length
+                ? paragraph(`Seen in BCS: ${subtopic.appearedIn.join(', ')}`)
+                : '',
+              list(subtopic.resources.map(resourceLink)),
+              `<p>${link(home, homeName)}</p>`,
+            ].join(''),
+          })
+        }
+        syllabus.push(`<h3>${escapeHtml(topic.nameBn)}</h3>`, list(items))
       }
-      syllabus.push(`<h3>${escapeHtml(topic.nameBn)}</h3>`, list(items))
     }
+    pages.push({
+      route: home,
+      meta: home === '/bcs' ? PAGE_META.bcs : PAGE_META.bcs52,
+      body: [
+        heading(roadmap.titleBn),
+        paragraph(roadmap.titleEn),
+        paragraph(roadmap.summaryBn),
+        siteLinks,
+        ...syllabus,
+      ].join(''),
+    })
   }
-  pages.push({
-    route: '/bcs',
-    meta: PAGE_META.bcs,
-    body: [
-      heading(roadmap.titleBn),
-      paragraph(roadmap.titleEn),
-      paragraph(roadmap.summaryBn),
-      ...syllabus,
-    ].join(''),
-  })
 
   for (const note of notes) {
     const route = notePath(note)
@@ -268,8 +279,12 @@ export function writeStaticPages(outDir: string, template: string, data: SiteDat
     const target = path.join(outDir, file)
     mkdirSync(path.dirname(target), { recursive: true })
     writeFileSync(target, html)
-    // /bcs is also a folder, so cover the /bcs/ form as well.
-    if (page.route === '/bcs') writeFileSync(path.join(outDir, 'bcs', 'index.html'), html)
+    // These routes are also folders, so cover the form with a trailing slash as well.
+    if (data.roadmaps.some((roadmap) => roadmap.basePath === page.route)) {
+      const folder = path.join(outDir, page.route.slice(1))
+      mkdirSync(folder, { recursive: true })
+      writeFileSync(path.join(folder, 'index.html'), html)
+    }
   }
   console.log(`Static pages wrote ${pages.length} files.`)
 }

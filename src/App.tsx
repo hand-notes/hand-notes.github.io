@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { AppShell } from '@/components/layout/AppShell'
 import { AuthProvider } from '@/contexts/AuthProvider'
+import { bcs52Roadmap, bcsRoadmap } from '@/lib/bcs'
 import { AdminPage } from '@/pages/AdminPage'
 import { AuthCallbackPage } from '@/pages/AuthCallbackPage'
 import { BcsPage } from '@/pages/BcsPage'
@@ -23,8 +24,16 @@ export default function App() {
           <Route element={<AppShell />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/explore" element={<LibraryPage />} />
-            <Route path="/bcs" element={<BcsPage />} />
-            <Route path="/bcs/:subjectSlug/:topicSlug/:subtopicSlug" element={<BcsTopicPage />} />
+            <Route path="/bcs" element={<BcsPage key="51" roadmap={bcsRoadmap} />} />
+            <Route path="/bcs/52" element={<BcsPage key="52" roadmap={bcs52Roadmap} />} />
+            <Route
+              path="/bcs/:subjectSlug/:topicSlug/:subtopicSlug"
+              element={<BcsTopicPage key="51" roadmap={bcsRoadmap} />}
+            />
+            <Route
+              path="/bcs/52/:subjectSlug/:topicSlug/:subtopicSlug"
+              element={<BcsTopicPage key="52" roadmap={bcs52Roadmap} />}
+            />
             <Route path="/notes/:noteKey" element={<LibraryPage />} />
             <Route path="/notes/:id/:slug" element={<LibraryPage />} />
             <Route path="/upload" element={<UploadPage />} />

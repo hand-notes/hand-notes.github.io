@@ -1,8 +1,12 @@
-import { bcsRoadmap, countSubtopics } from '@/lib/bcs'
+import { bcsRoadmaps } from '@/lib/bcs'
 import { formatDateTime } from '@/lib/format'
 import type { AdminBcsStats } from '@/lib/types'
 
-const totalTopics = countSubtopics()
+const subjectNames = new Map(
+  bcsRoadmaps.flatMap((roadmap) =>
+    roadmap.subjects.map((subject) => [subject.id, `${roadmap.examName} · ${subject.nameEn}`] as const),
+  ),
+)
 
 function Stat({ label, value, hint }: { label: string; value: number; hint?: string }) {
   return (
@@ -12,11 +16,6 @@ function Stat({ label, value, hint }: { label: string; value: number; hint?: str
       {hint ? <p className="mt-1 text-xs text-muted-foreground">{hint}</p> : null}
     </div>
   )
-}
-
-function percentDone(done: number) {
-  const percent = (done / totalTopics) * 100
-  return percent > 0 && percent < 1 ? '<1%' : `${Math.round(percent)}%`
 }
 
 export function BcsUsage({ stats }: { stats: AdminBcsStats | null }) {
@@ -64,10 +63,9 @@ export function BcsUsage({ stats }: { stats: AdminBcsStats | null }) {
               ) : (
                 <ul className="mt-3 space-y-2 text-sm">
                   {stats.subjects.map((row) => {
-                    const subject = bcsRoadmap.subjects.find((item) => item.id === row.id)
                     return (
                       <li key={row.id} className="flex items-center justify-between gap-3">
-                        <span className="truncate text-muted-foreground">{subject?.nameEn ?? row.id}</span>
+                        <span className="truncate text-muted-foreground">{subjectNames.get(row.id) ?? row.id}</span>
                         <span className="shrink-0 font-medium">
                           {row.users} {row.users === 1 ? 'person' : 'people'} · {row.done} done
                         </span>
@@ -98,7 +96,7 @@ export function BcsUsage({ stats }: { stats: AdminBcsStats | null }) {
                         <tr key={`${row.first_seen_at}-${index}`} className="border-t">
                           <td className="py-2 pr-3 whitespace-nowrap">{formatDateTime(row.last_seen_at)}</td>
                           <td className="py-2 pr-3 whitespace-nowrap">
-                            {row.done} ({percentDone(row.done)})
+                            {row.done}
                           </td>
                           <td className="py-2 pr-3">{row.learn}</td>
                           <td className="py-2 pr-3">{row.skip}</td>

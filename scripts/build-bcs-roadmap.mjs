@@ -713,6 +713,8 @@ const subjects = subjectMeta.map((meta, subjectIndex) => {
 
 const roadmap = {
   id: 'bcs-preliminary',
+  basePath: '/bcs',
+  examName: 'BCS Preliminary',
   titleBn: 'বিসিএস প্রিলিমিনারি রোডম্যাপ',
   titleEn: 'BCS Preliminary Roadmap',
   summaryBn:
@@ -737,6 +739,7 @@ const roadmap = {
     },
     {
       id: 'facebook-analysis',
+      label: 'Topic analysis source:',
       title: facebook.source.title,
       group: facebook.source.group,
       author: facebook.source.author,

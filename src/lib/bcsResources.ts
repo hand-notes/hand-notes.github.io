@@ -1,4 +1,4 @@
-import { bcsRoadmap, type BcsResource } from '@/lib/bcs'
+import { bcsRoadmaps, type BcsResource } from '@/lib/bcs'
 import { SITE_URL } from '@/lib/constants'
 import { requireSupabase } from '@/lib/supabase'
 
@@ -66,10 +66,12 @@ export async function reviewBcsResource(id: string, approve: boolean) {
 }
 
 export function findBcsSubtopicById(id: string) {
-  for (const subject of bcsRoadmap.subjects) {
-    for (const topic of subject.topics) {
-      const subtopic = topic.subtopics.find((item) => item.id === id)
-      if (subtopic) return { subject, topic, subtopic }
+  for (const roadmap of bcsRoadmaps) {
+    for (const subject of roadmap.subjects) {
+      for (const topic of subject.topics) {
+        const subtopic = topic.subtopics.find((item) => item.id === id)
+        if (subtopic) return { roadmap, subject, topic, subtopic }
+      }
     }
   }
   return null

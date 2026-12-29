@@ -1,0 +1,2496 @@
+{
+  "id": "bcs-52-special",
+  "basePath": "/bcs/52",
+  "examName": "52nd BCS Special",
+  "titleBn": "৫২তম বিশেষ বিসিএস রোডম্যাপ",
+  "titleEn": "52nd BCS (Special) Roadmap: Administration and Police",
+  "summaryBn": "প্রশাসন ও পুলিশ ক্যাডারের জন্য ১৫০ নম্বরের MCQ পরীক্ষা: পাঁচ বিষয়ে ৩০ করে নম্বর। এরপর আলাদা বুদ্ধিমত্তা পরীক্ষা ৫০ ও মৌখিক পরীক্ষা ১০০ নম্বর।",
+  "summaryEn": "A 150-mark MCQ for the administration and police cadres, 30 marks in each of five subjects, followed by a separate 50-mark intelligence test and a 100-mark viva.",
+  "exam": {
+    "nameBn": "৫২তম বিসিএস (বিশেষ)",
+    "nameEn": "52nd BCS (Special)",
+    "marks": 150,
+    "durationMinutes": 90,
+    "negativeMark": 0.5,
+    "questionType": "MCQ",
+    "syllabusFrom": "52nd BCS (Special)",
+    "authority": "Bangladesh Public Service Commission"
+  },
+  "sources": [
+    {
+      "id": "routine",
+      "title": "60-day study routine for the 52nd BCS (Special)",
+      "url": ""
+    },
+    {
+      "id": "bpsc-circular",
+      "label": "Subjects and marks source:",
+      "title": "BPSC circular, 52nd BCS (Special) Examination 2026",
+      "url": "https://bpsc.gov.bd/pages/psc-exams/"
+    }
+  ],
+  "subjects": [
+    {
+      "id": "s52-bangla",
+      "slug": "bangla",
+      "order": 1,
+      "nameBn": "বাংলা",
+      "nameEn": "Bangla",
+      "marks": 30,
+      "language": "bn",
+      "topics": [
+        {
+          "id": "s52-bangla-grammar",
+          "slug": "grammar",
+          "nameBn": "বাংলা ব্যাকরণ",
+          "nameEn": "Bangla grammar",
+          "subtopics": [
+            {
+              "id": "s52-bangla-scope-of-bangla-grammar",
+              "slug": "scope-of-bangla-grammar",
+              "nameBn": "বাংলা ব্যাকরণের আলোচ্য বিষয়",
+              "nameEn": "Scope of Bangla grammar",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangla-sounds-and-letters",
+              "slug": "sounds-and-letters",
+              "nameBn": "ধ্বনি ও বর্ণ",
+              "nameEn": "Sounds and letters",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bangla-language-syl-2"
+            },
+            {
+              "id": "s52-bangla-sound-change",
+              "slug": "sound-change",
+              "nameBn": "ধ্বনি পরিবর্তন",
+              "nameEn": "Sound change",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bangla-language-other-5"
+            },
+            {
+              "id": "s52-bangla-na-twa-and-sha-twa-rules",
+              "slug": "na-twa-and-sha-twa-rules",
+              "nameBn": "ণত্ব ও ষত্ব বিধান",
+              "nameEn": "Na-twa and Sha-twa rules",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bangla-language-other-9"
+            },
+            {
+              "id": "s52-bangla-spelling-correction",
+              "slug": "spelling-correction",
+              "nameBn": "বানান শুদ্ধিকরণ",
+              "nameEn": "Spelling correction",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bangla-language-fb-9"
+            },
+            {
+              "id": "s52-bangla-sandhi",
+              "slug": "sandhi",
+              "nameBn": "সন্ধি",
+              "nameEn": "Sandhi",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bangla-language-fb-4"
+            },
+            {
+              "id": "s52-bangla-gender",
+              "slug": "gender",
+              "nameBn": "লিঙ্গ",
+              "nameEn": "Gender",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bangla-language-syl-4"
+            },
+            {
+              "id": "s52-bangla-reduplicated-words",
+              "slug": "reduplicated-words",
+              "nameBn": "দ্বিরুক্ত শব্দ",
+              "nameEn": "Reduplicated words",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bangla-language-other-6"
+            },
+            {
+              "id": "s52-bangla-number",
+              "slug": "number",
+              "nameBn": "বচন",
+              "nameEn": "Number",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bangla-language-other-8"
+            },
+            {
+              "id": "s52-bangla-numerals",
+              "slug": "numerals",
+              "nameBn": "সংখ্যাবাচক শব্দ",
+              "nameEn": "Numerals",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bangla-language-syl-5"
+            },
+            {
+              "id": "s52-bangla-compound-words",
+              "slug": "compound-words",
+              "nameBn": "সমাস",
+              "nameEn": "Compound words",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bangla-language-fb-7"
+            },
+            {
+              "id": "s52-bangla-prefix",
+              "slug": "prefix",
+              "nameBn": "উপসর্গ",
+              "nameEn": "Prefix",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bangla-language-fb-17"
+            },
+            {
+              "id": "s52-bangla-verb-roots",
+              "slug": "verb-roots",
+              "nameBn": "ধাতু",
+              "nameEn": "Verb roots",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangla-root-and-suffix",
+              "slug": "root-and-suffix",
+              "nameBn": "প্রকৃতি ও প্রত্যয়",
+              "nameEn": "Root and suffix",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bangla-language-fb-5"
+            },
+            {
+              "id": "s52-bangla-taddhita-suffix",
+              "slug": "taddhita-suffix",
+              "nameBn": "তদ্ধিত প্রত্যয়",
+              "nameEn": "Taddhita suffix",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangla-words",
+              "slug": "words",
+              "nameBn": "শব্দ",
+              "nameEn": "Words",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bangla-language-fb-3"
+            },
+            {
+              "id": "s52-bangla-parts-of-speech",
+              "slug": "parts-of-speech",
+              "nameBn": "পদ প্রকরণ",
+              "nameEn": "Parts of speech",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bangla-language-fb-6"
+            },
+            {
+              "id": "s52-bangla-indeclinables-and-verbs",
+              "slug": "indeclinables-and-verbs",
+              "nameBn": "অব্যয় ও ক্রিয়াপদ",
+              "nameEn": "Indeclinables and verbs",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangla-case-and-inflection",
+              "slug": "case-and-inflection",
+              "nameBn": "কারক ও বিভক্তি",
+              "nameEn": "Case and inflection",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bangla-language-fb-14"
+            }
+          ]
+        },
+        {
+          "id": "s52-bangla-vocabulary",
+          "slug": "vocabulary",
+          "nameBn": "শব্দভান্ডার",
+          "nameEn": "Bangla vocabulary",
+          "subtopics": [
+            {
+              "id": "s52-bangla-synonyms",
+              "slug": "synonyms",
+              "nameBn": "সমার্থক শব্দ",
+              "nameEn": "Synonyms",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bangla-language-fb-12"
+            },
+            {
+              "id": "s52-bangla-idioms",
+              "slug": "idioms",
+              "nameBn": "বাগধারা",
+              "nameEn": "Idioms",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bangla-language-fb-15"
+            },
+            {
+              "id": "s52-bangla-terminology",
+              "slug": "terminology",
+              "nameBn": "পারিভাষিক শব্দ",
+              "nameEn": "Terminology",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bangla-language-fb-11"
+            },
+            {
+              "id": "s52-bangla-one-word-substitution",
+              "slug": "one-word-substitution",
+              "nameBn": "এক কথায় প্রকাশ",
+              "nameEn": "One-word substitution",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bangla-language-fb-16"
+            }
+          ]
+        },
+        {
+          "id": "s52-bangla-ancient-and-medieval-literature",
+          "slug": "ancient-and-medieval-literature",
+          "nameBn": "প্রাচীন ও মধ্যযুগের সাহিত্য",
+          "nameEn": "Ancient and medieval literature",
+          "subtopics": [
+            {
+              "id": "s52-bangla-ancient-period-charyapada",
+              "slug": "ancient-period-charyapada",
+              "nameBn": "প্রাচীন যুগ (চর্যাপদ)",
+              "nameEn": "Ancient period (Charyapada)",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bangla-literature-fb-1"
+            },
+            {
+              "id": "s52-bangla-dark-age",
+              "slug": "dark-age",
+              "nameBn": "অন্ধকার যুগ",
+              "nameEn": "Dark age",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangla-srikrishna-kirtan",
+              "slug": "srikrishna-kirtan",
+              "nameBn": "শ্রীকৃষ্ণকীর্তন",
+              "nameEn": "Srikrishna Kirtan",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bangla-literature-fb-3"
+            },
+            {
+              "id": "s52-bangla-vaishnava-padavali",
+              "slug": "vaishnava-padavali",
+              "nameBn": "বৈষ্ণব পদাবলি",
+              "nameEn": "Vaishnava padavali",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bangla-literature-syl-2"
+            },
+            {
+              "id": "s52-bangla-mangal-kavya",
+              "slug": "mangal-kavya",
+              "nameBn": "মঙ্গলকাব্য",
+              "nameEn": "Mangal Kavya",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bangla-literature-fb-6"
+            },
+            {
+              "id": "s52-bangla-biographical-literature",
+              "slug": "biographical-literature",
+              "nameBn": "জীবনী সাহিত্য",
+              "nameEn": "Biographical literature",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bangla-literature-fb-5"
+            },
+            {
+              "id": "s52-bangla-nath-literature",
+              "slug": "nath-literature",
+              "nameBn": "নাথ সাহিত্য",
+              "nameEn": "Nath literature",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangla-marsiya-literature",
+              "slug": "marsiya-literature",
+              "nameBn": "মর্সিয়া সাহিত্য",
+              "nameEn": "Marsiya literature",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangla-folk-literature",
+              "slug": "folk-literature",
+              "nameBn": "লোকসাহিত্য",
+              "nameEn": "Folk literature",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bangla-literature-fb-10"
+            },
+            {
+              "id": "s52-bangla-translated-literature",
+              "slug": "translated-literature",
+              "nameBn": "অনুবাদ সাহিত্য",
+              "nameEn": "Translated literature",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bangla-literature-other-1"
+            },
+            {
+              "id": "s52-bangla-romantic-narrative-poems",
+              "slug": "romantic-narrative-poems",
+              "nameBn": "রোমান্টিক প্রণয়োপাখ্যান",
+              "nameEn": "Romantic narrative poems",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bangla-literature-fb-7"
+            },
+            {
+              "id": "s52-bangla-arakan-royal-court",
+              "slug": "arakan-royal-court",
+              "nameBn": "আরাকান রাজসভা",
+              "nameEn": "Arakan royal court",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bangla-literature-fb-8"
+            },
+            {
+              "id": "s52-bangla-patrons-of-bangla-literature",
+              "slug": "patrons-of-bangla-literature",
+              "nameBn": "বাংলা সাহিত্যের পৃষ্ঠপোষক",
+              "nameEn": "Patrons of Bangla literature",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangla-transitional-period",
+              "slug": "transitional-period",
+              "nameBn": "যুগসন্ধিক্ষণ",
+              "nameEn": "Transitional period",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "adhunik-jug-other-1"
+            }
+          ]
+        },
+        {
+          "id": "s52-bangla-modern-literature",
+          "slug": "modern-literature",
+          "nameBn": "আধুনিক যুগের সাহিত্য",
+          "nameEn": "Modern literature",
+          "subtopics": [
+            {
+              "id": "s52-bangla-bangla-prose-literature",
+              "slug": "bangla-prose-literature",
+              "nameBn": "বাংলা গদ্যসাহিত্য",
+              "nameEn": "Bangla prose literature",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangla-fort-william-college",
+              "slug": "fort-william-college",
+              "nameBn": "ফোর্ট উইলিয়াম কলেজ",
+              "nameEn": "Fort William College",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "adhunik-jug-fb-1"
+            },
+            {
+              "id": "s52-bangla-dhaka-muslim-sahitya-samaj",
+              "slug": "dhaka-muslim-sahitya-samaj",
+              "nameBn": "ঢাকা মুসলিম সাহিত্য সমাজ",
+              "nameEn": "Dhaka Muslim Sahitya Samaj",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "adhunik-jug-fb-3"
+            },
+            {
+              "id": "s52-bangla-novels",
+              "slug": "novels",
+              "nameBn": "উপন্যাস",
+              "nameEn": "Novels",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangla-plays",
+              "slug": "plays",
+              "nameBn": "নাটক",
+              "nameEn": "Plays",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangla-journals-magazines-and-editors",
+              "slug": "journals-magazines-and-editors",
+              "nameBn": "পত্রিকা, সাময়িকী ও সম্পাদক",
+              "nameEn": "Journals, magazines and editors",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "adhunik-jug-fb-38"
+            },
+            {
+              "id": "s52-bangla-titles-and-pen-names-of-writers",
+              "slug": "titles-and-pen-names-of-writers",
+              "nameBn": "সাহিত্যিকদের উপাধি ও ছদ্মনাম",
+              "nameEn": "Titles and pen names of writers",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "adhunik-jug-fb-43"
+            },
+            {
+              "id": "s52-bangla-first-published-novels-plays-stories-and-poems",
+              "slug": "first-published-novels-plays-stories-and-poems",
+              "nameBn": "প্রথম প্রকাশিত উপন্যাস, নাটক, গল্প ও কাব্য",
+              "nameEn": "First published novels, plays, stories and poems",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangla-poets-and-writers-of-the-modern-period",
+              "slug": "poets-and-writers-of-the-modern-period",
+              "nameBn": "আধুনিক যুগের কবি ও সাহিত্যিক",
+              "nameEn": "Poets and writers of the modern period",
+              "resources": [],
+              "source": "60-day routine"
+            }
+          ]
+        },
+        {
+          "id": "s52-bangla-major-writers",
+          "slug": "major-writers",
+          "nameBn": "প্রধান কবি ও লেখক",
+          "nameEn": "Major poets and writers",
+          "subtopics": [
+            {
+              "id": "s52-bangla-ishwar-chandra-vidyasagar",
+              "slug": "ishwar-chandra-vidyasagar",
+              "nameBn": "ঈশ্বরচন্দ্র বিদ্যাসাগর",
+              "nameEn": "Ishwar Chandra Vidyasagar",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "adhunik-jug-fb-6"
+            },
+            {
+              "id": "s52-bangla-michael-madhusudan-dutt",
+              "slug": "michael-madhusudan-dutt",
+              "nameBn": "মাইকেল মধুসূদন দত্ত",
+              "nameEn": "Michael Madhusudan Dutt",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "adhunik-jug-fb-7"
+            },
+            {
+              "id": "s52-bangla-bankim-chandra-chattopadhyay",
+              "slug": "bankim-chandra-chattopadhyay",
+              "nameBn": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়",
+              "nameEn": "Bankim Chandra Chattopadhyay",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "adhunik-jug-fb-8"
+            },
+            {
+              "id": "s52-bangla-dinabandhu-mitra",
+              "slug": "dinabandhu-mitra",
+              "nameBn": "দীনবন্ধু মিত্র",
+              "nameEn": "Dinabandhu Mitra",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "adhunik-jug-fb-9"
+            },
+            {
+              "id": "s52-bangla-mir-mosharraf-hossain",
+              "slug": "mir-mosharraf-hossain",
+              "nameBn": "মীর মশাররফ হোসেন",
+              "nameEn": "Mir Mosharraf Hossain",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "adhunik-jug-fb-19"
+            },
+            {
+              "id": "s52-bangla-rabindranath-tagore",
+              "slug": "rabindranath-tagore",
+              "nameBn": "রবীন্দ্রনাথ ঠাকুর",
+              "nameEn": "Rabindranath Tagore",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "adhunik-jug-fb-4"
+            },
+            {
+              "id": "s52-bangla-kazi-nazrul-islam",
+              "slug": "kazi-nazrul-islam",
+              "nameBn": "কাজী নজরুল ইসলাম",
+              "nameEn": "Kazi Nazrul Islam",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "adhunik-jug-fb-13"
+            },
+            {
+              "id": "s52-bangla-sarat-chandra-chattopadhyay",
+              "slug": "sarat-chandra-chattopadhyay",
+              "nameBn": "শরৎচন্দ্র চট্টোপাধ্যায়",
+              "nameEn": "Sarat Chandra Chattopadhyay",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "adhunik-jug-syl-3"
+            },
+            {
+              "id": "s52-bangla-roquia-sakhawat-hossain",
+              "slug": "roquia-sakhawat-hossain",
+              "nameBn": "রোকেয়া সাখাওয়াত হোসেন",
+              "nameEn": "Roquia Sakhawat Hossain",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "adhunik-jug-fb-21"
+            },
+            {
+              "id": "s52-bangla-jibanananda-das",
+              "slug": "jibanananda-das",
+              "nameBn": "জীবনানন্দ দাশ",
+              "nameEn": "Jibanananda Das",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "adhunik-jug-fb-27"
+            },
+            {
+              "id": "s52-bangla-jasimuddin",
+              "slug": "jasimuddin",
+              "nameBn": "জসীমউদ্দীন",
+              "nameEn": "Jasimuddin",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "adhunik-jug-fb-28"
+            },
+            {
+              "id": "s52-bangla-farrukh-ahmad",
+              "slug": "farrukh-ahmad",
+              "nameBn": "ফররুখ আহমদ",
+              "nameEn": "Farrukh Ahmad",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "adhunik-jug-fb-14"
+            },
+            {
+              "id": "s52-bangla-syed-waliullah",
+              "slug": "syed-waliullah",
+              "nameBn": "সৈয়দ ওয়ালীউল্লাহ",
+              "nameEn": "Syed Waliullah",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "adhunik-jug-fb-16"
+            },
+            {
+              "id": "s52-bangla-munier-chowdhury",
+              "slug": "munier-chowdhury",
+              "nameBn": "মুনীর চৌধুরী",
+              "nameEn": "Munier Chowdhury",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "adhunik-jug-fb-17"
+            },
+            {
+              "id": "s52-bangla-shamsur-rahman",
+              "slug": "shamsur-rahman",
+              "nameBn": "শামসুর রাহমান",
+              "nameEn": "Shamsur Rahman",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "adhunik-jug-fb-18"
+            },
+            {
+              "id": "s52-bangla-language-movement-and-liberation-war-literature",
+              "slug": "language-movement-and-liberation-war-literature",
+              "nameBn": "ভাষা আন্দোলন, মুক্তিযুদ্ধ বিষয়ক সাহিত্য",
+              "nameEn": "Language Movement and Liberation War literature",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "adhunik-jug-fb-41"
+            }
+          ]
+        },
+        {
+          "id": "s52-bangla-more-grammar",
+          "slug": "more-grammar",
+          "nameBn": "ব্যাকরণের আরও টপিক",
+          "nameEn": "More grammar topics",
+          "subtopics": [
+            {
+              "id": "s52-bangla-antonyms",
+              "slug": "antonyms",
+              "nameBn": "বিপরীতার্থক শব্দ",
+              "nameEn": "Antonyms",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "bangla-language-fb-13"
+            },
+            {
+              "id": "s52-bangla-usage-and-misuse",
+              "slug": "usage-and-misuse",
+              "nameBn": "প্রয়োগ-অপপ্রয়োগ",
+              "nameEn": "Usage and misuse",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "bangla-language-fb-10"
+            },
+            {
+              "id": "s52-bangla-types-of-sentences",
+              "slug": "types-of-sentences",
+              "nameBn": "বাক্যের প্রকারভেদ",
+              "nameEn": "Types of sentences",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "bangla-language-syl-9"
+            },
+            {
+              "id": "s52-bangla-voice-change",
+              "slug": "voice-change",
+              "nameBn": "বাচ্য ও বাচ্য পরিবর্তন",
+              "nameEn": "Voice change",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "bangla-language-syl-11"
+            },
+            {
+              "id": "s52-bangla-narration-change",
+              "slug": "narration-change",
+              "nameBn": "বাক্য ও উক্তির পরিবর্তন",
+              "nameEn": "Narration change",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "bangla-language-syl-10"
+            },
+            {
+              "id": "s52-bangla-verb-tense",
+              "slug": "verb-tense",
+              "nameBn": "ক্রিয়ার কাল",
+              "nameEn": "Verb tense",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "bangla-language-other-10"
+            },
+            {
+              "id": "s52-bangla-punctuation",
+              "slug": "punctuation",
+              "nameBn": "যতিচিহ্ন",
+              "nameEn": "Punctuation",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "bangla-language-syl-12"
+            },
+            {
+              "id": "s52-bangla-proverbs",
+              "slug": "proverbs",
+              "nameBn": "প্রবাদ-প্রবচন",
+              "nameEn": "Proverbs",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "bangla-language-syl-14"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s52-english",
+      "slug": "english",
+      "order": 2,
+      "nameBn": "ইংরেজি",
+      "nameEn": "English",
+      "marks": 30,
+      "language": "en",
+      "topics": [
+        {
+          "id": "s52-english-grammar",
+          "slug": "grammar",
+          "nameBn": "English Grammar",
+          "nameEn": "English Grammar",
+          "subtopics": [
+            {
+              "id": "s52-english-right-form-of-verb",
+              "slug": "right-form-of-verb",
+              "nameBn": "Right Form of Verb",
+              "nameEn": "Right Form of Verb",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-english-article",
+              "slug": "article",
+              "nameBn": "Article",
+              "nameEn": "Article",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-english-preposition",
+              "slug": "preposition",
+              "nameBn": "Preposition",
+              "nameEn": "Preposition",
+              "resources": [
+                {
+                  "title": "English grammar hand note: Preposition",
+                  "url": "/notes/english-tense-preposition-0b0c5774"
+                }
+              ],
+              "source": "60-day routine",
+              "sharedId": "english-language-fb-6"
+            },
+            {
+              "id": "s52-english-subject-verb-agreement",
+              "slug": "subject-verb-agreement",
+              "nameBn": "Subject-Verb Agreement",
+              "nameEn": "Subject-Verb Agreement",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "english-language-syl-10"
+            },
+            {
+              "id": "s52-english-conditionals",
+              "slug": "conditionals",
+              "nameBn": "Conditionals",
+              "nameEn": "Conditionals",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-english-tense",
+              "slug": "tense",
+              "nameBn": "Tense",
+              "nameEn": "Tense",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "english-language-fb-18"
+            },
+            {
+              "id": "s52-english-voice",
+              "slug": "voice",
+              "nameBn": "Voice",
+              "nameEn": "Voice",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "english-language-fb-20"
+            },
+            {
+              "id": "s52-english-noun",
+              "slug": "noun",
+              "nameBn": "Noun",
+              "nameEn": "Noun",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "english-language-fb-1"
+            },
+            {
+              "id": "s52-english-pronoun",
+              "slug": "pronoun",
+              "nameBn": "Pronoun",
+              "nameEn": "Pronoun",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "english-language-fb-2"
+            },
+            {
+              "id": "s52-english-other-parts-of-speech",
+              "slug": "other-parts-of-speech",
+              "nameBn": "Other Parts of Speech",
+              "nameEn": "Other Parts of Speech",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-english-transformation-of-sentences",
+              "slug": "transformation-of-sentences",
+              "nameBn": "Transformation of Sentences",
+              "nameEn": "Transformation of Sentences",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "english-language-fb-19"
+            }
+          ]
+        },
+        {
+          "id": "s52-english-vocabulary",
+          "slug": "vocabulary",
+          "nameBn": "Vocabulary",
+          "nameEn": "Vocabulary",
+          "subtopics": [
+            {
+              "id": "s52-english-synonym-and-antonym",
+              "slug": "synonym-and-antonym",
+              "nameBn": "Synonym and Antonym",
+              "nameEn": "Synonym and Antonym",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "english-language-syl-5"
+            },
+            {
+              "id": "s52-english-idioms-and-phrases",
+              "slug": "idioms-and-phrases",
+              "nameBn": "Idioms and Phrases",
+              "nameEn": "Idioms and Phrases",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "english-language-fb-12"
+            },
+            {
+              "id": "s52-english-correct-spelling",
+              "slug": "correct-spelling",
+              "nameBn": "Correct Spelling",
+              "nameEn": "Correct Spelling",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "english-language-fb-11"
+            }
+          ]
+        },
+        {
+          "id": "s52-english-literature",
+          "slug": "literature",
+          "nameBn": "English Literature",
+          "nameEn": "English Literature",
+          "subtopics": [
+            {
+              "id": "s52-english-the-elizabethan-period",
+              "slug": "the-elizabethan-period",
+              "nameBn": "The Elizabethan Period",
+              "nameEn": "The Elizabethan Period",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-english-the-jacobean-and-caroline-period",
+              "slug": "the-jacobean-and-caroline-period",
+              "nameBn": "The Jacobean and Caroline Period",
+              "nameEn": "The Jacobean and Caroline Period",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-english-the-commonwealth-period",
+              "slug": "the-commonwealth-period",
+              "nameBn": "The Commonwealth Period",
+              "nameEn": "The Commonwealth Period",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-english-the-restoration-period",
+              "slug": "the-restoration-period",
+              "nameBn": "The Restoration Period",
+              "nameEn": "The Restoration Period",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-english-the-augustan-period",
+              "slug": "the-augustan-period",
+              "nameBn": "The Augustan Period",
+              "nameEn": "The Augustan Period",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-english-the-age-of-sensibility",
+              "slug": "the-age-of-sensibility",
+              "nameBn": "The Age of Sensibility",
+              "nameEn": "The Age of Sensibility",
+              "resources": [],
+              "source": "60-day routine"
+            }
+          ]
+        },
+        {
+          "id": "s52-english-more-grammar",
+          "slug": "more-grammar",
+          "nameBn": "More Grammar Topics",
+          "nameEn": "More Grammar Topics",
+          "subtopics": [
+            {
+              "id": "s52-english-the-adjective",
+              "slug": "the-adjective",
+              "nameBn": "The Adjective",
+              "nameEn": "The Adjective",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "english-language-fb-3"
+            },
+            {
+              "id": "s52-english-the-verb",
+              "slug": "the-verb",
+              "nameBn": "The Verb",
+              "nameEn": "The Verb",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "english-language-fb-4"
+            },
+            {
+              "id": "s52-english-the-adverb",
+              "slug": "the-adverb",
+              "nameBn": "The Adverb",
+              "nameEn": "The Adverb",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "english-language-fb-5"
+            },
+            {
+              "id": "s52-english-conjunction",
+              "slug": "conjunction",
+              "nameBn": "Conjunction",
+              "nameEn": "Conjunction",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "english-language-fb-15"
+            },
+            {
+              "id": "s52-english-gerund",
+              "slug": "gerund",
+              "nameBn": "Gerund",
+              "nameEn": "Gerund",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "english-language-fb-7"
+            },
+            {
+              "id": "s52-english-participle",
+              "slug": "participle",
+              "nameBn": "Participle",
+              "nameEn": "Participle",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "english-language-fb-8"
+            },
+            {
+              "id": "s52-english-the-determiner",
+              "slug": "the-determiner",
+              "nameBn": "The Determiner",
+              "nameEn": "The Determiner",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "english-language-fb-9"
+            },
+            {
+              "id": "s52-english-clause",
+              "slug": "clause",
+              "nameBn": "Clause",
+              "nameEn": "Clause",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "english-language-fb-16"
+            },
+            {
+              "id": "s52-english-narration",
+              "slug": "narration",
+              "nameBn": "Narration",
+              "nameEn": "Narration",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "english-language-syl-8"
+            },
+            {
+              "id": "s52-english-degree",
+              "slug": "degree",
+              "nameBn": "Degree",
+              "nameEn": "Degree",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "english-language-syl-9"
+            },
+            {
+              "id": "s52-english-correction",
+              "slug": "correction",
+              "nameBn": "Correction",
+              "nameEn": "Correction",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "english-language-fb-13"
+            },
+            {
+              "id": "s52-english-one-word-substitution",
+              "slug": "one-word-substitution",
+              "nameBn": "One Word Substitution",
+              "nameEn": "One Word Substitution",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "english-language-syl-7"
+            },
+            {
+              "id": "s52-english-prefix-and-suffix",
+              "slug": "prefix-and-suffix",
+              "nameBn": "Prefix and Suffix",
+              "nameEn": "Prefix and Suffix",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "english-language-syl-6"
+            },
+            {
+              "id": "s52-english-tag-questions",
+              "slug": "tag-questions",
+              "nameBn": "Tag Questions",
+              "nameEn": "Tag Questions",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "english-language-syl-15"
+            }
+          ]
+        },
+        {
+          "id": "s52-english-more-literature",
+          "slug": "more-literature",
+          "nameBn": "More Literature Topics",
+          "nameEn": "More Literature Topics",
+          "subtopics": [
+            {
+              "id": "s52-english-periods-of-english-literature",
+              "slug": "periods-of-english-literature",
+              "nameBn": "Periods of English Literature",
+              "nameEn": "Periods of English Literature",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "english-literature-fb-48"
+            },
+            {
+              "id": "s52-english-william-shakespeare",
+              "slug": "william-shakespeare",
+              "nameBn": "William Shakespeare",
+              "nameEn": "William Shakespeare",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "english-literature-fb-1"
+            },
+            {
+              "id": "s52-english-john-milton",
+              "slug": "john-milton",
+              "nameBn": "John Milton",
+              "nameEn": "John Milton",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "english-literature-fb-26"
+            },
+            {
+              "id": "s52-english-william-wordsworth",
+              "slug": "william-wordsworth",
+              "nameBn": "William Wordsworth",
+              "nameEn": "William Wordsworth",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "english-literature-fb-5"
+            },
+            {
+              "id": "s52-english-st-coleridge",
+              "slug": "st-coleridge",
+              "nameBn": "S.T Coleridge",
+              "nameEn": "S.T Coleridge",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "english-literature-fb-7"
+            },
+            {
+              "id": "s52-english-pb-shelley",
+              "slug": "pb-shelley",
+              "nameBn": "P.B Shelley",
+              "nameEn": "P.B Shelley",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "english-literature-fb-13"
+            },
+            {
+              "id": "s52-english-john-keats",
+              "slug": "john-keats",
+              "nameBn": "John Keats",
+              "nameEn": "John Keats",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "english-literature-fb-20"
+            },
+            {
+              "id": "s52-english-charles-dickens",
+              "slug": "charles-dickens",
+              "nameBn": "Charles Dickens",
+              "nameEn": "Charles Dickens",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "english-literature-fb-9"
+            },
+            {
+              "id": "s52-english-wb-yeats",
+              "slug": "wb-yeats",
+              "nameBn": "W.B Yeats",
+              "nameEn": "W.B Yeats",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "english-literature-fb-6"
+            },
+            {
+              "id": "s52-english-ts-eliot",
+              "slug": "ts-eliot",
+              "nameBn": "T.S Eliot",
+              "nameEn": "T.S Eliot",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "english-literature-fb-3"
+            },
+            {
+              "id": "s52-english-george-bernard-shaw",
+              "slug": "george-bernard-shaw",
+              "nameBn": "George Bernard Shaw",
+              "nameEn": "George Bernard Shaw",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "english-literature-fb-2"
+            },
+            {
+              "id": "s52-english-george-orwell",
+              "slug": "george-orwell",
+              "nameBn": "George Orwell",
+              "nameEn": "George Orwell",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "english-literature-fb-24"
+            },
+            {
+              "id": "s52-english-literary-terms",
+              "slug": "literary-terms",
+              "nameBn": "Literary Terms",
+              "nameEn": "Literary Terms",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "english-literature-fb-46"
+            },
+            {
+              "id": "s52-english-quotation",
+              "slug": "quotation",
+              "nameBn": "Quotation",
+              "nameEn": "Quotation",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "english-literature-fb-47"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s52-bangladesh-affairs",
+      "slug": "bangladesh-affairs",
+      "order": 3,
+      "nameBn": "বাংলাদেশ বিষয়াবলি",
+      "nameEn": "Bangladesh Affairs",
+      "marks": 30,
+      "language": "bn",
+      "topics": [
+        {
+          "id": "s52-bangladesh-affairs-history",
+          "slug": "history",
+          "nameBn": "ইতিহাস ও মুক্তিযুদ্ধ",
+          "nameEn": "History and Liberation War",
+          "subtopics": [
+            {
+              "id": "s52-bangladesh-affairs-introduction-to-bangladesh",
+              "slug": "introduction-to-bangladesh",
+              "nameBn": "বাংলাদেশ পরিচিতি",
+              "nameEn": "Introduction to Bangladesh",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangladesh-affairs-origin-of-the-bengali-people",
+              "slug": "origin-of-the-bengali-people",
+              "nameBn": "বাঙালি জাতির উৎপত্তি",
+              "nameEn": "Origin of the Bengali people",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangladesh-affairs-ancient-settlements-of-bengal",
+              "slug": "ancient-settlements-of-bengal",
+              "nameBn": "বাংলার প্রাচীন জনপদ",
+              "nameEn": "Ancient settlements of Bengal",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangladesh-affairs-bengal-in-ancient-times",
+              "slug": "bengal-in-ancient-times",
+              "nameBn": "প্রাচীন যুগে বাংলা",
+              "nameEn": "Bengal in ancient times",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangladesh-affairs-muslim-rule-in-the-subcontinent",
+              "slug": "muslim-rule-in-the-subcontinent",
+              "nameBn": "উপমহাদেশে মুসলিম শাসন",
+              "nameEn": "Muslim rule in the subcontinent",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangladesh-affairs-subadar-rule",
+              "slug": "subadar-rule",
+              "nameBn": "সুবাদারি শাসন",
+              "nameEn": "Subadar rule",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangladesh-affairs-bengal-under-british-rule",
+              "slug": "bengal-under-british-rule",
+              "nameBn": "ব্রিটিশ শাসনামলে বাংলা",
+              "nameEn": "Bengal under British rule",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangladesh-affairs-rule-of-the-governors-general-of-india",
+              "slug": "rule-of-the-governors-general-of-india",
+              "nameBn": "ভারতের গভর্নর জেনারেলদের শাসন",
+              "nameEn": "Rule of the Governors-General of India",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangladesh-affairs-pakistan-period",
+              "slug": "pakistan-period",
+              "nameBn": "পাকিস্তান আমল",
+              "nameEn": "Pakistan period",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangladesh-affairs-liberation-war-and-the-birth-of-bangladesh",
+              "slug": "liberation-war-and-the-birth-of-bangladesh",
+              "nameBn": "মুক্তিযুদ্ধ ও বাংলাদেশের অভ্যুদয়",
+              "nameEn": "Liberation War and the birth of Bangladesh",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bd-history-fb-8"
+            },
+            {
+              "id": "s52-bangladesh-affairs-liberation-war-sculptures",
+              "slug": "liberation-war-sculptures",
+              "nameBn": "মুক্তিযুদ্ধভিত্তিক ভাস্কর্য",
+              "nameEn": "Liberation War sculptures",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangladesh-affairs-political-timeline-of-bangladesh",
+              "slug": "political-timeline-of-bangladesh",
+              "nameBn": "বাংলাদেশের রাজনৈতিক পরিক্রমা",
+              "nameEn": "Political timeline of Bangladesh",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangladesh-affairs-important-national-days",
+              "slug": "important-national-days",
+              "nameBn": "গুরুত্বপূর্ণ জাতীয় দিবস",
+              "nameEn": "Important national days",
+              "resources": [],
+              "source": "60-day routine"
+            }
+          ]
+        },
+        {
+          "id": "s52-bangladesh-affairs-constitution-and-government",
+          "slug": "constitution-and-government",
+          "nameBn": "সংবিধান ও সরকার",
+          "nameEn": "Constitution and government",
+          "subtopics": [
+            {
+              "id": "s52-bangladesh-affairs-constitution-of-bangladesh",
+              "slug": "constitution-of-bangladesh",
+              "nameBn": "বাংলাদেশের সংবিধান",
+              "nameEn": "Constitution of Bangladesh",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bd-constitution-fb-21"
+            },
+            {
+              "id": "s52-bangladesh-affairs-articles-of-the-constitution",
+              "slug": "articles-of-the-constitution",
+              "nameBn": "সংবিধানের অনুচ্ছেদ",
+              "nameEn": "Articles of the Constitution",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangladesh-affairs-amendments-to-the-constitution",
+              "slug": "amendments-to-the-constitution",
+              "nameBn": "সংবিধানের সংশোধনী",
+              "nameEn": "Amendments to the Constitution",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangladesh-affairs-legislature-executive-and-judiciary",
+              "slug": "legislature-executive-and-judiciary",
+              "nameBn": "আইন, শাসন ও বিচার বিভাগ",
+              "nameEn": "Legislature, executive and judiciary",
+              "resources": [],
+              "source": "60-day routine"
+            }
+          ]
+        },
+        {
+          "id": "s52-bangladesh-affairs-geography",
+          "slug": "geography",
+          "nameBn": "বাংলাদেশের ভূগোল",
+          "nameEn": "Geography of Bangladesh",
+          "subtopics": [
+            {
+              "id": "s52-bangladesh-affairs-location-and-borders",
+              "slug": "location-and-borders",
+              "nameBn": "ভৌগোলিক অবস্থান ও সীমানা",
+              "nameEn": "Location and borders",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangladesh-affairs-border-forces",
+              "slug": "border-forces",
+              "nameBn": "সীমান্তরক্ষা বাহিনী",
+              "nameEn": "Border forces",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangladesh-affairs-landforms",
+              "slug": "landforms",
+              "nameBn": "ভূপ্রকৃতি",
+              "nameEn": "Landforms",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangladesh-affairs-rivers",
+              "slug": "rivers",
+              "nameBn": "নদ-নদী",
+              "nameEn": "Rivers",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangladesh-affairs-islands",
+              "slug": "islands",
+              "nameBn": "দ্বীপসমূহ",
+              "nameEn": "Islands",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangladesh-affairs-lakes-valleys-and-waterfalls",
+              "slug": "lakes-valleys-and-waterfalls",
+              "nameBn": "হ্রদ, ভ্যালি ও জলপ্রপাত",
+              "nameEn": "Lakes, valleys and waterfalls",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangladesh-affairs-hills-and-mountains",
+              "slug": "hills-and-mountains",
+              "nameBn": "পাহাড়-পর্বত",
+              "nameEn": "Hills and mountains",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangladesh-affairs-beels-and-haors",
+              "slug": "beels-and-haors",
+              "nameBn": "বিল ও হাওর",
+              "nameEn": "Beels and haors",
+              "resources": [],
+              "source": "60-day routine"
+            }
+          ]
+        },
+        {
+          "id": "s52-bangladesh-affairs-resources-and-agriculture",
+          "slug": "resources-and-agriculture",
+          "nameBn": "সম্পদ ও কৃষি",
+          "nameEn": "Resources and agriculture",
+          "subtopics": [
+            {
+              "id": "s52-bangladesh-affairs-mineral-resources",
+              "slug": "mineral-resources",
+              "nameBn": "খনিজ সম্পদ",
+              "nameEn": "Mineral resources",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangladesh-affairs-forest-resources",
+              "slug": "forest-resources",
+              "nameBn": "বনজ সম্পদ",
+              "nameEn": "Forest resources",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangladesh-affairs-rice-wheat-and-cash-crops",
+              "slug": "rice-wheat-and-cash-crops",
+              "nameBn": "ধান, গম ও অর্থকরী ফসল",
+              "nameEn": "Rice, wheat and cash crops",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangladesh-affairs-agricultural-crops",
+              "slug": "agricultural-crops",
+              "nameBn": "কৃষিজ ফসল",
+              "nameEn": "Agricultural crops",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bd-agri-fb-9"
+            },
+            {
+              "id": "s52-bangladesh-affairs-agricultural-institutions",
+              "slug": "agricultural-institutions",
+              "nameBn": "কৃষিভিত্তিক প্রতিষ্ঠান",
+              "nameEn": "Agricultural institutions",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangladesh-affairs-improved-crop-varieties",
+              "slug": "improved-crop-varieties",
+              "nameBn": "উন্নত মানের ফসলের জাত",
+              "nameEn": "Improved crop varieties",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangladesh-affairs-offices-of-the-ministry-of-agriculture",
+              "slug": "offices-of-the-ministry-of-agriculture",
+              "nameBn": "কৃষি মন্ত্রণালয়ের দপ্তর",
+              "nameEn": "Offices of the Ministry of Agriculture",
+              "resources": [],
+              "source": "60-day routine"
+            }
+          ]
+        },
+        {
+          "id": "s52-bangladesh-affairs-society-and-culture",
+          "slug": "society-and-culture",
+          "nameBn": "সমাজ ও সংস্কৃতি",
+          "nameEn": "Society and culture",
+          "subtopics": [
+            {
+              "id": "s52-bangladesh-affairs-ethnic-groups",
+              "slug": "ethnic-groups",
+              "nameBn": "ক্ষুদ্র নৃ-গোষ্ঠী",
+              "nameEn": "Ethnic groups",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "bd-demo-fb-11"
+            },
+            {
+              "id": "s52-bangladesh-affairs-archaeological-sites",
+              "slug": "archaeological-sites",
+              "nameBn": "প্রত্নস্থল",
+              "nameEn": "Archaeological sites",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangladesh-affairs-mass-media",
+              "slug": "mass-media",
+              "nameBn": "গণমাধ্যম",
+              "nameEn": "Mass media",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangladesh-affairs-sports",
+              "slug": "sports",
+              "nameBn": "খেলাধুলা",
+              "nameEn": "Sports",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-bangladesh-affairs-bishwo-shahitto-kendro",
+              "slug": "bishwo-shahitto-kendro",
+              "nameBn": "বিশ্বসাহিত্য কেন্দ্র",
+              "nameEn": "Bishwo Shahitto Kendro",
+              "resources": [],
+              "source": "60-day routine"
+            }
+          ]
+        },
+        {
+          "id": "s52-bangladesh-affairs-more-topics",
+          "slug": "more-topics",
+          "nameBn": "আরও গুরুত্বপূর্ণ টপিক",
+          "nameEn": "More important topics",
+          "subtopics": [
+            {
+              "id": "s52-bangladesh-affairs-language-movement",
+              "slug": "language-movement",
+              "nameBn": "ভাষা আন্দোলন",
+              "nameEn": "Language Movement",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "bd-history-fb-2"
+            },
+            {
+              "id": "s52-bangladesh-affairs-1954-election",
+              "slug": "1954-election",
+              "nameBn": "১৯৫৪ সালের নির্বাচন",
+              "nameEn": "1954 election",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "bd-history-fb-3"
+            },
+            {
+              "id": "s52-bangladesh-affairs-six-point-movement-1966",
+              "slug": "six-point-movement-1966",
+              "nameBn": "ছয়-দফা আন্দোলন ১৯৬৬",
+              "nameEn": "Six-Point Movement 1966",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "bd-history-fb-4"
+            },
+            {
+              "id": "s52-bangladesh-affairs-mass-uprising-1968-69",
+              "slug": "mass-uprising-1968-69",
+              "nameBn": "গণঅভ্যুত্থান ১৯৬৮-৬৯",
+              "nameEn": "Mass uprising 1968-69",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "bd-history-fb-5"
+            },
+            {
+              "id": "s52-bangladesh-affairs-1970-election",
+              "slug": "1970-election",
+              "nameBn": "১৯৭০ সালের নির্বাচন",
+              "nameEn": "1970 election",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "bd-history-fb-6"
+            },
+            {
+              "id": "s52-bangladesh-affairs-non-cooperation-movement-1971",
+              "slug": "non-cooperation-movement-1971",
+              "nameBn": "অসহযোগ আন্দোলন ১৯৭১",
+              "nameEn": "Non-cooperation movement 1971",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "bd-history-fb-7"
+            },
+            {
+              "id": "s52-bangladesh-affairs-population-and-census",
+              "slug": "population-and-census",
+              "nameBn": "বাংলাদেশের জনসংখ্যা, আদমশুমারি",
+              "nameEn": "Population and census",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "bd-demo-fb-10"
+            },
+            {
+              "id": "s52-bangladesh-affairs-development-planning-and-five-year-plans",
+              "slug": "development-planning-and-five-year-plans",
+              "nameBn": "উন্নয়ন পরিকল্পনা, প্রেক্ষিত ও পঞ্চবার্ষিকী",
+              "nameEn": "Development planning and five-year plans",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "bd-economy-fb-12"
+            },
+            {
+              "id": "s52-bangladesh-affairs-economic-survey",
+              "slug": "economic-survey",
+              "nameBn": "অর্থনৈতিক সমীক্ষা",
+              "nameEn": "Economic survey",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "bangladesh-affairs-extra-3"
+            },
+            {
+              "id": "s52-bangladesh-affairs-budget",
+              "slug": "budget",
+              "nameBn": "বাজেট",
+              "nameEn": "Budget",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "bangladesh-affairs-extra-4"
+            },
+            {
+              "id": "s52-bangladesh-affairs-industry-and-trade-of-bangladesh",
+              "slug": "industry-and-trade-of-bangladesh",
+              "nameBn": "বাংলাদেশের শিল্প ও বাণিজ্য",
+              "nameEn": "Industry and trade of Bangladesh",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "bd-industry-fb-16"
+            },
+            {
+              "id": "s52-bangladesh-affairs-garments-industry-and-management",
+              "slug": "garments-industry-and-management",
+              "nameBn": "গার্মেন্টস শিল্প ও এর সার্বিক ব্যবস্থাপনা",
+              "nameEn": "Garments industry and management",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "bd-industry-fb-19"
+            },
+            {
+              "id": "s52-bangladesh-affairs-banking-and-insurance",
+              "slug": "banking-and-insurance",
+              "nameBn": "ব্যাংক-বীমা ব্যবস্থাপনা",
+              "nameEn": "Banking and insurance",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "bd-industry-fb-20"
+            },
+            {
+              "id": "s52-bangladesh-affairs-political-parties",
+              "slug": "political-parties",
+              "nameBn": "রাজনৈতিক দলসমূহ",
+              "nameEn": "Political parties",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "bd-politics-fb-22"
+            },
+            {
+              "id": "s52-bangladesh-affairs-law-and-order-and-the-judiciary",
+              "slug": "law-and-order-and-the-judiciary",
+              "nameBn": "আইন-শৃঙ্খলা ও বিচার বিভাগসমূহ",
+              "nameEn": "Law and order and the judiciary",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "bd-government-fb-26"
+            },
+            {
+              "id": "s52-bangladesh-affairs-national-and-local-administration",
+              "slug": "national-and-local-administration",
+              "nameBn": "জাতীয় ও স্থানীয় প্রশাসনিক ব্যবস্থাপনা",
+              "nameEn": "National and local administration",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "bd-government-fb-28"
+            },
+            {
+              "id": "s52-bangladesh-affairs-national-achievements-and-symbols",
+              "slug": "national-achievements-and-symbols",
+              "nameBn": "বাংলাদেশের জাতীয় অর্জন ও নিদর্শন",
+              "nameEn": "National achievements and symbols",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "bd-achievements-fb-29"
+            },
+            {
+              "id": "s52-bangladesh-affairs-national-awards-medals-and-sports",
+              "slug": "national-awards-medals-and-sports",
+              "nameBn": "জাতীয় পুরস্কার, পদক ও খেলাধুলা",
+              "nameEn": "National awards, medals and sports",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "bangladesh-affairs-extra-5"
+            },
+            {
+              "id": "s52-bangladesh-affairs-current-affairs-of-bangladesh",
+              "slug": "current-affairs-of-bangladesh",
+              "nameBn": "বাংলাদেশের সাম্প্রতিক বিষয়াবলি",
+              "nameEn": "Current affairs of Bangladesh",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "bangladesh-affairs-extra-6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s52-international-affairs",
+      "slug": "international-affairs",
+      "order": 4,
+      "nameBn": "আন্তর্জাতিক বিষয়াবলি",
+      "nameEn": "International Affairs",
+      "marks": 30,
+      "language": "bn",
+      "topics": [
+        {
+          "id": "s52-international-affairs-continents",
+          "slug": "continents",
+          "nameBn": "মহাদেশ পরিচিতি",
+          "nameEn": "Continents",
+          "subtopics": [
+            {
+              "id": "s52-international-affairs-asia",
+              "slug": "asia",
+              "nameBn": "এশিয়া মহাদেশ",
+              "nameEn": "Asia",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-international-affairs-europe",
+              "slug": "europe",
+              "nameBn": "ইউরোপ মহাদেশ",
+              "nameEn": "Europe",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-international-affairs-africa",
+              "slug": "africa",
+              "nameBn": "আফ্রিকা মহাদেশ",
+              "nameEn": "Africa",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-international-affairs-the-americas",
+              "slug": "the-americas",
+              "nameBn": "আমেরিকা মহাদেশ",
+              "nameEn": "The Americas",
+              "resources": [],
+              "source": "60-day routine"
+            }
+          ]
+        },
+        {
+          "id": "s52-international-affairs-world-geography",
+          "slug": "world-geography",
+          "nameBn": "বিশ্ব ভূগোল",
+          "nameEn": "World geography",
+          "subtopics": [
+            {
+              "id": "s52-international-affairs-geographical-nicknames",
+              "slug": "geographical-nicknames",
+              "nameBn": "ভৌগোলিক উপনাম",
+              "nameEn": "Geographical nicknames",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-international-affairs-geographical-diversity",
+              "slug": "geographical-diversity",
+              "nameBn": "ভৌগোলিক বৈচিত্র্য",
+              "nameEn": "Geographical diversity",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-international-affairs-famous-lakes",
+              "slug": "famous-lakes",
+              "nameBn": "বিখ্যাত হ্রদ",
+              "nameEn": "Famous lakes",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-international-affairs-volcanoes",
+              "slug": "volcanoes",
+              "nameBn": "আগ্নেয়গিরি",
+              "nameEn": "Volcanoes",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-international-affairs-waterfalls",
+              "slug": "waterfalls",
+              "nameBn": "জলপ্রপাত",
+              "nameEn": "Waterfalls",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-international-affairs-rivers-of-the-world",
+              "slug": "rivers-of-the-world",
+              "nameBn": "বিশ্বের নদ-নদী",
+              "nameEn": "Rivers of the world",
+              "resources": [],
+              "source": "60-day routine"
+            }
+          ]
+        },
+        {
+          "id": "s52-international-affairs-organizations-and-treaties",
+          "slug": "organizations-and-treaties",
+          "nameBn": "সংস্থা, চুক্তি ও দেশ",
+          "nameEn": "Organizations, treaties and countries",
+          "subtopics": [
+            {
+              "id": "s52-international-affairs-united-nations",
+              "slug": "united-nations",
+              "nameBn": "জাতিসংঘ",
+              "nameEn": "United Nations",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "intl-orgs-fb-5"
+            },
+            {
+              "id": "s52-international-affairs-important-treaties",
+              "slug": "important-treaties",
+              "nameBn": "গুরুত্বপূর্ণ চুক্তি",
+              "nameEn": "Important treaties",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "intl-current-fb-8"
+            },
+            {
+              "id": "s52-international-affairs-currencies",
+              "slug": "currencies",
+              "nameBn": "বিভিন্ন দেশের মুদ্রা",
+              "nameEn": "Currencies",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-international-affairs-capitals",
+              "slug": "capitals",
+              "nameBn": "বিভিন্ন দেশের রাজধানী",
+              "nameEn": "Capitals",
+              "resources": [],
+              "source": "60-day routine"
+            }
+          ]
+        },
+        {
+          "id": "s52-international-affairs-more-topics",
+          "slug": "more-topics",
+          "nameBn": "আরও গুরুত্বপূর্ণ টপিক",
+          "nameEn": "More important topics",
+          "subtopics": [
+            {
+              "id": "s52-international-affairs-world-history",
+              "slug": "world-history",
+              "nameBn": "বৈশ্বিক ইতিহাস",
+              "nameEn": "World history",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "intl-history-fb-1"
+            },
+            {
+              "id": "s52-international-affairs-wars-and-revolutions",
+              "slug": "wars-and-revolutions",
+              "nameBn": "যুদ্ধ ও বিপ্লব",
+              "nameEn": "Wars and revolutions",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "international-affairs-extra-2"
+            },
+            {
+              "id": "s52-international-affairs-regional-and-international-systems",
+              "slug": "regional-and-international-systems",
+              "nameBn": "আঞ্চলিক ও আন্তর্জাতিক ব্যবস্থা",
+              "nameEn": "Regional and international systems",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "intl-history-fb-2"
+            },
+            {
+              "id": "s52-international-affairs-international-security-and-interstate-power",
+              "slug": "international-security-and-interstate-power",
+              "nameBn": "আন্তর্জাতিক নিরাপত্তা ও আন্তঃরাষ্ট্রীয় ক্ষমতা",
+              "nameEn": "International security and interstate power",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "intl-security-fb-3"
+            },
+            {
+              "id": "s52-international-affairs-international-environmental-issues-and-diplomacy",
+              "slug": "international-environmental-issues-and-diplomacy",
+              "nameBn": "আন্তর্জাতিক পরিবেশগত ইস্যু ও কূটনীতি",
+              "nameEn": "International environmental issues and diplomacy",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "intl-environment-fb-4"
+            },
+            {
+              "id": "s52-international-affairs-international-organizations",
+              "slug": "international-organizations",
+              "nameBn": "আন্তর্জাতিক সংগঠনসমূহ",
+              "nameEn": "International organizations",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "intl-orgs-fb-6"
+            },
+            {
+              "id": "s52-international-affairs-global-economic-institutions",
+              "slug": "global-economic-institutions",
+              "nameBn": "বৈশ্বিক অর্থনৈতিক প্রতিষ্ঠানাদি",
+              "nameEn": "Global economic institutions",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "intl-orgs-fb-7"
+            },
+            {
+              "id": "s52-international-affairs-historical-figures-and-history-of-religion",
+              "slug": "historical-figures-and-history-of-religion",
+              "nameBn": "ঐতিহাসিক ব্যক্তিত্ব ও ধর্মের ইতিহাস",
+              "nameEn": "Historical figures and history of religion",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "international-affairs-extra-3"
+            },
+            {
+              "id": "s52-international-affairs-international-awards-and-sports",
+              "slug": "international-awards-and-sports",
+              "nameBn": "আন্তর্জাতিক পুরস্কার ও খেলাধুলা",
+              "nameEn": "International awards and sports",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "international-affairs-extra-4"
+            },
+            {
+              "id": "s52-international-affairs-abbreviations-and-full-forms",
+              "slug": "abbreviations-and-full-forms",
+              "nameBn": "সংক্ষিপ্ত রূপ ও পূর্ণরূপ",
+              "nameEn": "Abbreviations and full forms",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "international-affairs-extra-5"
+            },
+            {
+              "id": "s52-international-affairs-world-heritage",
+              "slug": "world-heritage",
+              "nameBn": "বিশ্ব ঐতিহ্য",
+              "nameEn": "World heritage",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "international-affairs-extra-6"
+            },
+            {
+              "id": "s52-international-affairs-current-and-miscellaneous",
+              "slug": "current-and-miscellaneous",
+              "nameBn": "সাম্প্রতিক ও অন্যান্য",
+              "nameEn": "Current and miscellaneous",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "intl-current-fb-9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s52-math",
+      "slug": "mathematical-reasoning",
+      "order": 5,
+      "nameBn": "গাণিতিক যুক্তি",
+      "nameEn": "Mathematical Reasoning",
+      "marks": 30,
+      "language": "bn",
+      "topics": [
+        {
+          "id": "s52-math-arithmetic",
+          "slug": "arithmetic",
+          "nameBn": "পাটিগণিত",
+          "nameEn": "Arithmetic",
+          "subtopics": [
+            {
+              "id": "s52-math-real-numbers",
+              "slug": "real-numbers",
+              "nameBn": "বাস্তব সংখ্যা",
+              "nameEn": "Real numbers",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "arithmetic-fb-1"
+            },
+            {
+              "id": "s52-math-lcm-and-gcd",
+              "slug": "lcm-and-gcd",
+              "nameBn": "লসাগু ও গসাগু",
+              "nameEn": "LCM and GCD",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "arithmetic-fb-2"
+            },
+            {
+              "id": "s52-math-fractions",
+              "slug": "fractions",
+              "nameBn": "ভগ্নাংশ",
+              "nameEn": "Fractions",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-math-decimal-numbers-and-fractions",
+              "slug": "decimal-numbers-and-fractions",
+              "nameBn": "দশমিক সংখ্যা ও ভগ্নাংশ",
+              "nameEn": "Decimal numbers and fractions",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-math-profit-and-loss",
+              "slug": "profit-and-loss",
+              "nameBn": "লাভ-ক্ষতি",
+              "nameEn": "Profit and loss",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "arithmetic-fb-5"
+            }
+          ]
+        },
+        {
+          "id": "s52-math-unitary-method",
+          "slug": "unitary-method",
+          "nameBn": "ঐকিক নিয়ম",
+          "nameEn": "Unitary method",
+          "subtopics": [
+            {
+              "id": "s52-math-basics-of-the-unitary-method",
+              "slug": "basics-of-the-unitary-method",
+              "nameBn": "ঐকিক নিয়মের মূল ধারণা",
+              "nameEn": "Basics of the unitary method",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "math-extra-2"
+            },
+            {
+              "id": "s52-math-time-and-work",
+              "slug": "time-and-work",
+              "nameBn": "সময় ও কাজ",
+              "nameEn": "Time and work",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-math-additional-workers",
+              "slug": "additional-workers",
+              "nameBn": "অতিরিক্ত শ্রমিক",
+              "nameEn": "Additional workers",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-math-going-and-returning",
+              "slug": "going-and-returning",
+              "nameBn": "যাওয়া-আসা",
+              "nameEn": "Going and returning",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-math-mdh-formula",
+              "slug": "mdh-formula",
+              "nameBn": "MDH সূত্র",
+              "nameEn": "MDH formula",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-math-four-step-unitary-problems",
+              "slug": "four-step-unitary-problems",
+              "nameBn": "চার ধাপের ঐকিক",
+              "nameEn": "Four-step unitary problems",
+              "resources": [],
+              "source": "60-day routine"
+            },
+            {
+              "id": "s52-math-men-women-and-boys-problems",
+              "slug": "men-women-and-boys-problems",
+              "nameBn": "পুরুষ-মহিলা-বালক",
+              "nameEn": "Men, women and boys problems",
+              "resources": [],
+              "source": "60-day routine"
+            }
+          ]
+        },
+        {
+          "id": "s52-math-algebra-and-geometry",
+          "slug": "algebra-and-geometry",
+          "nameBn": "বীজগণিত ও জ্যামিতি",
+          "nameEn": "Algebra and geometry",
+          "subtopics": [
+            {
+              "id": "s52-math-finding-values-and-using-formulae",
+              "slug": "finding-values-and-using-formulae",
+              "nameBn": "মান নির্ণয় ও সূত্র প্রয়োগ",
+              "nameEn": "Finding values and using formulae",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "algebra-fb-7"
+            },
+            {
+              "id": "s52-math-area-and-measurement",
+              "slug": "area-and-measurement",
+              "nameBn": "ক্ষেত্রফল ও পরিমাপ",
+              "nameEn": "Area and measurement",
+              "resources": [],
+              "source": "60-day routine",
+              "sharedId": "geometry-fb-16"
+            }
+          ]
+        },
+        {
+          "id": "s52-math-more-topics",
+          "slug": "more-topics",
+          "nameBn": "আরও গুরুত্বপূর্ণ টপিক",
+          "nameEn": "More important topics",
+          "subtopics": [
+            {
+              "id": "s52-math-percentage",
+              "slug": "percentage",
+              "nameBn": "শতকরা",
+              "nameEn": "Percentage",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "arithmetic-fb-3"
+            },
+            {
+              "id": "s52-math-simple-and-compound-interest",
+              "slug": "simple-and-compound-interest",
+              "nameBn": "সরল ও যৌগিক মুনাফা",
+              "nameEn": "Simple and compound interest",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "arithmetic-fb-4"
+            },
+            {
+              "id": "s52-math-ratio",
+              "slug": "ratio",
+              "nameBn": "অনুপাত",
+              "nameEn": "Ratio",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "arithmetic-fb-6"
+            },
+            {
+              "id": "s52-math-proportion-and-partnership",
+              "slug": "proportion-and-partnership",
+              "nameBn": "সমানুপাত ও অংশীদারি",
+              "nameEn": "Proportion and partnership",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "math-extra-6"
+            },
+            {
+              "id": "s52-math-age-and-measurement-problems",
+              "slug": "age-and-measurement-problems",
+              "nameBn": "বয়স ও পরিমাপের সমস্যা",
+              "nameEn": "Age and measurement problems",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "math-extra-3"
+            },
+            {
+              "id": "s52-math-time-distance-and-speed",
+              "slug": "time-distance-and-speed",
+              "nameBn": "সময়, দূরত্ব ও গতিবেগ",
+              "nameEn": "Time, distance and speed",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "math-extra-4"
+            },
+            {
+              "id": "s52-math-work-pipes-and-cisterns",
+              "slug": "work-pipes-and-cisterns",
+              "nameBn": "কাজ, নল ও চৌবাচ্চা",
+              "nameEn": "Work, pipes and cisterns",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "math-extra-5"
+            },
+            {
+              "id": "s52-math-polynomial-factorization",
+              "slug": "polynomial-factorization",
+              "nameBn": "বহুপদী উৎপাদক",
+              "nameEn": "Polynomial factorization",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "algebra-fb-8"
+            },
+            {
+              "id": "s52-math-linear-and-quadratic-equations",
+              "slug": "linear-and-quadratic-equations",
+              "nameBn": "সরল ও দ্বিঘাত সমীকরণ",
+              "nameEn": "Linear and quadratic equations",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "algebra-fb-9"
+            },
+            {
+              "id": "s52-math-linear-and-quadratic-inequalities",
+              "slug": "linear-and-quadratic-inequalities",
+              "nameBn": "সরল ও দ্বিঘাত অসমতা",
+              "nameEn": "Linear and quadratic inequalities",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "algebra-fb-10"
+            },
+            {
+              "id": "s52-math-indices-and-logarithms",
+              "slug": "indices-and-logarithms",
+              "nameBn": "সূচক ও লগারিদম",
+              "nameEn": "Indices and logarithms",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "algebra-fb-11"
+            },
+            {
+              "id": "s52-math-arithmetic-and-geometric-sequences",
+              "slug": "arithmetic-and-geometric-sequences",
+              "nameBn": "সমান্তর ও গুণোত্তর অনুক্রম",
+              "nameEn": "Arithmetic and geometric sequences",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "algebra-fb-12"
+            },
+            {
+              "id": "s52-math-set",
+              "slug": "set",
+              "nameBn": "সেট",
+              "nameEn": "Set",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "algebra-fb-17"
+            },
+            {
+              "id": "s52-math-permutation",
+              "slug": "permutation",
+              "nameBn": "বিন্যাস",
+              "nameEn": "Permutation",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "algebra-fb-18"
+            },
+            {
+              "id": "s52-math-combination",
+              "slug": "combination",
+              "nameBn": "সমাবেশ",
+              "nameEn": "Combination",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "algebra-fb-19"
+            },
+            {
+              "id": "s52-math-statistics",
+              "slug": "statistics",
+              "nameBn": "পরিসংখ্যান",
+              "nameEn": "Statistics",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "algebra-fb-20"
+            },
+            {
+              "id": "s52-math-probability",
+              "slug": "probability",
+              "nameBn": "সম্ভাবনা",
+              "nameEn": "Probability",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "algebra-fb-21"
+            },
+            {
+              "id": "s52-math-lines-angles-and-triangles",
+              "slug": "lines-angles-and-triangles",
+              "nameBn": "রেখা, কোণ ও ত্রিভুজ",
+              "nameEn": "Lines, angles and triangles",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "geometry-fb-13"
+            },
+            {
+              "id": "s52-math-quadrilaterals",
+              "slug": "quadrilaterals",
+              "nameBn": "চতুর্ভুজ",
+              "nameEn": "Quadrilaterals",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "geometry-fb-14"
+            },
+            {
+              "id": "s52-math-circle",
+              "slug": "circle",
+              "nameBn": "বৃত্ত",
+              "nameEn": "Circle",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "geometry-fb-15"
+            },
+            {
+              "id": "s52-math-trigonometry",
+              "slug": "trigonometry",
+              "nameBn": "ত্রিকোণমিতি",
+              "nameEn": "Trigonometry",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "geometry-fb-24"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s52-intelligence",
+      "slug": "intelligence-test",
+      "order": 6,
+      "nameBn": "বুদ্ধিমত্তা পরীক্ষা",
+      "nameEn": "Intelligence Test",
+      "marks": 50,
+      "language": "bn",
+      "sourceNote": "MCQ-এর ১৫০ নম্বরের বাইরে আলাদা পরীক্ষা, পাস নম্বর ২৫। টপিকগুলো ৫১ বিসিএসের মানসিক দক্ষতা থেকে নেওয়া।",
+      "topics": [
+        {
+          "id": "s52-intelligence-verbal-reasoning",
+          "slug": "verbal-reasoning",
+          "nameBn": "ভাষাগত যৌক্তিক বিচার",
+          "nameEn": "Verbal reasoning",
+          "subtopics": [
+            {
+              "id": "s52-intelligence-verbal-reasoning",
+              "slug": "verbal-reasoning",
+              "nameBn": "ভাষাগত যৌক্তিক বিচার",
+              "nameEn": "Verbal reasoning",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "verbal-fb-1"
+            },
+            {
+              "id": "s52-intelligence-coding-decoding",
+              "slug": "coding-decoding",
+              "nameBn": "কোডিং ডিকোডিং",
+              "nameEn": "Coding decoding",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "verbal-fb-2"
+            },
+            {
+              "id": "s52-intelligence-small-and-large-determination",
+              "slug": "small-and-large-determination",
+              "nameBn": "ছোট বড় নির্ধারণ",
+              "nameEn": "Small and large determination",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "verbal-fb-3"
+            },
+            {
+              "id": "s52-intelligence-blood-relation",
+              "slug": "blood-relation",
+              "nameBn": "রক্তের সম্পর্ক নির্ধারণ",
+              "nameEn": "Blood relation",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "verbal-fb-4"
+            },
+            {
+              "id": "s52-intelligence-analogy",
+              "slug": "analogy",
+              "nameBn": "সাদৃশ্য (Analogy)",
+              "nameEn": "Analogy",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "verbal-fb-5"
+            },
+            {
+              "id": "s52-intelligence-fill-in-the-blank",
+              "slug": "fill-in-the-blank",
+              "nameBn": "শূন্যস্থান পূরণ করা",
+              "nameEn": "Fill in the blank",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "verbal-fb-6"
+            },
+            {
+              "id": "s52-intelligence-odd-one-out",
+              "slug": "odd-one-out",
+              "nameBn": "অসঙ্গতি বা ভিন্নতা বিচার",
+              "nameEn": "Odd one out",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "verbal-fb-7"
+            },
+            {
+              "id": "s52-intelligence-alphabetical-order",
+              "slug": "alphabetical-order",
+              "nameBn": "বর্ণক্রম",
+              "nameEn": "Alphabetical order",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "verbal-fb-9"
+            },
+            {
+              "id": "s52-intelligence-spelling-and-language",
+              "slug": "spelling-and-language",
+              "nameBn": "বানান ও ভাষা (Spelling and Language)",
+              "nameEn": "Spelling and Language",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "mental-ability-extra-2"
+            }
+          ]
+        },
+        {
+          "id": "s52-intelligence-reasoning-and-problem-solving",
+          "slug": "reasoning-and-problem-solving",
+          "nameBn": "যুক্তি ও সমস্যা সমাধান",
+          "nameEn": "Reasoning and problem solving",
+          "subtopics": [
+            {
+              "id": "s52-intelligence-decision-making",
+              "slug": "decision-making",
+              "nameBn": "সিদ্ধান্ত গ্রহণ সামর্থ্য",
+              "nameEn": "Decision making",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "decision-fb-8"
+            },
+            {
+              "id": "s52-intelligence-problem-solving",
+              "slug": "problem-solving",
+              "nameBn": "সমস্যা সমাধান (Problem Solving)",
+              "nameEn": "Problem Solving",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "mental-ability-extra-1"
+            },
+            {
+              "id": "s52-intelligence-mechanical-reasoning",
+              "slug": "mechanical-reasoning",
+              "nameBn": "যান্ত্রিক দক্ষতা (Mechanical Reasoning)",
+              "nameEn": "Mechanical Reasoning",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "mental-ability-extra-3"
+            },
+            {
+              "id": "s52-intelligence-space-relation",
+              "slug": "space-relation",
+              "nameBn": "স্থানিক সম্পর্ক (Space Relation)",
+              "nameEn": "Space Relation",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "mental-ability-extra-4"
+            },
+            {
+              "id": "s52-intelligence-numerical-ability",
+              "slug": "numerical-ability",
+              "nameBn": "সংখ্যাগত ক্ষমতা (Numerical Ability)",
+              "nameEn": "Numerical Ability",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "mental-ability-extra-5"
+            },
+            {
+              "id": "s52-intelligence-abstract-reasoning",
+              "slug": "abstract-reasoning",
+              "nameBn": "বিমূর্ত যুক্তি (Abstract Reasoning)",
+              "nameEn": "Abstract Reasoning",
+              "resources": [],
+              "source": "51 BCS topics",
+              "sharedId": "mental-ability-extra-6"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { useMemo, useState, type CSSProperties } from 'react'
+import { Link } from 'react-router-dom'
 import {
   BookOpen,
   Check,
@@ -6,7 +7,6 @@ import {
   ChevronsDownUp,
   ChevronsUpDown,
   ExternalLink,
-  Lock,
   Plus,
   RotateCcw,
   Search,
@@ -27,10 +27,12 @@ import { Input } from '@/components/ui/input'
 import { useBcsProgress } from '@/hooks/useBcsProgress'
 import { useBcsResources } from '@/hooks/useBcsResources'
 import {
+  bcs52Roadmap,
   bcsRoadmap,
   countSubtopics,
   matchesBcsQuery,
   type BcsProgress,
+  type BcsRoadmap,
   type BcsSubject,
   type BcsSubtopic,
   type BcsTopic,
@@ -104,7 +106,12 @@ function fillStyle(done: number, total: number): CSSProperties {
   }
 }
 
-export function BcsPage() {
+const TABS = [
+  { label: '51 BCS', roadmap: bcsRoadmap },
+  { label: '52 BCS', roadmap: bcs52Roadmap },
+]
+
+export function BcsPage({ roadmap }: { roadmap: BcsRoadmap }) {
   const [query, setQuery] = useState('')
   const [openSubjects, setOpenSubjects] = useState<Record<string, boolean>>({})
   const [openTopics, setOpenTopics] = useState<Record<string, boolean>>({})
@@ -114,12 +121,13 @@ export function BcsPage() {
   const [addTopic, setAddTopic] = useState<BcsSubtopic | null>(null)
   const { withResources, pendingFor, refresh } = useBcsResources()
 
-  usePageMeta(PAGE_META.bcs.title, PAGE_META.bcs.description, { path: '/bcs' })
+  const meta = roadmap === bcs52Roadmap ? PAGE_META.bcs52 : PAGE_META.bcs
+  usePageMeta(meta.title, meta.description, { path: roadmap.basePath })
 
   const searching = Boolean(query.trim())
 
   const filtered = useMemo(() => {
-    return bcsRoadmap.subjects
+    return roadmap.subjects
       .map((subject) => {
         const topics = subject.topics
           .map((topic) => {
@@ -142,16 +150,18 @@ export function BcsPage() {
         return { ...subject, topics }
       })
       .filter((subject) => subject.topics.length > 0)
-  }, [query, withResources])
+  }, [query, roadmap, withResources])
 
-  const doneCount = Object.values(progress).filter((value) => value === 'done').length
-  const skipCount = Object.values(progress).filter((value) => value === 'skip').length
-  const total = countSubtopics()
+  // Both exams are saved together, so count only the topics on this roadmap.
+  const ids = roadmap.subjects.flatMap(subjectIds)
+  const doneCount = countDone(ids, progress)
+  const skipCount = ids.filter((id) => progress[id] === 'skip').length
+  const total = ids.length
 
   function expandAll() {
     const subjects: Record<string, boolean> = {}
     const topics: Record<string, boolean> = {}
-    for (const subject of bcsRoadmap.subjects) {
+    for (const subject of roadmap.subjects) {
       subjects[subject.id] = true
       for (const topic of subject.topics) topics[topic.id] = true
     }
@@ -193,48 +203,45 @@ export function BcsPage() {
   return (
     <div className="space-y-6">
       <section className="mx-auto max-w-3xl space-y-5 text-center">
-        <div
+        <nav
           className="mx-auto inline-flex rounded-full border border-black/10 bg-white p-1 shadow-sm"
-          role="tablist"
-          aria-label="BCS year"
+          aria-label="BCS exam"
         >
-          <button
-            type="button"
-            role="tab"
-            aria-selected="true"
-            className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground"
-          >
-            51 BCS
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            aria-disabled="true"
-            disabled
-            title="Coming soon. The 52 BCS syllabus is changing for the new technical recruit."
-            className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-full px-5 py-2 text-sm font-semibold text-muted-foreground opacity-60"
-          >
-            <Lock className="size-3.5" />
-            52 BCS
-          </button>
-        </div>
+          {TABS.map((tab) => {
+            const current = tab.roadmap === roadmap
+            return (
+              <Link
+                key={tab.label}
+                to={tab.roadmap.basePath}
+                aria-current={current ? 'page' : undefined}
+                className={cn(
+                  'rounded-full px-5 py-2 text-sm font-semibold transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50',
+                  current
+                    ? 'bg-primary text-primary-foreground'
+                    : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+                )}
+              >
+                {tab.label}
+              </Link>
+            )
+          })}
+        </nav>
 
         <div className="space-y-2">
           <h1 className="text-3xl leading-tight font-bold tracking-tight text-balance sm:text-5xl sm:leading-tight">
-            {bcsRoadmap.titleBn}
+            {roadmap.titleBn}
           </h1>
-          <p className="text-base font-medium text-muted-foreground sm:text-lg">{bcsRoadmap.titleEn}</p>
+          <p className="text-base font-medium text-muted-foreground sm:text-lg">{roadmap.titleEn}</p>
           <p className="mx-auto max-w-2xl text-sm text-pretty text-muted-foreground sm:text-base">
-            {bcsRoadmap.summaryBn}
+            {roadmap.summaryBn}
           </p>
         </div>
 
         <div className="space-y-4 rounded-2xl border border-black/10 bg-white p-4 shadow-sm sm:p-5">
           <div className="flex flex-wrap justify-center gap-2">
-            <Badge variant="secondary">{bcsRoadmap.exam.marks} marks</Badge>
-            <Badge variant="secondary">{bcsRoadmap.exam.durationMinutes} minutes</Badge>
-            <Badge variant="secondary">-{bcsRoadmap.exam.negativeMark} negative</Badge>
+            <Badge variant="secondary">{roadmap.exam.marks} marks</Badge>
+            <Badge variant="secondary">{roadmap.exam.durationMinutes} minutes</Badge>
+            <Badge variant="secondary">-{roadmap.exam.negativeMark} negative</Badge>
             <Badge variant="outline">
               {doneCount}/{total} done
             </Badge>
@@ -294,8 +301,8 @@ export function BcsPage() {
         aria-label="Jump to subject"
         className="sticky top-[4.5rem] z-30 mx-auto flex w-full max-w-md items-center justify-between gap-1 rounded-full border border-black/10 bg-white/95 p-1.5 shadow-md backdrop-blur"
       >
-        {bcsRoadmap.subjects.map((subject) => {
-          const complete = countDone(subjectIds(subject), progress) === countSubtopics(subject)
+        {roadmap.subjects.map((subject) => {
+          const complete = countDone(subjectIds(subject), progress) === countSubtopics([subject])
           return (
             <button
               key={subject.id}
@@ -329,6 +336,7 @@ export function BcsPage() {
               <SubjectBranch
                 key={subject.id}
                 subject={subject}
+                fullSubject={roadmap.subjects.find((item) => item.id === subject.id) ?? subject}
                 nextColor={next ? subjectColor(next) : null}
                 open={subjectOpen}
                 openTopics={openTopics}
@@ -358,23 +366,23 @@ export function BcsPage() {
         )}
       </section>
 
-      <BcsSyllabusList withResources={withResources} />
+      <BcsSyllabusList roadmap={roadmap} withResources={withResources} />
 
       <p className="text-center text-sm text-muted-foreground">
-        Topic analysis source:{' '}
+        {roadmap.sources[1]?.label}{' '}
         <a
-          href={bcsRoadmap.sources[1]?.url}
+          href={roadmap.sources[1]?.url}
           className="underline underline-offset-4"
           target="_blank"
           rel="noreferrer"
         >
-          {bcsRoadmap.sources[1]?.title}
+          {roadmap.sources[1]?.title}
         </a>
       </p>
 
       <AddResourceDialog
         subtopic={addTopic}
-        pending={addTopic ? pendingFor(addTopic.id) : []}
+        pending={addTopic ? pendingFor(addTopic) : []}
         onClose={() => setAddTopic(null)}
         onAdded={() => void refresh()}
       />
@@ -414,6 +422,7 @@ function subjectIds(subject: BcsSubject) {
 
 function SubjectBranch({
   subject,
+  fullSubject,
   nextColor,
   open,
   openTopics,
@@ -428,6 +437,7 @@ function SubjectBranch({
   onAdd,
 }: {
   subject: BcsSubject
+  fullSubject: BcsSubject
   nextColor: string | null
   open: boolean
   openTopics: Record<string, boolean>
@@ -442,8 +452,7 @@ function SubjectBranch({
   onAdd: (subtopic: BcsSubtopic) => void
 }) {
   // Search narrows the visible topics, but progress always covers the whole subject.
-  const fullSubject = bcsRoadmap.subjects.find((item) => item.id === subject.id) ?? subject
-  const total = countSubtopics(fullSubject)
+  const total = countSubtopics([fullSubject])
   const done = countDone(subjectIds(fullSubject), progress)
 
   return (

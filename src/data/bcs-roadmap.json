@@ -1,5 +1,7 @@
 {
   "id": "bcs-preliminary",
+  "basePath": "/bcs",
+  "examName": "BCS Preliminary",
   "titleBn": "বিসিএস প্রিলিমিনারি রোডম্যাপ",
   "titleEn": "BCS Preliminary Roadmap",
   "summaryBn": "৫০তম বিসিএস থেকে কার্যকর ২০০ নম্বরের প্রিলিমিনারি সিলেবাস এবং ৩৫-৫০তম বিসিএস প্রিলির প্রশ্ন বিশ্লেষণ অনুসারে সাজানো ধাপে ধাপে পড়ার পথ।",
@@ -22,6 +24,7 @@
     },
     {
       "id": "facebook-analysis",
+      "label": "Topic analysis source:",
       "title": "৩৫-৫০ তম বিসিএস প্রিলির প্রশ্ন বিশ্লেষণ ৫২ তম বিসিএসের জন্য",
       "group": "BCS Preliminary Question Bank",
       "author": "Puspita Das",

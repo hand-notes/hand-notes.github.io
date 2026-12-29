@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useAuth } from '@/contexts/AuthProvider'
-import type { BcsSubtopic } from '@/lib/bcs'
+import { resourceTopicId, type BcsSubtopic } from '@/lib/bcs'
 import { fetchBcsResources, type BcsSharedResource } from '@/lib/bcsResources'
 
 export function useBcsResources() {
@@ -35,7 +35,7 @@ export function useBcsResources() {
   const withResources = useCallback(
     (subtopic: BcsSubtopic): BcsSubtopic => {
       const builtIn = new Set(subtopic.resources.map((resource) => resource.url))
-      const added = (bySubtopic.get(subtopic.id) ?? []).filter(
+      const added = (bySubtopic.get(resourceTopicId(subtopic)) ?? []).filter(
         (item) => item.status === 'approved' && !builtIn.has(item.url),
       )
       return added.length ? { ...subtopic, resources: [...subtopic.resources, ...added] } : subtopic
@@ -44,8 +44,8 @@ export function useBcsResources() {
   )
 
   const pendingFor = useCallback(
-    (subtopicId: string) =>
-      (bySubtopic.get(subtopicId) ?? []).filter((item) => item.status === 'pending'),
+    (subtopic: BcsSubtopic) =>
+      (bySubtopic.get(resourceTopicId(subtopic)) ?? []).filter((item) => item.status === 'pending'),
     [bySubtopic],
   )
 

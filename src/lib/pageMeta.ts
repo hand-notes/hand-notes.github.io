@@ -21,6 +21,11 @@ export const PAGE_META = {
     description:
       'BCS preliminary syllabus as a step-by-step roadmap: 10 subjects, 200 marks, every topic and subtopic in Bangla and English, with free progress tracking.',
   },
+  bcs52: {
+    title: '52nd BCS Special Syllabus and Roadmap (৫২তম বিশেষ বিসিএস) · hand notes',
+    description:
+      '52nd BCS special roadmap for administration and police: 150-mark MCQ and intelligence test topics in Bangla and English, with free progress tracking.',
+  },
   terms: {
     title: 'Terms of Service · hand notes',
     description: 'Terms for sharing and using handwritten study notes on hand notes.',
@@ -57,12 +62,13 @@ export function bcsTopicMeta(input: {
   nameBn: string
   nameEn: string
   subjectEn: string
+  examName: string
 }): PageMeta {
   const name = input.nameBn === input.nameEn ? input.nameEn : `${input.nameBn} (${input.nameEn})`
   return {
-    title: `${name} · BCS Preliminary · ${SITE}`,
+    title: `${name} · ${input.examName} · ${SITE}`,
     description: shorten(
-      `Study resources for ${name}, part of ${input.subjectEn} in the BCS preliminary syllabus.`,
+      `Study resources for ${name}, part of ${input.subjectEn} in the ${input.examName} syllabus.`,
     ),
   }
 }

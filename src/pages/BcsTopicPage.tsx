@@ -11,27 +11,29 @@ import {
   bcsTopicPath,
   findBcsTopic,
   type BcsProgress,
+  type BcsRoadmap,
 } from '@/lib/bcs'
 import { bcsTopicMeta } from '@/lib/pageMeta'
 import { usePageMeta } from '@/lib/seo'
 
-export function BcsTopicPage() {
+export function BcsTopicPage({ roadmap }: { roadmap: BcsRoadmap }) {
   const { subjectSlug = '', topicSlug = '', subtopicSlug = '' } = useParams()
   const match = useMemo(
-    () => findBcsTopic(subjectSlug, topicSlug, subtopicSlug),
-    [subjectSlug, topicSlug, subtopicSlug],
+    () => findBcsTopic(roadmap, subjectSlug, topicSlug, subtopicSlug),
+    [roadmap, subjectSlug, topicSlug, subtopicSlug],
   )
   const { progress, saveProgress } = useBcsProgress()
   const { withResources, pendingFor, refresh, loaded } = useBcsResources()
   const [adding, setAdding] = useState(false)
 
   const meta = match
-    ? bcsTopicMeta({ ...match.subtopic, subjectEn: match.subject.nameEn })
+    ? bcsTopicMeta({ ...match.subtopic, subjectEn: match.subject.nameEn, examName: roadmap.examName })
     : { title: 'BCS topic not found · hand notes', description: 'That BCS topic does not exist.' }
   usePageMeta(meta.title, meta.description, {
-    path: match ? bcsTopicPath(match.subject, match.topic, match.subtopic) : '/bcs',
-    // Topics are listed in search once they have a resource to show.
-    index: match ? !loaded || withResources(match.subtopic).resources.length > 0 : false,
+    path: match ? bcsTopicPath(roadmap, match.subject, match.topic, match.subtopic) : roadmap.basePath,
+    // Topics are listed in search once they have a resource to show. A shared topic is listed
+    // under 51 BCS only, so search engines do not see the same page twice.
+    index: match && !match.subtopic.sharedId ? !loaded || withResources(match.subtopic).resources.length > 0 : false,
   })
 
   if (!match) {
@@ -39,7 +41,7 @@ export function BcsTopicPage() {
       <div className="space-y-4">
         <h1 className="text-3xl font-semibold">Topic not found</h1>
         <Button asChild>
-          <Link to="/bcs">Back to BCS roadmap</Link>
+          <Link to={roadmap.basePath}>Back to BCS roadmap</Link>
         </Button>
       </div>
     )
@@ -56,9 +58,9 @@ export function BcsTopicPage() {
   return (
     <div className="space-y-6">
       <Button asChild variant="ghost" className="px-0">
-        <Link to="/bcs">
+        <Link to={roadmap.basePath}>
           <ArrowLeft className="size-4" />
-          BCS roadmap
+          {roadmap.examName} roadmap
         </Link>
       </Button>
 
@@ -158,7 +160,7 @@ export function BcsTopicPage() {
 
       <AddResourceDialog
         subtopic={adding ? subtopic : null}
-        pending={pendingFor(subtopic.id)}
+        pending={pendingFor(subtopic)}
         onClose={() => setAdding(false)}
         onAdded={() => void refresh()}
       />

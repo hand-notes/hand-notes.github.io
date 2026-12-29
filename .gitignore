@@ -29,3 +29,5 @@ supabase/*
 supabase/
 .env.example
 README.md
+# Source PDFs for the BCS roadmaps, kept on this computer only
+/BCS_*.pdf

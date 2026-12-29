@@ -11,7 +11,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useAuth } from '@/contexts/AuthProvider'
-import type { BcsSubtopic } from '@/lib/bcs'
+import { resourceTopicId, type BcsSubtopic } from '@/lib/bcs'
 import {
   normalizeResourceUrl,
   submitBcsResource,
@@ -71,7 +71,7 @@ function AddResourceForm({
     setSaving(true)
     setError(null)
     try {
-      setResult(await submitBcsResource(subtopic.id, title, url))
+      setResult(await submitBcsResource(resourceTopicId(subtopic), title, url))
       setTitle('')
       setLink('')
       onAdded()

@@ -132,7 +132,7 @@ function ResourceRow({ item, children }: { item: AdminBcsResource; children: Rea
         </a>
         <p className="text-muted-foreground">
           {match
-            ? `${match.subject.nameEn} · ${match.topic.nameEn} · ${match.subtopic.nameBn}`
+            ? `${match.roadmap.examName} · ${match.subject.nameEn} · ${match.topic.nameEn} · ${match.subtopic.nameBn}`
             : `Unknown topic (${item.subtopic_id})`}
         </p>
         <p className="text-muted-foreground">

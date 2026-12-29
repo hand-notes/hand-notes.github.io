@@ -8,6 +8,8 @@ export type BuildSubtopic = {
   slug: string
   nameBn: string
   nameEn: string
+  /** The matching 51 BCS topic. Its page is the one search engines list. */
+  sharedId?: string
   appearedIn?: string[]
   resources: Array<{ title: string; url: string }>
 }
@@ -22,6 +24,8 @@ export type BuildSubject = {
 }
 
 export type BuildRoadmap = {
+  basePath: string
+  examName: string
   titleBn: string
   titleEn: string
   summaryBn: string
@@ -50,7 +54,7 @@ export type BuildProfile = {
 }
 
 export type SiteData = {
-  roadmap: BuildRoadmap
+  roadmaps: BuildRoadmap[]
   notes: BuildNote[]
   profiles: BuildProfile[]
 }
@@ -149,10 +153,13 @@ async function fetchNotes(supabaseUrl: string, apiKey: string) {
 }
 
 export async function loadSiteData(env: Record<string, string | undefined>): Promise<SiteData> {
-  const roadmap = JSON.parse(
-    readFileSync(path.resolve(import.meta.dirname, '../src/data/bcs-roadmap.json'), 'utf8'),
-  ) as BuildRoadmap
-  const data: SiteData = { roadmap, notes: [], profiles: [] }
+  const roadmaps = ['bcs-roadmap.json', 'bcs-52-roadmap.json'].map(
+    (file) =>
+      JSON.parse(
+        readFileSync(path.resolve(import.meta.dirname, '../src/data', file), 'utf8'),
+      ) as BuildRoadmap,
+  )
+  const data: SiteData = { roadmaps, notes: [], profiles: [] }
 
   const supabaseUrl = env.VITE_SUPABASE_URL
   const apiKey = env.VITE_SUPABASE_ANON_KEY || env.VITE_SUPABASE_PUBLISHABLE_KEY
@@ -184,11 +191,11 @@ export async function loadSiteData(env: Record<string, string | undefined>): Pro
       apiKey,
       'rpc/list_bcs_resources',
     )
-    for (const subject of roadmap.subjects) {
+    for (const subject of roadmaps.flatMap((roadmap) => roadmap.subjects)) {
       for (const topic of subject.topics) {
         for (const subtopic of topic.subtopics) {
           for (const item of shared) {
-            if (item.subtopic_id !== subtopic.id || item.status !== 'approved') continue
+            if (item.subtopic_id !== (subtopic.sharedId ?? subtopic.id) || item.status !== 'approved') continue
             if (subtopic.resources.some((resource) => resource.url === item.url)) continue
             subtopic.resources.push({ title: item.title, url: item.url })
           }
@@ -216,13 +223,16 @@ function urlEntry(route: string, lastmod?: string | null) {
 }
 
 /** Lists only pages worth indexing: BCS topics are included once they have a resource. */
-export function buildSitemap({ roadmap, notes, profiles }: SiteData) {
-  const entries = ['/', '/explore', '/bcs', '/terms', '/privacy'].map((route) => urlEntry(route))
-  for (const subject of roadmap.subjects) {
-    for (const topic of subject.topics) {
-      for (const subtopic of topic.subtopics) {
-        if (!subtopic.resources.length) continue
-        entries.push(urlEntry(`/bcs/${subject.slug}/${topic.slug}/${subtopic.slug}`))
+export function buildSitemap({ roadmaps, notes, profiles }: SiteData) {
+  const routes = ['/', '/explore', ...roadmaps.map((roadmap) => roadmap.basePath), '/terms', '/privacy']
+  const entries = routes.map((route) => urlEntry(route))
+  for (const roadmap of roadmaps) {
+    for (const subject of roadmap.subjects) {
+      for (const topic of subject.topics) {
+        for (const subtopic of topic.subtopics) {
+          if (!subtopic.resources.length || subtopic.sharedId) continue
+          entries.push(urlEntry(`${roadmap.basePath}/${subject.slug}/${topic.slug}/${subtopic.slug}`))
+        }
       }
     }
   }
