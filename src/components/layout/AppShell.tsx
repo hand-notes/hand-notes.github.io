@@ -12,8 +12,8 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { useAuth } from '@/contexts/AuthProvider'
 import { recordSiteVisit } from '@/lib/engagement'
+import { loadGoogleAnalytics } from '@/lib/googleAnalytics'
 import { profilePath } from '@/lib/paths'
-import { loadTagManager } from '@/lib/tagManager'
 import { cn } from '@/lib/utils'
 
 const navItems = [
@@ -40,7 +40,7 @@ export function AppShell() {
     // Wait for the admin check so an admin's first page is not counted.
     if (!configured || loading) return
     void recordSiteVisit(location.pathname).catch(() => undefined)
-    loadTagManager()
+    loadGoogleAnalytics()
   }, [configured, loading, location.pathname])
 
   return (

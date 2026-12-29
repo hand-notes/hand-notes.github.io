@@ -29,8 +29,7 @@ export function PrivacyPage() {
       </p>
       <h2 className="text-xl font-semibold">Google services</h2>
       <p>
-        The site loads Google Tag Manager, which can run Google Analytics to show how people find and
-        use the site. Google may set cookies and process your IP address, device details, and the pages
+        The site uses Google Analytics to show how people find and use the site. Google may set cookies and process your IP address, device details, and the pages
         you open under its own{' '}
         <a
           href="https://policies.google.com/privacy"
