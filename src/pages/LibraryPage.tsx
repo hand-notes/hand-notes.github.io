@@ -30,8 +30,9 @@ import { REPORT_REASONS } from '@/lib/constants'
 import { noteCredit } from '@/lib/credit'
 import { formatFileSize, formatShortDate, matchesSearch } from '@/lib/format'
 import { fetchNoteByKey, fetchPdfBytes, fetchPublishedNotes } from '@/lib/notes'
-import { noteFileName, noteMatchesKey, notePath } from '@/lib/paths'
+import { noteMatchesKey, notePath } from '@/lib/paths'
 import { downloadBytes, safePdfName, watermarkPdf } from '@/lib/pdf'
+import { PAGE_META, noteMeta as notePageMeta } from '@/lib/pageMeta'
 import { usePageMeta } from '@/lib/seo'
 import { requireSupabase } from '@/lib/supabase'
 import type { Category, Note, Subject } from '@/lib/types'
@@ -226,13 +227,17 @@ export function LibraryPage() {
     ? `${creditName ? `by ${creditName} · ` : ''}${formatFileSize(note.file_size)} · ${formatShortDate(note.created_at)}`
     : ''
 
-  usePageMeta(
-    note
-      ? `${note.title} (${noteFileName(note)}) · hand notes`
-      : 'Handwritten notes library · hand notes',
-    note?.description || 'Browse and read free handwritten study notes.',
-    { path: note ? notePath(note) : '/explore' },
-  )
+  const pageMeta = note
+    ? notePageMeta({
+        title: note.title,
+        description: note.description,
+        category: note.categories?.name,
+      })
+    : PAGE_META.explore
+  usePageMeta(pageMeta.title, pageMeta.description, {
+    path: note ? notePath(note) : '/explore',
+    skip: Boolean(resourceKey) && !note,
+  })
 
   const sidebar = (
     <LibrarySidebar

@@ -1,11 +1,8 @@
+import { PAGE_META } from '@/lib/pageMeta'
 import { usePageMeta } from '@/lib/seo'
 
 export function TermsPage() {
-  usePageMeta(
-    'Terms of Service · hand notes',
-    'Terms for sharing and using handwritten study notes on hand notes.',
-    { path: '/terms' },
-  )
+  usePageMeta(PAGE_META.terms.title, PAGE_META.terms.description, { path: '/terms' })
 
   return (
     <article className="prose-sm mx-auto max-w-3xl space-y-4">

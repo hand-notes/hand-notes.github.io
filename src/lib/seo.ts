@@ -8,6 +8,8 @@ type PageMetaOptions = {
   path?: string
   index?: boolean
   image?: string
+  /** Leave the current tags alone, for example while the page data is loading. */
+  skip?: boolean
 }
 
 function upsertMeta(selector: string, attributes: Record<string, string>) {
@@ -42,8 +44,10 @@ export function usePageMeta(title: string, description?: string, options?: PageM
   const pagePath = options?.path
   const index = options?.index ?? true
   const image = options?.image ?? DEFAULT_IMAGE
+  const skip = options?.skip ?? false
 
   useEffect(() => {
+    if (skip) return
     const path = pagePath ?? window.location.pathname
     const url = absoluteUrl(path)
     document.title = title
@@ -66,5 +70,5 @@ export function usePageMeta(title: string, description?: string, options?: PageM
     })
     upsertMeta('meta[name="twitter:image"]', { name: 'twitter:image', content: image })
     upsertLink('canonical', url)
-  }, [title, pageDescription, pagePath, index, image])
+  }, [title, pageDescription, pagePath, index, image, skip])
 }

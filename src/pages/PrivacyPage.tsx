@@ -1,11 +1,8 @@
+import { PAGE_META } from '@/lib/pageMeta'
 import { usePageMeta } from '@/lib/seo'
 
 export function PrivacyPage() {
-  usePageMeta(
-    'Privacy Policy · hand notes',
-    'How hand notes stores account details, notes, and anonymous visit analytics.',
-    { path: '/privacy' },
-  )
+  usePageMeta(PAGE_META.privacy.title, PAGE_META.privacy.description, { path: '/privacy' })
 
   return (
     <article className="mx-auto max-w-3xl space-y-4">
@@ -30,6 +27,21 @@ export function PrivacyPage() {
         device type, language, timezone, whether you were signed in, and visit times. These details
         are shown only on the admin page. Visit event details are kept for 90 days.
       </p>
+      <h2 className="text-xl font-semibold">Google services</h2>
+      <p>
+        The site loads Google Tag Manager, which can run Google Analytics to show how people find and
+        use the site. Google may set cookies and process your IP address, device details, and the pages
+        you open under its own{' '}
+        <a
+          href="https://policies.google.com/privacy"
+          className="underline underline-offset-4"
+          target="_blank"
+          rel="noreferrer"
+        >
+          privacy policy
+        </a>
+        . You can block this with your browser settings or an ad blocker, and the site still works.
+      </p>
       <h2 className="text-xl font-semibold">BCS roadmap progress</h2>
       <p>
         The topics you mark on the BCS roadmap are saved in your browser. To see how many people use
@@ -40,9 +52,10 @@ export function PrivacyPage() {
       </p>
       <h2 className="text-xl font-semibold">What we do not do</h2>
       <p>
-        We do not sell personal data. We do not store IP addresses or precise location for visit
-        analytics. Guests can browse and download without an account. Signed-in actions such as
-        upload, reporting, helpful marks, and comments are tied to your account.
+        We do not sell personal data. Our own visit analytics do not store IP addresses or precise
+        location. Guests can browse and download without an account. Signed-in actions such as
+        upload, reporting, helpful marks, comments, and links you add to the BCS roadmap are tied to
+        your account. An admin sees your display name when reviewing a link.
       </p>
       <h2 className="text-xl font-semibold">Contact</h2>
       <p>

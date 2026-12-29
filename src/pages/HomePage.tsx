@@ -8,6 +8,7 @@ import { HowItWorksFlow } from '@/components/home/HowItWorksFlow'
 import { NoteCard } from '@/components/notes/NoteCard'
 import { useAuth } from '@/contexts/AuthProvider'
 import { fetchPublishedNotes } from '@/lib/notes'
+import { PAGE_META } from '@/lib/pageMeta'
 import { usePageMeta } from '@/lib/seo'
 import { requireSupabase } from '@/lib/supabase'
 import type { Category, Note } from '@/lib/types'
@@ -24,11 +25,7 @@ export function HomePage() {
   const [categoriesExpanded, setCategoriesExpanded] = useState(false)
   const [categoryPreviewCount, setCategoryPreviewCount] = useState(16)
 
-  usePageMeta(
-    'hand notes · free handwritten study notes',
-    'A free public library of handwritten study notes. Browse, read, and download PDFs.',
-    { path: '/' },
-  )
+  usePageMeta(PAGE_META.home.title, PAGE_META.home.description, { path: '/' })
 
   useEffect(() => {
     if (!configured) return

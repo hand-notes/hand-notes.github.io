@@ -13,6 +13,7 @@ import {
 import { useAuth } from '@/contexts/AuthProvider'
 import { recordSiteVisit } from '@/lib/engagement'
 import { profilePath } from '@/lib/paths'
+import { loadTagManager } from '@/lib/tagManager'
 import { cn } from '@/lib/utils'
 
 const navItems = [
@@ -39,6 +40,7 @@ export function AppShell() {
     // Wait for the admin check so an admin's first page is not counted.
     if (!configured || loading) return
     void recordSiteVisit(location.pathname).catch(() => undefined)
+    loadTagManager()
   }, [configured, loading, location.pathname])
 
   return (

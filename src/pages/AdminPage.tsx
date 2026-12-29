@@ -6,6 +6,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { RequireAuth } from '@/components/RequireAuth'
 import { useAuth } from '@/contexts/AuthProvider'
 import { formatDate, formatDateTime } from '@/lib/format'
+import { BcsResourceReview } from '@/components/admin/BcsResourceReview'
 import { BcsUsage } from '@/components/admin/BcsUsage'
 import {
   fetchAdminBcsStats,
@@ -137,10 +138,11 @@ function AdminDashboard() {
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">Admin moderation</h1>
         <p className="mt-2 text-muted-foreground">
-          Review reports, unique visitors, and the audit trail.
+          Review BCS resources, reports, unique visitors, and the audit trail.
         </p>
       </div>
       {error ? <p className="text-sm text-destructive">{error}</p> : null}
+      <BcsResourceReview />
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label="Unique visitors" value={stats?.unique_visitor_count ?? '—'} />
         <StatCard label="Site visits" value={stats?.visit_count ?? '—'} />

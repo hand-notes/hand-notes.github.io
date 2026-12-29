@@ -1,15 +1,18 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, ExternalLink } from 'lucide-react'
+import { ArrowLeft, ExternalLink, Plus } from 'lucide-react'
+import { AddResourceDialog } from '@/components/bcs/AddResourceDialog'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { useBcsProgress } from '@/hooks/useBcsProgress'
+import { useBcsResources } from '@/hooks/useBcsResources'
 import {
   bcsTopicPath,
   findBcsTopic,
   type BcsProgress,
 } from '@/lib/bcs'
+import { bcsTopicMeta } from '@/lib/pageMeta'
 import { usePageMeta } from '@/lib/seo'
 
 export function BcsTopicPage() {
@@ -19,16 +22,17 @@ export function BcsTopicPage() {
     [subjectSlug, topicSlug, subtopicSlug],
   )
   const { progress, saveProgress } = useBcsProgress()
+  const { withResources, pendingFor, refresh, loaded } = useBcsResources()
+  const [adding, setAdding] = useState(false)
 
-  usePageMeta(
-    match
-      ? `${match.subtopic.nameBn} · BCS · hand notes`
-      : 'BCS topic not found · hand notes',
-    match
-      ? `Learn or revise ${match.subtopic.nameEn} for BCS preliminary.`
-      : 'That BCS topic does not exist.',
-    { path: match ? bcsTopicPath(match.subject, match.topic, match.subtopic) : '/bcs' },
-  )
+  const meta = match
+    ? bcsTopicMeta({ ...match.subtopic, subjectEn: match.subject.nameEn })
+    : { title: 'BCS topic not found · hand notes', description: 'That BCS topic does not exist.' }
+  usePageMeta(meta.title, meta.description, {
+    path: match ? bcsTopicPath(match.subject, match.topic, match.subtopic) : '/bcs',
+    // Topics are listed in search once they have a resource to show.
+    index: match ? !loaded || withResources(match.subtopic).resources.length > 0 : false,
+  })
 
   if (!match) {
     return (
@@ -41,7 +45,8 @@ export function BcsTopicPage() {
     )
   }
 
-  const { subject, topic, subtopic } = match
+  const { subject, topic } = match
+  const subtopic = withResources(match.subtopic)
   const current = progress[subtopic.id]
 
   function setState(value: BcsProgress | null) {
@@ -144,8 +149,19 @@ export function BcsTopicPage() {
               note or study page so you can learn or revise the topic.
             </p>
           )}
+          <Button type="button" variant="outline" onClick={() => setAdding(true)}>
+            <Plus />
+            Add resource
+          </Button>
         </CardContent>
       </Card>
+
+      <AddResourceDialog
+        subtopic={adding ? subtopic : null}
+        pending={pendingFor(subtopic.id)}
+        onClose={() => setAdding(false)}
+        onAdded={() => void refresh()}
+      />
     </div>
   )
 }

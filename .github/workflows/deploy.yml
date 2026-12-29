@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Rebuild daily so notes added since the last deploy get their own searchable page.
+  schedule:
+    - cron: "30 20 * * *"
 
 permissions:
   contents: read

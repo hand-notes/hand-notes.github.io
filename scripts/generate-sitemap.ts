@@ -1,42 +1,58 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 
-const SITE_URL = 'https://hand-notes.github.io'
+export const SITE_URL = 'https://hand-notes.github.io'
 
-type BcsSitemap = {
-  subjects: Array<{
-    slug: string
-    topics: Array<{
-      slug: string
-      subtopics: Array<{ slug: string }>
-    }>
-  }>
+export type BuildSubtopic = {
+  id: string
+  slug: string
+  nameBn: string
+  nameEn: string
+  appearedIn?: string[]
+  resources: Array<{ title: string; url: string }>
 }
 
-const bcsRoadmap = JSON.parse(
-  readFileSync(path.resolve(import.meta.dirname, '../src/data/bcs-roadmap.json'), 'utf8'),
-) as BcsSitemap
+export type BuildSubject = {
+  slug: string
+  order: number
+  nameBn: string
+  nameEn: string
+  marks: number
+  topics: Array<{ slug: string; nameBn: string; nameEn: string; subtopics: BuildSubtopic[] }>
+}
 
-type SitemapNote = {
+export type BuildRoadmap = {
+  titleBn: string
+  titleEn: string
+  summaryBn: string
+  subjects: BuildSubject[]
+}
+
+type Related = { name?: string | null; slug?: string | null }
+
+export type BuildNote = {
   id: string
   title: string
+  description?: string | null
   file_name?: string | null
   updated_at?: string | null
   created_at?: string | null
   user_id?: string | null
   hide_uploader?: boolean | null
-  categories?: { slug?: string | null } | { slug?: string | null }[] | null
-  subjects?: { slug?: string | null } | { slug?: string | null }[] | null
+  categories?: Related | Related[] | null
+  subjects?: Related | Related[] | null
 }
 
-type SitemapProfile = {
+export type BuildProfile = {
   id: string
   display_name: string
   updated_at?: string | null
 }
 
-type SitemapCategory = {
-  slug?: string | null
+export type SiteData = {
+  roadmap: BuildRoadmap
+  notes: BuildNote[]
+  profiles: BuildProfile[]
 }
 
 function slugify(value: string) {
@@ -52,56 +68,35 @@ function shortPublicId(id: string) {
   return id.replace(/-/g, '').toLowerCase().slice(0, 8)
 }
 
-function relatedSlug(
-  value: { slug?: string | null } | { slug?: string | null }[] | null | undefined,
-) {
-  const row = Array.isArray(value) ? value[0] : value
-  const slug = row?.slug?.trim() ? slugify(row.slug) : ''
-  return slug && slug !== 'item' ? slug : ''
-}
-
 function usableSlug(value: string | null | undefined) {
   const slug = value?.trim() ? slugify(value) : ''
   return slug && slug !== 'item' ? slug : ''
 }
 
-function noteFileName(note: SitemapNote) {
+export function related(value: Related | Related[] | null | undefined) {
+  return Array.isArray(value) ? value[0] : value
+}
+
+function noteFileName(note: BuildNote) {
   const raw = note.file_name?.trim()
   if (raw) return raw.toLowerCase().endsWith('.pdf') ? raw : `${raw}.pdf`
   return `${note.title.trim() || 'handnote'}.pdf`
 }
 
-function notePath(note: SitemapNote) {
+export function notePath(note: BuildNote) {
   const titleSlug = usableSlug(note.title) || usableSlug(noteFileName(note))
-  const slug = [relatedSlug(note.categories), relatedSlug(note.subjects), titleSlug]
+  const slug = [
+    usableSlug(related(note.categories)?.slug),
+    usableSlug(related(note.subjects)?.slug),
+    titleSlug,
+  ]
     .filter(Boolean)
     .join('-')
   return `/notes/${slug || 'note'}-${shortPublicId(note.id)}`
 }
 
-function profilePath(profile: SitemapProfile) {
+export function profilePath(profile: BuildProfile) {
   return `/u/${slugify(profile.display_name)}-${shortPublicId(profile.id)}`
-}
-
-function xmlEscape(value: string) {
-  return value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-}
-
-function urlEntry(loc: string, lastmod: string | null, changefreq: string, priority: string) {
-  return [
-    '  <url>',
-    `    <loc>${xmlEscape(loc)}</loc>`,
-    lastmod ? `    <lastmod>${xmlEscape(lastmod.slice(0, 10))}</lastmod>` : null,
-    `    <changefreq>${changefreq}</changefreq>`,
-    `    <priority>${priority}</priority>`,
-    '  </url>',
-  ]
-    .filter(Boolean)
-    .join('\n')
 }
 
 async function fetchAll<T>(supabaseUrl: string, apiKey: string, resource: string) {
@@ -118,7 +113,7 @@ async function fetchAll<T>(supabaseUrl: string, apiKey: string, resource: string
       },
     })
     if (!response.ok) {
-      throw new Error(`Could not load ${resource.split('?')[0]} for the sitemap`)
+      throw new Error(`Could not load ${resource.split('?')[0]} for the static pages`)
     }
     const batch = (await response.json()) as T[]
     rows.push(...batch)
@@ -129,107 +124,111 @@ async function fetchAll<T>(supabaseUrl: string, apiKey: string, resource: string
   return rows
 }
 
-export async function generateSitemap(env: Record<string, string | undefined>) {
-  const supabaseUrl = env.VITE_SUPABASE_URL
-  const apiKey = env.VITE_SUPABASE_ANON_KEY || env.VITE_SUPABASE_PUBLISHABLE_KEY
-  const entries = [
-    urlEntry(`${SITE_URL}/`, null, 'daily', '1.0'),
-    urlEntry(`${SITE_URL}/explore`, null, 'daily', '0.9'),
-    urlEntry(`${SITE_URL}/bcs`, null, 'weekly', '0.8'),
-    urlEntry(`${SITE_URL}/terms`, null, 'monthly', '0.3'),
-    urlEntry(`${SITE_URL}/privacy`, null, 'monthly', '0.3'),
+async function fetchNotes(supabaseUrl: string, apiKey: string) {
+  const relations = 'categories(name,slug),subjects(name,slug)'
+  // Older databases may not have every column yet.
+  const selects = [
+    `id,title,description,file_name,updated_at,created_at,user_id,hide_uploader,${relations}`,
+    `id,title,description,updated_at,created_at,user_id,hide_uploader,${relations}`,
+    `id,title,description,file_name,updated_at,created_at,user_id,${relations}`,
+    `id,title,description,updated_at,created_at,user_id,${relations}`,
   ]
-
-  for (const subject of bcsRoadmap.subjects) {
-    for (const topic of subject.topics) {
-      for (const subtopic of topic.subtopics) {
-        entries.push(
-          urlEntry(
-            `${SITE_URL}/bcs/${subject.slug}/${topic.slug}/${subtopic.slug}`,
-            null,
-            'monthly',
-            '0.5',
-          ),
-        )
-      }
-    }
-  }
-
-  if (supabaseUrl && apiKey && !supabaseUrl.includes('YOUR_PROJECT_REF')) {
+  let lastError: unknown
+  for (const select of selects) {
     try {
-      const categories = await fetchAll<SitemapCategory>(
+      return await fetchAll<BuildNote>(
         supabaseUrl,
         apiKey,
-        'categories?select=slug&order=sort_order.asc',
+        `notes?status=eq.published&select=${select}&order=created_at.desc`,
       )
-      for (const category of categories) {
-        if (!category.slug) continue
-        entries.push(
-          urlEntry(
-            `${SITE_URL}/explore?category=${encodeURIComponent(category.slug)}`,
-            null,
-            'weekly',
-            '0.7',
-          ),
-        )
-      }
-
-      const noteSelects = [
-        'id,title,file_name,updated_at,created_at,user_id,hide_uploader,categories(slug),subjects(slug)',
-        'id,title,updated_at,created_at,user_id,hide_uploader,categories(slug),subjects(slug)',
-        'id,title,file_name,updated_at,created_at,user_id,categories(slug),subjects(slug)',
-        'id,title,updated_at,created_at,user_id,categories(slug),subjects(slug)',
-        'id,title,file_name,updated_at,created_at,user_id',
-        'id,title,updated_at,created_at,user_id',
-      ]
-      let notes: SitemapNote[] | null = null
-      let lastError: unknown
-      for (const select of noteSelects) {
-        try {
-          notes = await fetchAll<SitemapNote>(
-            supabaseUrl,
-            apiKey,
-            `notes?status=eq.published&select=${select}&order=created_at.desc`,
-          )
-          break
-        } catch (error) {
-          lastError = error
-        }
-      }
-      if (!notes) throw lastError ?? new Error('Could not load notes for the sitemap')
-
-      const profileIds = new Set<string>()
-      for (const note of notes) {
-        entries.push(
-          urlEntry(
-            `${SITE_URL}${notePath(note)}`,
-            note.updated_at || note.created_at || null,
-            'weekly',
-            '0.8',
-          ),
-        )
-        if (note.user_id && !note.hide_uploader) profileIds.add(note.user_id)
-      }
-
-      if (profileIds.size > 0) {
-        const profiles = await fetchAll<SitemapProfile>(
-          supabaseUrl,
-          apiKey,
-          'profiles?select=id,display_name,updated_at',
-        )
-        for (const profile of profiles) {
-          if (!profileIds.has(profile.id)) continue
-          entries.push(
-            urlEntry(`${SITE_URL}${profilePath(profile)}`, profile.updated_at || null, 'weekly', '0.5'),
-          )
-        }
-      }
     } catch (error) {
-      console.warn(error instanceof Error ? error.message : 'Sitemap used static pages only.')
+      lastError = error
     }
   }
+  throw lastError
+}
 
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>\n`
+export async function loadSiteData(env: Record<string, string | undefined>): Promise<SiteData> {
+  const roadmap = JSON.parse(
+    readFileSync(path.resolve(import.meta.dirname, '../src/data/bcs-roadmap.json'), 'utf8'),
+  ) as BuildRoadmap
+  const data: SiteData = { roadmap, notes: [], profiles: [] }
+
+  const supabaseUrl = env.VITE_SUPABASE_URL
+  const apiKey = env.VITE_SUPABASE_ANON_KEY || env.VITE_SUPABASE_PUBLISHABLE_KEY
+  if (!supabaseUrl || !apiKey || supabaseUrl.includes('YOUR_PROJECT_REF')) return data
+
+  try {
+    data.notes = await fetchNotes(supabaseUrl, apiKey)
+    const publicUserIds = new Set(
+      data.notes.filter((note) => note.user_id && !note.hide_uploader).map((note) => note.user_id),
+    )
+    if (publicUserIds.size > 0) {
+      const profiles = await fetchAll<BuildProfile>(
+        supabaseUrl,
+        apiKey,
+        'profiles?select=id,display_name,updated_at',
+      )
+      data.profiles = profiles.filter((profile) => publicUserIds.has(profile.id))
+    }
+  } catch (error) {
+    // Publishing without the notes would turn every note page into a 404, so stop the deploy
+    // and leave the current site up. Local builds can carry on without them.
+    if (env.CI) throw error
+    console.warn(error instanceof Error ? error.message : 'Built without note pages.')
+  }
+
+  try {
+    const shared = await fetchAll<{ subtopic_id: string; title: string; url: string; status: string }>(
+      supabaseUrl,
+      apiKey,
+      'rpc/list_bcs_resources',
+    )
+    for (const subject of roadmap.subjects) {
+      for (const topic of subject.topics) {
+        for (const subtopic of topic.subtopics) {
+          for (const item of shared) {
+            if (item.subtopic_id !== subtopic.id || item.status !== 'approved') continue
+            if (subtopic.resources.some((resource) => resource.url === item.url)) continue
+            subtopic.resources.push({ title: item.title, url: item.url })
+          }
+        }
+      }
+    }
+  } catch {
+    console.warn('BCS resources are not set up yet, so only built-in links were used.')
+  }
+
+  return data
+}
+
+function xmlEscape(value: string) {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+}
+
+function urlEntry(route: string, lastmod?: string | null) {
+  const modified = lastmod ? `\n    <lastmod>${xmlEscape(lastmod.slice(0, 10))}</lastmod>` : ''
+  return `  <url>\n    <loc>${xmlEscape(`${SITE_URL}${route}`)}</loc>${modified}\n  </url>`
+}
+
+/** Lists only pages worth indexing: BCS topics are included once they have a resource. */
+export function buildSitemap({ roadmap, notes, profiles }: SiteData) {
+  const entries = ['/', '/explore', '/bcs', '/terms', '/privacy'].map((route) => urlEntry(route))
+  for (const subject of roadmap.subjects) {
+    for (const topic of subject.topics) {
+      for (const subtopic of topic.subtopics) {
+        if (!subtopic.resources.length) continue
+        entries.push(urlEntry(`/bcs/${subject.slug}/${topic.slug}/${subtopic.slug}`))
+      }
+    }
+  }
+  for (const note of notes) entries.push(urlEntry(notePath(note), note.updated_at || note.created_at))
+  for (const profile of profiles) entries.push(urlEntry(profilePath(profile), profile.updated_at))
+
   console.log(`Sitemap wrote ${entries.length} URLs.`)
-  return xml
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>\n`
 }

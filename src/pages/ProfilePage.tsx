@@ -5,6 +5,7 @@ import { NoteCard } from '@/components/notes/NoteCard'
 import { fetchNotesByUser } from '@/lib/notes'
 import { profilePath } from '@/lib/paths'
 import { fetchProfileByKey } from '@/lib/profiles'
+import { profileMeta } from '@/lib/pageMeta'
 import { usePageMeta } from '@/lib/seo'
 import { isSupabaseConfigured } from '@/lib/supabase'
 import type { Note, Profile } from '@/lib/types'
@@ -51,13 +52,11 @@ export function ProfilePage() {
     }
   }, [location.pathname, navigate, profile, resourceKey])
 
-  usePageMeta(
-    profile ? `${profile.display_name} · hand notes` : 'Contributor · hand notes',
-    profile
-      ? `${profile.display_name} shared ${notes.length} handwritten notes on hand notes.`
-      : 'Contributor profile on hand notes.',
-    { path: profile ? profilePath(profile) : undefined },
-  )
+  const meta = profileMeta(profile?.display_name ?? 'Contributor')
+  usePageMeta(meta.title, meta.description, {
+    path: profile ? profilePath(profile) : undefined,
+    skip: !profile,
+  })
 
   if (error) return <p className="text-sm text-destructive">{error}</p>
   if (loading) return <p className="text-sm text-muted-foreground">Loading profile…</p>

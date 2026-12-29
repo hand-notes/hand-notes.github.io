@@ -7,10 +7,13 @@ import {
   ChevronsUpDown,
   ExternalLink,
   Lock,
+  Plus,
   RotateCcw,
   Search,
   SkipForward,
 } from 'lucide-react'
+import { AddResourceDialog } from '@/components/bcs/AddResourceDialog'
+import { BcsSyllabusList } from '@/components/bcs/BcsSyllabusList'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -22,6 +25,7 @@ import {
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { useBcsProgress } from '@/hooks/useBcsProgress'
+import { useBcsResources } from '@/hooks/useBcsResources'
 import {
   bcsRoadmap,
   countSubtopics,
@@ -31,6 +35,7 @@ import {
   type BcsSubtopic,
   type BcsTopic,
 } from '@/lib/bcs'
+import { PAGE_META } from '@/lib/pageMeta'
 import { usePageMeta } from '@/lib/seo'
 import { cn } from '@/lib/utils'
 
@@ -106,12 +111,10 @@ export function BcsPage() {
   const { progress, saveProgress } = useBcsProgress()
   const [activeSubtopic, setActiveSubtopic] = useState<string | null>(null)
   const [resourceTopic, setResourceTopic] = useState<BcsSubtopic | null>(null)
+  const [addTopic, setAddTopic] = useState<BcsSubtopic | null>(null)
+  const { withResources, pendingFor, refresh } = useBcsResources()
 
-  usePageMeta(
-    'BCS Preliminary Roadmap · hand notes',
-    'Step-by-step BCS preliminary roadmap with subjects, main topics, and subtopics.',
-    { path: '/bcs' },
-  )
+  usePageMeta(PAGE_META.bcs.title, PAGE_META.bcs.description, { path: '/bcs' })
 
   const searching = Boolean(query.trim())
 
@@ -120,24 +123,26 @@ export function BcsPage() {
       .map((subject) => {
         const topics = subject.topics
           .map((topic) => {
-            const subtopics = topic.subtopics.filter((subtopic) =>
-              matchesBcsQuery(
-                query,
-                subject.nameBn,
-                subject.nameEn,
-                topic.nameBn,
-                topic.nameEn,
-                subtopic.nameBn,
-                subtopic.nameEn,
-              ),
-            )
+            const subtopics = topic.subtopics
+              .filter((subtopic) =>
+                matchesBcsQuery(
+                  query,
+                  subject.nameBn,
+                  subject.nameEn,
+                  topic.nameBn,
+                  topic.nameEn,
+                  subtopic.nameBn,
+                  subtopic.nameEn,
+                ),
+              )
+              .map(withResources)
             return { ...topic, subtopics }
           })
           .filter((topic) => topic.subtopics.length > 0)
         return { ...subject, topics }
       })
       .filter((subject) => subject.topics.length > 0)
-  }, [query])
+  }, [query, withResources])
 
   const doneCount = Object.values(progress).filter((value) => value === 'done').length
   const skipCount = Object.values(progress).filter((value) => value === 'skip').length
@@ -280,6 +285,11 @@ export function BcsPage() {
         </div>
       </section>
 
+      <p className="text-center text-sm text-muted-foreground">
+        Know a good note or video? Hover over a topic, or tap it on a phone, and press{' '}
+        <Plus aria-label="plus" className="inline size-4 align-text-bottom" /> to add the link.
+      </p>
+
       <nav
         aria-label="Jump to subject"
         className="sticky top-[4.5rem] z-30 mx-auto flex w-full max-w-md items-center justify-between gap-1 rounded-full border border-black/10 bg-white/95 p-1.5 shadow-md backdrop-blur"
@@ -334,6 +344,7 @@ export function BcsPage() {
                 onActivateSubtopic={setActiveSubtopic}
                 onMark={mark}
                 onLearn={learn}
+                onAdd={setAddTopic}
               />
             )
           })
@@ -347,6 +358,8 @@ export function BcsPage() {
         )}
       </section>
 
+      <BcsSyllabusList withResources={withResources} />
+
       <p className="text-center text-sm text-muted-foreground">
         Topic analysis source:{' '}
         <a
@@ -358,6 +371,13 @@ export function BcsPage() {
           {bcsRoadmap.sources[1]?.title}
         </a>
       </p>
+
+      <AddResourceDialog
+        subtopic={addTopic}
+        pending={addTopic ? pendingFor(addTopic.id) : []}
+        onClose={() => setAddTopic(null)}
+        onAdded={() => void refresh()}
+      />
 
       <Dialog open={Boolean(resourceTopic)} onOpenChange={(open) => !open && setResourceTopic(null)}>
         <DialogContent className="sm:max-w-md">
@@ -405,6 +425,7 @@ function SubjectBranch({
   onActivateSubtopic,
   onMark,
   onLearn,
+  onAdd,
 }: {
   subject: BcsSubject
   nextColor: string | null
@@ -418,6 +439,7 @@ function SubjectBranch({
   onActivateSubtopic: (id: string | null) => void
   onMark: (id: string, value: BcsProgress) => void
   onLearn: (subtopic: BcsSubtopic) => void
+  onAdd: (subtopic: BcsSubtopic) => void
 }) {
   // Search narrows the visible topics, but progress always covers the whole subject.
   const fullSubject = bcsRoadmap.subjects.find((item) => item.id === subject.id) ?? subject
@@ -480,6 +502,7 @@ function SubjectBranch({
                 onActivateSubtopic={onActivateSubtopic}
                 onMark={onMark}
                 onLearn={onLearn}
+                onAdd={onAdd}
               />
             )
           })}
@@ -508,6 +531,7 @@ function TopicBranch({
   onActivateSubtopic,
   onMark,
   onLearn,
+  onAdd,
 }: {
   topic: BcsTopic
   open: boolean
@@ -517,6 +541,7 @@ function TopicBranch({
   onActivateSubtopic: (id: string | null) => void
   onMark: (id: string, value: BcsProgress) => void
   onLearn: (subtopic: BcsSubtopic) => void
+  onAdd: (subtopic: BcsSubtopic) => void
 }) {
   const done = countDone(
     topic.subtopics.map((subtopic) => subtopic.id),
@@ -560,6 +585,7 @@ function TopicBranch({
               }
               onMark={onMark}
               onLearn={onLearn}
+              onAdd={onAdd}
             />
           ))}
         </ul>
@@ -576,6 +602,7 @@ function SubtopicNode({
   onActivate,
   onMark,
   onLearn,
+  onAdd,
 }: {
   subtopic: BcsSubtopic
   slot: (typeof BRANCH_SLOTS)[number]
@@ -584,6 +611,7 @@ function SubtopicNode({
   onActivate: () => void
   onMark: (id: string, value: BcsProgress) => void
   onLearn: (subtopic: BcsSubtopic) => void
+  onAdd: (subtopic: BcsSubtopic) => void
 }) {
   const resourceCount = subtopic.resources.length
   const hasResources = resourceCount > 0
@@ -673,6 +701,15 @@ function SubtopicNode({
           className="hover:bg-sky-700 aria-pressed:bg-sky-700"
           onClick={() => onLearn(subtopic)}
         />
+        <button
+          type="button"
+          aria-label={`Add a resource to ${subtopic.nameEn}`}
+          title="Add resource"
+          onClick={() => onAdd(subtopic)}
+          className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-white outline-none hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white"
+        >
+          <Plus className="size-4" />
+        </button>
       </div>
     </li>
   )
