@@ -13,6 +13,7 @@ import {
   SkipForward,
 } from 'lucide-react'
 import { AddResourceDialog } from '@/components/bcs/AddResourceDialog'
+import { BcsSaveStatus } from '@/components/bcs/BcsSaveStatus'
 import { BcsSyllabusList } from '@/components/bcs/BcsSyllabusList'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -115,7 +116,7 @@ export function BcsPage({ roadmap }: { roadmap: BcsRoadmap }) {
   const [query, setQuery] = useState('')
   const [openSubjects, setOpenSubjects] = useState<Record<string, boolean>>({})
   const [openTopics, setOpenTopics] = useState<Record<string, boolean>>({})
-  const { progress, saveProgress } = useBcsProgress()
+  const { progress, saveProgress, saveState } = useBcsProgress()
   const [activeSubtopic, setActiveSubtopic] = useState<string | null>(null)
   const [resourceTopic, setResourceTopic] = useState<BcsSubtopic | null>(null)
   const [addTopic, setAddTopic] = useState<BcsSubtopic | null>(null)
@@ -266,6 +267,7 @@ export function BcsPage({ roadmap }: { roadmap: BcsRoadmap }) {
               />
             </div>
           </div>
+          <BcsSaveStatus state={saveState} />
         </div>
       </section>
 

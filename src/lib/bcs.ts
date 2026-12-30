@@ -72,40 +72,6 @@ export type BcsRoadmap = {
 
 export type BcsProgress = 'learn' | 'revise' | 'done' | 'skip'
 
-const PROGRESS_PREFIX = 'handnote-bcs-progress'
-const LEGACY_PROGRESS_KEY = 'handnote-bcs-progress'
-
-function progressKey(userId?: string | null) {
-  return `${PROGRESS_PREFIX}:${userId || 'guest'}`
-}
-
-function parseProgress(raw: string | null): Record<string, BcsProgress> {
-  if (!raw) return {}
-  try {
-    const parsed = JSON.parse(raw) as Record<string, BcsProgress>
-    return parsed && typeof parsed === 'object' ? parsed : {}
-  } catch {
-    return {}
-  }
-}
-
-function migrateProgress(userId?: string | null) {
-  const key = progressKey(userId)
-  if (localStorage.getItem(key)) return
-
-  const legacy = localStorage.getItem(LEGACY_PROGRESS_KEY)
-  if (legacy) {
-    localStorage.setItem(key, legacy)
-    localStorage.removeItem(LEGACY_PROGRESS_KEY)
-    return
-  }
-
-  if (userId) {
-    const guest = localStorage.getItem(progressKey(null))
-    if (guest) localStorage.setItem(key, guest)
-  }
-}
-
 export const bcsRoadmap = roadmapData as BcsRoadmap
 export const bcs52Roadmap = roadmap52Data as BcsRoadmap
 export const bcsRoadmaps = [bcsRoadmap, bcs52Roadmap]
@@ -145,23 +111,6 @@ export function countSubtopics(subjects: BcsSubject[]) {
   )
 }
 
-export function readBcsProgress(userId?: string | null): Record<string, BcsProgress> {
-  try {
-    migrateProgress(userId)
-    return parseProgress(localStorage.getItem(progressKey(userId)))
-  } catch {
-    return {}
-  }
-}
-
-export function writeBcsProgress(id: string, value: BcsProgress | null, userId?: string | null) {
-  const next = readBcsProgress(userId)
-  if (value) next[id] = value
-  else delete next[id]
-  localStorage.setItem(progressKey(userId), JSON.stringify(next))
-  return next
-}
-
 export function summarizeBcsProgress(progress: Record<string, BcsProgress>) {
   const summary = { done: 0, skip: 0, learn: 0, subjectDone: {} as Record<string, number> }
   for (const subject of bcsRoadmaps.flatMap((roadmap) => roadmap.subjects)) {
@@ -180,10 +129,6 @@ export function summarizeBcsProgress(progress: Record<string, BcsProgress>) {
     }
   }
   return summary
-}
-
-export function bcsProgressStorageKey(userId?: string | null) {
-  return progressKey(userId)
 }
 
 export function matchesBcsQuery(query: string, ...values: Array<string | undefined>) {

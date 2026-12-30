@@ -14,6 +14,7 @@ import { useAuth } from '@/contexts/AuthProvider'
 import { recordSiteVisit } from '@/lib/engagement'
 import { loadGoogleAnalytics } from '@/lib/googleAnalytics'
 import { profilePath } from '@/lib/paths'
+import { loadTagManager } from '@/lib/tagManager'
 import { cn } from '@/lib/utils'
 
 const navItems = [
@@ -41,6 +42,7 @@ export function AppShell() {
     if (!configured || loading) return
     void recordSiteVisit(location.pathname).catch(() => undefined)
     loadGoogleAnalytics()
+    loadTagManager()
   }, [configured, loading, location.pathname])
 
   return (

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ExternalLink, Plus } from 'lucide-react'
 import { AddResourceDialog } from '@/components/bcs/AddResourceDialog'
+import { BcsSaveStatus } from '@/components/bcs/BcsSaveStatus'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -22,7 +23,7 @@ export function BcsTopicPage({ roadmap }: { roadmap: BcsRoadmap }) {
     () => findBcsTopic(roadmap, subjectSlug, topicSlug, subtopicSlug),
     [roadmap, subjectSlug, topicSlug, subtopicSlug],
   )
-  const { progress, saveProgress } = useBcsProgress()
+  const { progress, saveProgress, saveState } = useBcsProgress()
   const { withResources, pendingFor, refresh, loaded } = useBcsResources()
   const [adding, setAdding] = useState(false)
 
@@ -108,6 +109,7 @@ export function BcsTopicPage({ roadmap }: { roadmap: BcsRoadmap }) {
           Skip
         </Button>
       </div>
+      <BcsSaveStatus state={saveState} />
 
       {subtopic.appearedIn?.length ? (
         <Card>
