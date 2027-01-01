@@ -192,7 +192,12 @@ function UploadForm({ preview = false }: { preview?: boolean }) {
         contentType: 'application/pdf',
         upsert: false,
       })
-      if (uploadError) throw uploadError
+      if (uploadError) {
+        // The storage rules reject a file once someone reaches the upload limit.
+        throw /row-level security/i.test(uploadError.message)
+          ? new Error('Your upload limit is reached (10 PDFs a day, 200 in total). Please try again tomorrow.')
+          : uploadError
+      }
 
       const noteRow = {
         user_id: user.id,
