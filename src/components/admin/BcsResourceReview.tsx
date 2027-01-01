@@ -1,6 +1,15 @@
-import { useCallback, useEffect, useState } from 'react'
-import { Badge } from '@/components/ui/badge'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Button } from '@/components/ui/button'
+import {
+  AdminFold,
+  AdminListFilters,
+  AdminPager,
+  dayKey,
+  isRecent,
+  pageCountFor,
+  pageSlice,
+  uniqueDays,
+} from '@/components/admin/AdminListPanel'
 import {
   fetchAdminBcsResources,
   findBcsSubtopicById,
@@ -12,6 +21,10 @@ import { formatDate } from '@/lib/format'
 
 export function BcsResourceReview() {
   const [items, setItems] = useState<AdminBcsResource[] | null>(null)
+  const [open, setOpen] = useState(false)
+  const [scope, setScope] = useState<'all' | 'new'>('new')
+  const [day, setDay] = useState('')
+  const [page, setPage] = useState(1)
   const [failed, setFailed] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
@@ -29,6 +42,26 @@ export function BcsResourceReview() {
   useEffect(() => {
     void load()
   }, [load])
+
+  const scoped = useMemo(() => {
+    return (items ?? []).filter((item) => scope !== 'new' || isRecent(item.created_at))
+  }, [items, scope])
+
+  const days = useMemo(() => uniqueDays(scoped.map((item) => item.created_at)), [scoped])
+
+  const selectedDay = day && days.includes(day) ? day : ''
+
+  const visible = useMemo(() => {
+    return scoped.filter((item) => !selectedDay || dayKey(item.created_at) === selectedDay)
+  }, [scoped, selectedDay])
+
+  const pageCount = pageCountFor(visible.length)
+  const currentPage = Math.min(page, pageCount)
+  const pageItems = pageSlice(visible, currentPage)
+
+  useEffect(() => {
+    setPage(1)
+  }, [scope, selectedDay])
 
   async function remove(item: AdminBcsResource) {
     const confirmed = window.confirm(
@@ -57,23 +90,21 @@ export function BcsResourceReview() {
   }
 
   return (
-    <section className="space-y-3" aria-labelledby="bcs-resources-heading">
-      <div>
-        <h2
-          id="bcs-resources-heading"
-          className="flex items-center gap-2 text-xl font-semibold tracking-tight"
-        >
-          BCS resources
-          {items?.length ? <Badge>{items.length} live</Badge> : null}
-        </h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Links people add to roadmap topics go live right away and appear here. Open a link to check
-          it, and remove it if it should not stay. The person who added it then gets an email saying
-          it violated the privacy policy. To add your own, use the + button on a topic.
-        </p>
-      </div>
+    <div className="space-y-2">
       {error ? <p className="text-sm text-destructive">{error}</p> : null}
       {notice ? <p className="text-sm text-emerald-800">{notice}</p> : null}
+      <AdminFold
+        id="bcs-resources-heading"
+        title="BCS resources"
+        count={items?.length}
+        open={open}
+        onOpenChange={setOpen}
+      >
+      <p className="text-sm text-muted-foreground">
+        Newest links are shown first, five at a time. New means added in the last 7 days. Open a link
+        to check it, and remove it if it should not stay. The person who added it then gets an email
+        saying it violated the privacy policy.
+      </p>
       {failed ? (
         <p className="text-sm text-muted-foreground">
           BCS resources could not be loaded. If this is the first time, run
@@ -81,29 +112,49 @@ export function BcsResourceReview() {
         </p>
       ) : !items ? (
         <p className="text-sm text-muted-foreground">Loading BCS resources…</p>
-      ) : items.length ? (
-        <ul className="space-y-3">
-          {items.map((item) => (
-            <ResourceRow key={item.id} item={item}>
-              <Button variant="outline" disabled={busyId !== null} onClick={() => void remove(item)}>
-                Remove
-              </Button>
-            </ResourceRow>
-          ))}
-        </ul>
       ) : (
-        <p className="rounded-xl border bg-muted/30 p-4 text-sm text-muted-foreground">
-          No one has added a link yet.
-        </p>
+        <>
+          <AdminListFilters
+            id="admin-bcs-day"
+            scope={scope}
+            onScopeChange={setScope}
+            day={selectedDay}
+            onDayChange={setDay}
+            days={days}
+          />
+          {visible.length === 0 ? (
+            <p className="rounded-xl border bg-muted/30 p-4 text-sm text-muted-foreground">
+              {items.length === 0
+                ? 'No one has added a link yet.'
+                : scope === 'new' && !day
+                  ? 'No new links in the last 7 days. Choose All to see older links.'
+                  : 'No links match that date.'}
+            </p>
+          ) : (
+            <>
+              <ul className="space-y-3">
+                {pageItems.map((item) => (
+                  <ResourceRow key={item.id} item={item}>
+                    <Button variant="outline" disabled={busyId !== null} onClick={() => void remove(item)}>
+                      Remove
+                    </Button>
+                  </ResourceRow>
+                ))}
+              </ul>
+              <AdminPager page={currentPage} pageCount={pageCount} onPageChange={setPage} />
+            </>
+          )}
+        </>
       )}
-    </section>
+      </AdminFold>
+    </div>
   )
 }
 
 function ResourceRow({ item, children }: { item: AdminBcsResource; children: React.ReactNode }) {
   const match = findBcsSubtopicById(item.subtopic_id)
   return (
-    <li className="flex flex-col gap-3 rounded-xl border bg-card p-4 text-sm sm:flex-row sm:items-center sm:justify-between">
+    <li className="flex flex-col gap-3 rounded-xl border bg-background p-4 text-sm sm:flex-row sm:items-center sm:justify-between">
       <div className="min-w-0 space-y-1">
         <p className="font-medium">{item.title}</p>
         <a
