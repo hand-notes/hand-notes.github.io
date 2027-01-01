@@ -66,7 +66,7 @@ export function PrivacyPage() {
         display name on those links and remove a link. When you add a note, we email your Google
         account to say it was added. If an admin removes a note or link you added, we email that
         account to say it violated the privacy policy, and you can reply to
-        shohanurnishad@gmail.com. These emails are sent by Brevo.
+        shohanurnishad@gmail.com. These emails are sent from that Gmail account.
       </p>
       <h2 className="text-xl font-semibold">Contact</h2>
       <p>
