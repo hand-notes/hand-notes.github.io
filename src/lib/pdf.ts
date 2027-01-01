@@ -1,5 +1,5 @@
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib'
-import { getDocument, GlobalWorkerOptions, type PDFDocumentProxy } from 'pdfjs-dist'
+import { getDocument, GlobalWorkerOptions, type PDFPageProxy } from 'pdfjs-dist'
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 import { LOSSLESS_REWRITE_MAX_BYTES, MAX_PDF_BYTES, WATERMARK_TEXT } from '@/lib/constants'
 
@@ -43,23 +43,28 @@ export function openPdfDocument(data: ArrayBuffer) {
   return getDocument({ data: data.slice(0) })
 }
 
-export async function renderPdfPage(
-  pdf: PDFDocumentProxy,
-  pageNumber: number,
-  canvas: HTMLCanvasElement,
-  scale = 1.2,
-) {
-  const page = await pdf.getPage(pageNumber)
-  const viewport = page.getViewport({ scale })
+// Phones show 2 to 3 real pixels per layout pixel, so a page drawn at layout size looks blurry.
+// High-density screens also get a minimum width, so pinch zoom stays readable.
+const MIN_SHARP_WIDTH = 1600
+// Safari on iPhone shows a blank canvas above about 16.7 million pixels.
+const MAX_CANVAS_PIXELS = 12_000_000
+
+/** Draws a page for display at `width` layout pixels, at the sharpness of the screen. */
+export function renderPdfPage(page: PDFPageProxy, canvas: HTMLCanvasElement, width: number) {
+  const density = Math.min(window.devicePixelRatio || 1, 3)
+  const size = page.getViewport({ scale: 1 })
+  // Match the screen's real pixels. On phones, also draw extra detail so pinch zoom stays readable.
+  const wanted = density > 1 ? Math.max(width * density, MIN_SHARP_WIDTH) : width * density
+  const largest = Math.sqrt((MAX_CANVAS_PIXELS * size.width) / size.height)
+  const viewport = page.getViewport({ scale: Math.min(wanted, largest) / size.width })
+
+  canvas.width = Math.max(1, Math.floor(viewport.width))
+  canvas.height = Math.max(1, Math.floor(viewport.height))
   const context = canvas.getContext('2d')
   if (!context) {
     throw new Error('Could not create a preview canvas.')
   }
-
-  canvas.width = viewport.width
-  canvas.height = viewport.height
-  const task = page.render({ canvas, canvasContext: context, viewport })
-  return task
+  return page.render({ canvas, canvasContext: context, viewport })
 }
 
 export async function watermarkPdf(data: ArrayBuffer) {

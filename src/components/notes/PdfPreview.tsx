@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 import { Minus, Plus } from 'lucide-react'
 import type { PDFDocumentProxy, RenderTask } from 'pdfjs-dist'
 import { Button } from '@/components/ui/button'
@@ -126,6 +126,7 @@ export function PdfPreview({ data, loading, error, onScrollDirection }: PdfPrevi
                   pdf={pdf}
                   pageNumber={index + 1}
                   width={pageWidth}
+                  scrollerRef={containerRef}
                 />
               ))
             : (
@@ -168,44 +169,76 @@ function PdfPageCanvas({
   pdf,
   pageNumber,
   width,
+  scrollerRef,
 }: {
   pdf: PDFDocumentProxy
   pageNumber: number
   width: number
+  scrollerRef: RefObject<HTMLDivElement | null>
 }) {
+  const frameRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const [near, setNear] = useState(false)
+  // A4 until the real page size is known, so the page keeps its place while loading.
+  const [ratio, setRatio] = useState(1 / Math.SQRT2)
+
+  // Sharp pages use a lot of memory, so only the pages close to the screen are drawn.
+  useEffect(() => {
+    const frame = frameRef.current
+    if (!frame) return
+    const observer = new IntersectionObserver(
+      (entries) => setNear(entries[entries.length - 1].isIntersecting),
+      { root: scrollerRef.current, rootMargin: '100% 0px' },
+    )
+    observer.observe(frame)
+    return () => observer.disconnect()
+  }, [scrollerRef])
+
+  useEffect(() => {
+    let cancelled = false
+    pdf
+      .getPage(pageNumber)
+      .then((page) => {
+        const size = page.getViewport({ scale: 1 })
+        if (!cancelled) setRatio(size.width / size.height)
+      })
+      .catch(() => undefined)
+    return () => {
+      cancelled = true
+    }
+  }, [pdf, pageNumber])
 
   useEffect(() => {
     const canvas = canvasRef.current
-    if (!canvas) return
+    if (!canvas || !near) return
     let cancelled = false
     let task: RenderTask | null = null
 
-    pdf.getPage(pageNumber).then(async (page) => {
-      if (cancelled || !canvasRef.current) return
-      const unscaled = page.getViewport({ scale: 1 })
-      const scale = width / unscaled.width
-      task = await renderPdfPage(pdf, pageNumber, canvasRef.current, scale)
-      if (cancelled) {
-        task.cancel()
-        return
-      }
-      await task.promise
-    }).catch((err: unknown) => {
-      if (!cancelled && !(err instanceof Error && err.message.includes('Rendering cancelled'))) {
-        console.error(err)
-      }
-    })
+    pdf
+      .getPage(pageNumber)
+      .then((page) => {
+        if (cancelled) return
+        task = renderPdfPage(page, canvas, width)
+        return task.promise
+      })
+      .catch((err: unknown) => {
+        if (!cancelled) console.error(err)
+      })
 
     return () => {
       cancelled = true
       task?.cancel()
+      // Frees the memory of a page that has scrolled away.
+      canvas.width = 0
+      canvas.height = 0
     }
-  }, [pdf, pageNumber, width])
+  }, [near, pdf, pageNumber, width])
 
   return (
     <figure className="overflow-hidden rounded-md bg-white shadow-sm ring-1 ring-black/5">
-      <canvas ref={canvasRef} className="mx-auto block h-auto w-full" />
+      <div ref={frameRef} style={{ aspectRatio: ratio }}>
+        <canvas ref={canvasRef} className="block size-full" />
+      </div>
       <figcaption className="border-t px-3 py-1 text-center text-xs text-muted-foreground">
         Page {pageNumber}
       </figcaption>
