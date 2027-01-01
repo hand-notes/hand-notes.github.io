@@ -13,6 +13,7 @@ import { Label } from '@/components/ui/label'
 import { useAuth } from '@/contexts/AuthProvider'
 import { resourceTopicId, type BcsSubtopic } from '@/lib/bcs'
 import { normalizeResourceUrl, submitBcsResource } from '@/lib/bcsResources'
+import { notifyResourceAdded } from '@/lib/deletionEmail'
 
 type AddResourceDialogProps = {
   subtopic: BcsSubtopic | null
@@ -58,7 +59,10 @@ function AddResourceForm({
     setSaving(true)
     setError(null)
     try {
-      await submitBcsResource(resourceTopicId(subtopic), title, url)
+      const topicId = resourceTopicId(subtopic)
+      const cleanTitle = title.trim()
+      await submitBcsResource(topicId, cleanTitle, url)
+      await notifyResourceAdded(topicId, cleanTitle, url).catch(() => undefined)
       setTitle('')
       setLink('')
       setAdded(true)

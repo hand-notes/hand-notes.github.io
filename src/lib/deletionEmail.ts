@@ -36,6 +36,10 @@ export async function notifyNoteAdded(noteId: string) {
   await invokeMail({ action: 'added', id: noteId })
 }
 
+export async function notifyResourceAdded(subtopicId: string, title: string, url: string) {
+  await invokeMail({ action: 'resource-added', subtopicId, title, url })
+}
+
 export async function notifyDeletion(kind: DeletionKind, id: string) {
   const result = await invokeMail({ kind, id })
   if (result.skipped && result.reason === 'no-account') {

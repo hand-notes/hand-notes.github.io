@@ -120,6 +120,7 @@ export function AdminNotes({ onRemoved }: { onRemoved?: () => Promise<void> }) {
         id="admin-notes-heading"
         title="Notes"
         count={notes?.length}
+        newCount={notes?.filter((note) => isRecent(note.created_at)).length}
         open={open}
         onOpenChange={setOpen}
       >

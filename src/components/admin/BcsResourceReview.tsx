@@ -97,6 +97,7 @@ export function BcsResourceReview() {
         id="bcs-resources-heading"
         title="BCS resources"
         count={items?.length}
+        newCount={items?.filter((item) => isRecent(item.created_at)).length}
         open={open}
         onOpenChange={setOpen}
       >

@@ -156,8 +156,10 @@ function AdminDashboard() {
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">Admin moderation</h1>
         <p className="mt-2 text-muted-foreground">
-          Review notes, BCS resources, reports, unique visitors, and the audit trail. When you remove
-          a note or link, the person who added it gets an email saying it violated the privacy policy.
+          Review notes, BCS resources, reports, unique visitors, and the audit trail. You get an email
+          when someone adds a note or BCS link. New items from the last 7 days are marked on those
+          lists. When you remove a note or link, the person who added it gets an email saying it
+          violated the privacy policy.
         </p>
       </div>
       {error ? <p className="text-sm text-destructive">{error}</p> : null}

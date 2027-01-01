@@ -25,6 +25,7 @@ export function AdminFold({
   id,
   title,
   count,
+  newCount,
   open,
   onOpenChange,
   children,
@@ -32,6 +33,7 @@ export function AdminFold({
   id: string
   title: string
   count?: number
+  newCount?: number
   open: boolean
   onOpenChange: (open: boolean) => void
   children: React.ReactNode
@@ -49,6 +51,9 @@ export function AdminFold({
           {title}
           {typeof count === 'number' ? (
             <span className="ml-2 text-sm font-normal text-muted-foreground">{count}</span>
+          ) : null}
+          {newCount ? (
+            <span className="ml-2 text-sm font-normal text-emerald-800">{newCount} new</span>
           ) : null}
         </span>
         <ChevronDown className={`size-5 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
