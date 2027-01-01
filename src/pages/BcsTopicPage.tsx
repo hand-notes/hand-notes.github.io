@@ -24,7 +24,7 @@ export function BcsTopicPage({ roadmap }: { roadmap: BcsRoadmap }) {
     [roadmap, subjectSlug, topicSlug, subtopicSlug],
   )
   const { progress, saveProgress, saveState } = useBcsProgress()
-  const { withResources, pendingFor, refresh, loaded } = useBcsResources()
+  const { withResources, refresh, loaded } = useBcsResources()
   const [adding, setAdding] = useState(false)
 
   const meta = match
@@ -162,7 +162,6 @@ export function BcsTopicPage({ roadmap }: { roadmap: BcsRoadmap }) {
 
       <AddResourceDialog
         subtopic={adding ? subtopic : null}
-        pending={pendingFor(subtopic)}
         onClose={() => setAdding(false)}
         onAdded={() => void refresh()}
       />

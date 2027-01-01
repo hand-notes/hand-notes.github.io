@@ -120,7 +120,7 @@ export function BcsPage({ roadmap }: { roadmap: BcsRoadmap }) {
   const [activeSubtopic, setActiveSubtopic] = useState<string | null>(null)
   const [resourceTopic, setResourceTopic] = useState<BcsSubtopic | null>(null)
   const [addTopic, setAddTopic] = useState<BcsSubtopic | null>(null)
-  const { withResources, pendingFor, refresh } = useBcsResources()
+  const { withResources, refresh } = useBcsResources()
 
   const meta = roadmap === bcs52Roadmap ? PAGE_META.bcs52 : PAGE_META.bcs
   usePageMeta(meta.title, meta.description, { path: roadmap.basePath })
@@ -384,7 +384,6 @@ export function BcsPage({ roadmap }: { roadmap: BcsRoadmap }) {
 
       <AddResourceDialog
         subtopic={addTopic}
-        pending={addTopic ? pendingFor(addTopic) : []}
         onClose={() => setAddTopic(null)}
         onAdded={() => void refresh()}
       />

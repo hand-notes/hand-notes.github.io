@@ -7,10 +7,11 @@ export function PrivacyPage() {
   return (
     <article className="mx-auto max-w-3xl space-y-4">
       <h1 className="text-3xl font-semibold tracking-tight">Privacy Policy</h1>
-      <p className="text-muted-foreground">Last updated: 30 December 2026</p>
+      <p className="text-muted-foreground">Last updated: 1 January 2027</p>
       <p>
         handnote uses Google sign-in through Supabase. When you sign in, we store your account ID,
-        display name, and avatar so your notes can be attributed to you.
+        display name, and avatar so your notes can be attributed to you. Your Google email stays with
+        the sign-in service. It is not shown on the site.
       </p>
       <h2 className="text-xl font-semibold">What we store</h2>
       <p>
@@ -61,7 +62,11 @@ export function PrivacyPage() {
         We do not sell personal data. Our own visit analytics do not store IP addresses or precise
         location. Guests can browse and download without an account. Signed-in actions such as
         upload, reporting, helpful marks, comments, and links you add to the BCS roadmap are tied to
-        your account. An admin sees your display name when reviewing a link.
+        your account. Links you add to the BCS roadmap go live right away. An admin can see your
+        display name on those links and remove a link. When you add a note, we email your Google
+        account to say it was added. If an admin removes a note or link you added, we email that
+        account to say it violated the privacy policy, and you can reply to
+        shohanurnishad@gmail.com. These emails are sent by Brevo.
       </p>
       <h2 className="text-xl font-semibold">Contact</h2>
       <p>

@@ -12,32 +12,20 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useAuth } from '@/contexts/AuthProvider'
 import { resourceTopicId, type BcsSubtopic } from '@/lib/bcs'
-import {
-  normalizeResourceUrl,
-  submitBcsResource,
-  type BcsResourceStatus,
-  type BcsSharedResource,
-} from '@/lib/bcsResources'
+import { normalizeResourceUrl, submitBcsResource } from '@/lib/bcsResources'
 
 type AddResourceDialogProps = {
   subtopic: BcsSubtopic | null
-  pending: BcsSharedResource[]
   onClose: () => void
   onAdded: () => void
 }
 
-export function AddResourceDialog({ subtopic, pending, onClose, onAdded }: AddResourceDialogProps) {
+export function AddResourceDialog({ subtopic, onClose, onAdded }: AddResourceDialogProps) {
   return (
     <Dialog open={Boolean(subtopic)} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-md">
         {subtopic ? (
-          <AddResourceForm
-            key={subtopic.id}
-            subtopic={subtopic}
-            pending={pending}
-            onClose={onClose}
-            onAdded={onAdded}
-          />
+          <AddResourceForm key={subtopic.id} subtopic={subtopic} onClose={onClose} onAdded={onAdded} />
         ) : null}
       </DialogContent>
     </Dialog>
@@ -46,16 +34,15 @@ export function AddResourceDialog({ subtopic, pending, onClose, onAdded }: AddRe
 
 function AddResourceForm({
   subtopic,
-  pending,
   onClose,
   onAdded,
 }: AddResourceDialogProps & { subtopic: BcsSubtopic }) {
-  const { configured, user, isAdmin, signInWithGoogle } = useAuth()
+  const { configured, user, signInWithGoogle } = useAuth()
   const [title, setTitle] = useState('')
   const [link, setLink] = useState('')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [result, setResult] = useState<BcsResourceStatus | null>(null)
+  const [added, setAdded] = useState(false)
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault()
@@ -71,9 +58,10 @@ function AddResourceForm({
     setSaving(true)
     setError(null)
     try {
-      setResult(await submitBcsResource(resourceTopicId(subtopic), title, url))
+      await submitBcsResource(resourceTopicId(subtopic), title, url)
       setTitle('')
       setLink('')
+      setAdded(true)
       onAdded()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not add the resource.')
@@ -93,11 +81,9 @@ function AddResourceForm({
     <DialogHeader>
       <DialogTitle className="pr-8 leading-snug">Add a resource to {subtopic.nameBn}</DialogTitle>
       <DialogDescription>
-        {!user
-          ? 'Sign in with Google to add a link. An admin checks it before everyone can see it.'
-          : isAdmin
-            ? 'You are an admin, so the link goes live right away.'
-            : 'An admin checks each link before everyone can see it.'}
+        {user
+          ? 'The link goes live on this topic as soon as you add it.'
+          : 'Sign in with Google to add a link. It goes live on this topic right away.'}
       </DialogDescription>
     </DialogHeader>
   )
@@ -119,17 +105,15 @@ function AddResourceForm({
     )
   }
 
-  if (result) {
+  if (added) {
     return (
       <>
         {header}
         <p role="status" className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">
-          {result === 'approved'
-            ? 'Added. The link is now live on this topic.'
-            : 'Thank you. Your link was sent and will appear after an admin approves it.'}
+          Added. The link is now live on this topic.
         </p>
         <DialogFooter>
-          <Button type="button" variant="outline" onClick={() => setResult(null)}>
+          <Button type="button" variant="outline" onClick={() => setAdded(false)}>
             Add another
           </Button>
           <Button type="button" onClick={onClose}>
@@ -168,16 +152,6 @@ function AddResourceForm({
           Use a note from this site, a YouTube video, or any helpful page.
         </p>
       </div>
-      {pending.length ? (
-        <div className="rounded-lg bg-muted p-3 text-sm">
-          <p className="font-medium">Your links waiting for approval</p>
-          <ul className="mt-1 list-disc pl-5 text-muted-foreground">
-            {pending.map((item) => (
-              <li key={item.id}>{item.title}</li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
       {error ? (
         <p role="alert" className="text-sm text-destructive">
           {error}
@@ -188,7 +162,7 @@ function AddResourceForm({
           Cancel
         </Button>
         <Button type="submit" disabled={saving}>
-          {saving ? 'Saving…' : isAdmin ? 'Add resource' : 'Send for approval'}
+          {saving ? 'Saving…' : 'Add resource'}
         </Button>
       </DialogFooter>
     </form>

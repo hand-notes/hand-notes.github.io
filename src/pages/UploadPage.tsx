@@ -27,6 +27,7 @@ import {
 } from '@/lib/constants'
 import { formatFileSize } from '@/lib/format'
 import { assertPdfFile, tryLosslessPdfRewrite } from '@/lib/pdf'
+import { notifyNoteAdded } from '@/lib/deletionEmail'
 import { deleteStoredPdf } from '@/lib/notes'
 import { notePath } from '@/lib/paths'
 import { requireSupabase } from '@/lib/supabase'
@@ -258,6 +259,7 @@ function UploadForm({ preview = false }: { preview?: boolean }) {
       }
 
       const data = insertResult.data
+      await notifyNoteAdded(data.id).catch(() => undefined)
 
       navigate(
         notePath({
@@ -267,6 +269,7 @@ function UploadForm({ preview = false }: { preview?: boolean }) {
           categories: data.categories,
           subjects: data.subjects,
         }),
+        { state: { noteAdded: true } },
       )
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Upload failed.')

@@ -7,7 +7,7 @@ export function TermsPage() {
   return (
     <article className="prose-sm mx-auto max-w-3xl space-y-4">
       <h1 className="text-3xl font-semibold tracking-tight">Terms of Service</h1>
-      <p className="text-muted-foreground">Last updated: 26 December 2026</p>
+      <p className="text-muted-foreground">Last updated: 1 January 2027</p>
       <p>
         handnote is a free library for sharing handwritten study notes. By using the site, you agree
         to these terms.
@@ -20,7 +20,8 @@ export function TermsPage() {
       <h2 className="text-xl font-semibold">Copyright</h2>
       <p>
         If you believe a note infringes your copyright, report it from the note page. Administrators
-        may remove notes and stored PDF files after review.
+        may remove notes, stored PDF files, and BCS resource links after review. When they do, the
+        person who added the item is emailed that it violated the privacy policy.
       </p>
       <h2 className="text-xl font-semibold">Acceptable use</h2>
       <p>

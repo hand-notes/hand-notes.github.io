@@ -204,9 +204,9 @@ export function LibraryPage() {
     if (!note || !resourceKey || !noteMatchesKey(note.id, resourceKey)) return
     const canonical = notePath(note)
     if (location.pathname !== canonical) {
-      navigate(canonical, { replace: true })
+      navigate(canonical, { replace: true, state: location.state })
     }
-  }, [location.pathname, navigate, note, resourceKey])
+  }, [location.pathname, location.state, navigate, note, resourceKey])
 
   useEffect(() => {
     document.documentElement.toggleAttribute('data-pdf-focus', Boolean(resourceKey && focusMode))
@@ -286,6 +286,11 @@ export function LibraryPage() {
 
         {resourceKey ? (
           <>
+            {(location.state as { noteAdded?: boolean } | null)?.noteAdded ? (
+              <p role="status" className="border-b bg-emerald-50 px-4 py-2 text-sm text-emerald-900">
+                Your note was added.
+              </p>
+            ) : null}
             <div
               className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
                 focusMode

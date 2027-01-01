@@ -6,8 +6,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { RequireAuth } from '@/components/RequireAuth'
 import { useAuth } from '@/contexts/AuthProvider'
 import { formatDate, formatDateTime } from '@/lib/format'
+import { AdminNotes } from '@/components/admin/AdminNotes'
 import { BcsResourceReview } from '@/components/admin/BcsResourceReview'
 import { BcsUsage } from '@/components/admin/BcsUsage'
+import { NOTE_REMOVAL_REASON, notifyDeletion } from '@/lib/deletionEmail'
 import {
   fetchAdminBcsStats,
   fetchAdminSiteStats,
@@ -75,6 +77,7 @@ function AdminDashboard() {
   const [details, setDetails] = useState<AdminVisitDetails | null>(null)
   const [bcsStats, setBcsStats] = useState<AdminBcsStats | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [notice, setNotice] = useState<string | null>(null)
 
   async function load() {
     const client = requireSupabase()
@@ -102,14 +105,29 @@ function AdminDashboard() {
   }, [isAdmin])
 
   async function removeNote(report: AdminReport) {
+    const confirmed = window.confirm(
+      `Remove “${report.note_title}”? The person who added it will get an email with this reason:\n\n${NOTE_REMOVAL_REASON}`,
+    )
+    if (!confirmed) return
+    setError(null)
+    setNotice(null)
     try {
       const { data, error: removeError } = await requireSupabase().rpc('admin_remove_note', {
         p_note_id: report.note_id,
-        p_reason: report.reason,
+        p_reason: NOTE_REMOVAL_REASON,
       })
       if (removeError) throw removeError
       if (typeof data === 'string') {
         await deleteStoredPdf(data)
+      }
+      try {
+        setNotice(await notifyDeletion('note', report.note_id))
+      } catch (emailError) {
+        setError(
+          emailError instanceof Error
+            ? emailError.message
+            : 'The note was removed, but the email could not be sent.',
+        )
       }
       await load()
     } catch (err) {
@@ -138,10 +156,13 @@ function AdminDashboard() {
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">Admin moderation</h1>
         <p className="mt-2 text-muted-foreground">
-          Review BCS resources, reports, unique visitors, and the audit trail.
+          Review notes, BCS resources, reports, unique visitors, and the audit trail. When you remove
+          a note or link, the person who added it gets an email saying it violated the privacy policy.
         </p>
       </div>
       {error ? <p className="text-sm text-destructive">{error}</p> : null}
+      {notice ? <p className="text-sm text-emerald-800">{notice}</p> : null}
+      <AdminNotes onRemoved={load} />
       <BcsResourceReview />
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label="Unique visitors" value={stats?.unique_visitor_count ?? '—'} />

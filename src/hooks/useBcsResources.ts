@@ -43,11 +43,5 @@ export function useBcsResources() {
     [bySubtopic],
   )
 
-  const pendingFor = useCallback(
-    (subtopic: BcsSubtopic) =>
-      (bySubtopic.get(resourceTopicId(subtopic)) ?? []).filter((item) => item.status === 'pending'),
-    [bySubtopic],
-  )
-
-  return { withResources, pendingFor, refresh, loaded }
+  return { withResources, refresh, loaded }
 }
